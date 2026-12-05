@@ -77,7 +77,8 @@ body.modo-escuro{background:#121212!important;color:#eee}
 <div class="pedidos" style="margin-top:15px"><b>Pedidos de Oração:</b><br>1) Irmãos enfermos<br>2) Ministérios<br>3) Financeiro<br>4) Empregos<br>5) Espiritual / abatimento<br>6) Bairro Laranjeiras - libertação<br>7) Evangelizados</div>
 <button class="btn-share" onclick="compartilhar()">📣 COMPARTILHAR NO WHATSAPP</button>
 <button class="btn-modo" id="btnModo" onclick="alternarModoEscuro()">🌙 Ativar Modo Escuro</button>
-<div id="avisoVersao" style="display:none;background:#ffeb3b;border:2px solid #ff9800;padding:12px;border-radius:12px;margin-top:10px;text-align:center;font-weight:bold;font-size:14px"></div>
+<div id="avisoVersao" style="display:none;background:#ffeb3b;border:2px solid #ff9800;padding:12px;border-radius:12px;margin-top:10px;text-align:center;font-weight:bold;font-size:14px">
+</div>
 <div id="painelAdmin" class="admin-box">
 <b>🔒 PAINEL DO ADMINISTRADOR</b>
 <div class="config-box"><b>📖 VERSÍCULO DO DIA - PARA TODO MUNDO</b><br><span style="font-size:12px">Mostrar o versículo para todas as pessoas?</span><p id="versiculoStatus" style="font-size:12px;text-align:center;margin:8px 0;color:#555"></p><input id="inputVersiculo" type="text" placeholder="Digite o versículo do dia..."><button class="btn-laranja" onclick="salvarVersiculo()">💾 SALVAR VERSÍCULO PARA TODOS</button><button id="btnVersiculo" class="btn-laranja" style="margin-top:8px;background:#25D366" onclick="alternarVersiculo()">📖 DESATIVAR VERSÍCULO</button></div>
@@ -93,7 +94,51 @@ body.modo-escuro{background:#121212!important;color:#eee}
 <p class="link-admin" onclick="entrarAdmin()">Acesso do Administrador</p>
 <p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">👉 Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Versão 1.0.7</span></p>
 </div>
-let neveLigada = false;
+<script>
+const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbyUnvxQSu8N2H3TD1KUlpGVv6s7_DwGD3LrdIncolBlNWI5PNOeYR2wMYP7EA1zNAtu/exec";
+const MEU_WHATS = "15981292015";
+const SENHA_ADMIN = "Margo1983";
+const VERSAO_ATUAL = "1.0.7";
+const URL_VERSAO = "https://raw.githubusercontent.com/fullespaco-star/oracao24h-updates/main/versao.json";
+let MAX_VAGAS = parseInt(localStorage.getItem("maxVagas") || "5");
+if(isNaN(MAX_VAGAS) || MAX_VAGAS < 1) MAX_VAGAS = 5;
+let isAdmin = false;
+let meuHorario = localStorage.getItem("meuHorario") || "";
+let meusHorarios = [];
+try{ let mh = localStorage.getItem("meusHorarios"); if(mh) meusHorarios = JSON.parse(mh); }catch(e){}
+let tempoSegundos = parseInt(localStorage.getItem("tempoAtualizar") || "50");
+if(isNaN(tempoSegundos) || tempoSegundos < 3) tempoSegundos = 50;
+let intervaloAtual = null;
+let versiculoAtivo = localStorage.getItem("versiculoAtivo");
+if(versiculoAtivo===null) versiculoAtivo="1";
+let versiculoTexto = localStorage.getItem("versiculoTexto") || "Orai sem cessar. Em tudo dai graças. - 1 Tessalonicenses 5:17-18";
+function aplicarVersiculo(){
+  var box=document.getElementById('boxVersiculo');
+  var txt=document.getElementById('textoVersiculo');
+  if(txt) txt.textContent=versiculoTexto;
+  if(box) box.style.display=(versiculoAtivo==="1")?"block":"none";
+  var st=document.getElementById('versiculoStatus');
+  if(st) st.innerHTML="Versículo para todos: <b>"+(versiculoAtivo==="1"?"ATIVADO":"DESATIVADO")+"</b>";
+  var btn=document.getElementById('btnVersiculo');
+  if(btn){ btn.innerHTML=(versiculoAtivo==="1")?"📖 DESATIVAR VERSÍCULO PARA TODOS":"📖 ATIVAR VERSÍCULO PARA TODOS"; btn.style.background=(versiculoAtivo==="1")?"#e53935":"#25D366"; }
+  var inp=document.getElementById('inputVersiculo');
+  if(inp) inp.value=versiculoTexto;
+}
+async function salvarConfigGlobal(cfg){ try{ await fetch(URL_PLANILHA, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body: JSON.stringify(Object.assign({tipo:"config"}, cfg))}); }catch(e){} }
+async function alternarVersiculo(){ versiculoAtivo=(versiculoAtivo==="1")?"0":"1"; localStorage.setItem("versiculoAtivo",versiculoAtivo); aplicarVersiculo(); await salvarConfigGlobal({versiculoAtivo: versiculoAtivo==="1"}); alert(versiculoAtivo==="1" ? "Versículo ATIVADO para todo mundo!" : "Versículo DESATIVADO para todo mundo!"); }
+async function salvarVersiculo(){ var v=document.getElementById('inputVersiculo').value.trim(); if(!v){alert("Digite o versículo!");return;} versiculoTexto=v; localStorage.setItem("versiculoTexto",v); versiculoAtivo="1"; localStorage.setItem("versiculoAtivo","1"); aplicarVersiculo(); await salvarConfigGlobal({versiculoTexto: v, versiculoAtivo: true}); alert("Versículo salvo e ativado para todo mundo!"); }
+let listaPadrao = [{horario:"Sexta 17h", nome:"Neilon"},{horario:"Sexta 18h", nome:""},{horario:"Sexta 19h", nome:""},{horario:"Sexta 20h", nome:""},{horario:"Sexta 21h", nome:"Marcelo e Margo"},{horario:"Sexta 22h", nome:""},{horario:"Sexta 23h", nome:""},{horario:"Sexta 24h", nome:""},{horario:"Sábado 01h", nome:""},{horario:"Sábado 02h", nome:"Gilberto"},{horario:"Sábado 03h", nome:""},{horario:"Sábado 04h", nome:""},{horario:"Sábado 05h", nome:""},{horario:"Sábado 06h", nome:""},{horario:"Sábado 07h", nome:""},{horario:"Sábado 08h", nome:""},{horario:"Sábado 09h", nome:""},{horario:"Sábado 10h", nome:""},{horario:"Sábado 11h", nome:""},{horario:"Sábado 12h", nome:""},{horario:"Sábado 13h", nome:""},{horario:"Sábado 14h", nome:""},{horario:"Sábado 15h", nome:""},{horario:"Sábado 16h", nome:""},{horario:"Sábado 17h", nome:""}];
+let listaAtual = listaPadrao;
+try{ let salva = localStorage.getItem("listaOracao"); if(salva){ let tmp = JSON.parse(salva); if(Array.isArray(tmp) && tmp.length>0) listaAtual = tmp; } }catch(e){}
+function salvarLocal(){ try{ localStorage.setItem("listaOracao", JSON.stringify(listaAtual)); localStorage.setItem("meuHorario", meuHorario); localStorage.setItem("meusHorarios", JSON.stringify(meusHorarios)); localStorage.setItem("maxVagas", String(MAX_VAGAS)); }catch(e){} }
+function linkWhats(){ return "https://wa.me/" + MEU_WHATS + "?text=Oi%20Marcelo%2C%20vi%20o%20App%2024h%20de%20Ora%C3%A7%C3%A3o%20e%20quero%20solicitar%20o%20meu"; }
+function listaNomes(s){ if(!s) return []; return String(s).split("/").map(x=>x.trim()).filter(x=>x.length>0); }
+function contarVagas(s){ return listaNomes(s).length; }
+function removerNome(s, rem){ return listaNomes(s).filter(n=>n.toLowerCase()!==rem.toLowerCase()).join(" / "); }
+function nomeAtualDoUsuario(){ let c=document.getElementById('nome'); if(c && c.value.trim()) return c.value.trim(); return localStorage.getItem("ultimoNome") || ""; }
+function atualizarInfoVagas(){ var info=document.getElementById('vagasAtualInfo'); if(info) info.innerHTML="Atual: <b>"+MAX_VAGAS+" vagas</b> por horário"; var campo=document.getElementById('inputVagas'); if(campo) campo.value=MAX_VAGAS; var topo=document.getElementById('textoVagasTopo'); if(topo) topo.innerHTML="Cada horário tem "+MAX_VAGAS+" vagas - pode orar junto!"; }
+function salvarVagas(){ var v=parseInt(document.getElementById('inputVagas').value); if(isNaN(v)||v<1){alert("Coloque no mínimo 1 vaga!");return;} if(v>20){alert("Máximo 20 vagas!");return;} MAX_VAGAS=v; salvarLocal(); atualizarInfoVagas(); render(); alert("Salvo! Agora cada horário tem "+v+" vagas."); }
+  let neveLigada = false;
 let neveAnimId=null; let flocos=[];
 function atualizarBotaoNeve(){ var btn=document.getElementById('btnNeve'); var st=document.getElementById('neveStatus'); if(neveLigada){ if(btn){btn.innerHTML="❄️ DESLIGAR NEVE PARA TODOS";btn.className="btn-neve-off";} if(st) st.innerHTML="Neve para todos: <b>LIGADA</b>"; } else { if(btn){btn.innerHTML="❄️ LIGAR NEVE PARA TODOS";btn.className="btn-neve";} if(st) st.innerHTML="Neve para todos: <b>DESLIGADA</b>"; } }
 async function alternarNeveGlobal(){ let novo = !neveLigada; if(!confirm((novo ? "LIGAR" : "DESLIGAR") + " a neve no celular de TODO MUNDO?")) return; neveLigada = novo; atualizarBotaoNeve(); if(neveLigada) iniciarNeve(); else pararNeve(); await salvarConfigGlobal({neve: novo}); alert(novo ? "Neve LIGADA para todo mundo! ❄️" : "Neve DESLIGADA para todo mundo!"); }

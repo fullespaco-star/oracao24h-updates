@@ -2,24 +2,59 @@
 <html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>24 Horas de Oração - Laranjeiras</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial;background:#f0f2f5;margin:0;padding:12px}.card{background:#fff;border-radius:15px;padding:16px;max-width:450px;margin:auto}
-h1{text-align:center;color:#1a5c2a;font-size:22px}h2{color:#1a5c2a}.slot{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid #eee;border-radius:10px;margin:6px 0}
-.btn-verde{background:#25D366;color:#fff;border:none;padding:10px 12px;border-radius:20px;font-weight:bold}input{width:100%;padding:14px;border-radius:12px;border:2px solid #25D366;font-size:16px;margin:10px 0}
-.pedidos{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px;line-height:1.6}.btn-share{background:#25D366;color:#fff;border:none;width:100%;padding:15px;border-radius:12px;font-size:16px;font-weight:bold;margin-top:10px}
-.btn-cinza{background:#fff;border:1px solid #ccc;width:100%;padding:12px;border-radius:12px;margin-top:8px}.admin-box{background:#fff7e6;border:2px solid #ff9800;padding:12px;border-radius:12px;margin-top:15px;display:none}
-.btn-perigo{background:#e53935;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px}.rodape{text-align:center;font-size:12px;color:#555;margin-top:15px;border-top:1px solid #eee;padding-top:10px}.rodape b{color:#1a5c2a}
-.config-box{background:#fff;border:1px solid #ffcc80;border-radius:10px;padding:10px;margin-top:10px}.config-box input{padding:10px;margin:5px 0;border:1.5px solid #ddd!important}.btn-laranja{background:#ff9800;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:bold;width:100%}
-.logo-texto{background:#fff;border:1px solid #eee;border-radius:15px;padding:16px 10px;text-align:center;margin-bottom:12px}.logo-texto .igreja{font-size:13px;letter-spacing:4px;font-weight:bold}.logo-texto .reobote{font-size:36px;font-weight:900;font-family:Georgia,serif}.logo-texto .lugares{font-size:13px;letter-spacing:3px}.logo-img{max-width:350px;border-radius:12px;margin:0 auto 8px;display:block}
+*{box-sizing:border-box}body{font-family:Arial;background:#f0f2f5;margin:0;padding:12px;color:#222}
+.card{background:#fff;border-radius:15px;padding:16px;max-width:450px;margin:auto;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+h1{text-align:center;color:#1a5c2a;font-size:22px;margin:10px 0}h2{color:#1a5c2a;font-size:18px;margin:16px 0 8px}
+.slot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid #eee;border-radius:10px;margin:6px 0;background:#fff}
+.slot b{font-size:17px;color:#222}
+.vagas{font-size:12px;color:#ff9800;font-weight:bold;line-height:1.4;display:block;margin-top:2px}
+.vagas-livre{font-size:12px;color:#888;font-weight:bold;display:block;margin-top:2px}
+.vagas-cheio{font-size:12px;color:#e53935;font-weight:bold}
+.btn-verde{background:#25D366;color:#fff;border:none;padding:10px 12px;border-radius:20px;font-weight:bold;white-space:nowrap;flex-shrink:0;cursor:pointer}
+input{width:100%;padding:14px;border-radius:12px;border:2px solid #25D366;font-size:16px;margin:10px 0;background:#fff;color:#222}
+.pedidos{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px;line-height:1.6;color:#333}.btn-share{background:#25D366;color:#fff;border:none;width:100%;padding:15px;border-radius:12px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
+.btn-cinza{background:#fff;border:1px solid #ccc;width:100%;padding:12px;border-radius:12px;margin-top:8px;color:#333;cursor:pointer}.admin-box{background:#fff7e6;border:2px solid #ff9800;padding:12px;border-radius:12px;margin-top:15px;display:none}
+.admin-box b{color:#7a3b00}.btn-perigo{background:#e53935;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px}.rodape{text-align:center;font-size:12px;color:#555;margin-top:15px;border-top:1px solid #eee;padding-top:10px}.rodape b{color:#1a5c2a}.rodape a{color:#25D366;font-weight:bold;text-decoration:none}
+.config-box{background:#fff;border:1px solid #ffcc80;border-radius:10px;padding:10px;margin-top:10px}.config-box b{color:#333}.config-box span{color:#666}.config-box input{padding:10px;margin:5px 0;border:1.5px solid #ddd!important;background:#fff!important;color:#222!important}.btn-laranja{background:#ff9800;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:bold;width:100%;cursor:pointer}
+.logo-texto{background:#fff;border:1px solid #eee;border-radius:15px;padding:16px 10px;text-align:center;margin-bottom:12px}.logo-texto .igreja{color:#000;font-size:13px;letter-spacing:4px;font-weight:bold}.logo-texto .reobote{color:#000;font-size:36px;font-weight:900;font-family:Georgia,serif;line-height:1.1}.logo-texto .lugares{color:#000;font-size:13px;letter-spacing:3px}.logo-img{max-width:350px;border-radius:12px;margin:0 auto 8px;display:block}
 #neveCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none}
 #fundoModal,#fundoModalAdmin{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:10000;align-items:center;justify-content:center;padding:16px}
 #caixaModal,#caixaModalAdmin{background:#fff;border-radius:18px;padding:20px;width:100%;max-width:380px;text-align:center}
 .btn-confirmar{background:#25D366;color:#fff;border:none;width:100%;padding:15px;border-radius:12px;font-size:17px;font-weight:bold}.btn-cancelar{background:#fff;border:1px solid #ccc;width:100%;padding:12px;border-radius:12px;margin-top:8px}
-body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{background:#1e1e1e;color:#eee}.modo-escuro h1,.modo-escuro h2,.modo-escuro .rodape b{color:#7ddb8a}.modo-escuro .slot{border-color:#333}.modo-escuro .pedidos{background:#2a2a1a}.modo-escuro .admin-box{background:#2b1d00!important}.modo-escuro .config-box{background:#1e1e1e!important;border-color:#444!important}.modo-escuro .config-box input{background:#2a2a2a!important;color:#fff!important}
-.btn-modo{background:#222;color:#fff;border:none;width:100%;padding:12px;border-radius:12px;margin-top:8px;font-weight:bold}.modo-escuro .btn-modo{background:#fff;color:#222}
+.btn-modo{background:#222;color:#fff;border:none;width:100%;padding:12px;border-radius:12px;margin-top:8px;font-weight:bold}
 .titulo-piscando{animation:piscar 6.5s ease-in-out infinite}@keyframes piscar{0%,100%{opacity:1}50%{opacity:.35}}
-.cores{display:flex;gap:6px;margin:8px 0}.cores button{flex:1;height:32px;border-radius:8px;border:2px solid #ccc}
-.linha-toggle{display:flex;justify-content:space-between;align-items:center;background:#fff8e1;border:1px solid #ffcc80;border-radius:10px;padding:8px 10px;margin:6px 0}.linha-toggle input{width:auto!important;transform:scale(1.4)}
+.cores{display:flex;gap:6px;margin:8px 0}.cores button{flex:1;height:32px;border-radius:8px;border:2px solid #ccc;cursor:pointer}
+.linha-toggle{display:flex;justify-content:space-between;align-items:center;background:#fff8e1;border:1px solid #ffcc80;border-radius:10px;padding:8px 10px;margin:6px 0}.linha-toggle b{font-size:13px;color:#333}.linha-toggle input{width:auto!important;transform:scale(1.4);margin:0!important}
 #previewLogo{max-width:280px;border-radius:10px;display:none;margin:8px auto}
+/* MODO ESCURO - CORES CORRIGIDAS */
+body.modo-escuro{background:#121212!important;color:#eee}
+.modo-escuro .card{background:#1e1e1e;color:#eee;box-shadow:none}
+.modo-escuro h1,.modo-escuro h2,.modo-escuro .rodape b{color:#7ddb8a}
+.modo-escuro .slot{background:#1e1e1e;border-color:#333}
+.modo-escuro .slot b{color:#fff}
+.modo-escuro .vagas{color:#ffb74d}
+.modo-escuro .vagas-livre{color:#aaa}
+.modo-escuro .vagas-cheio{color:#ff8a80}
+.modo-escuro .pedidos{background:#2a2a1a;color:#eee}
+.modo-escuro #preenchidos{background:#222!important;color:#eee}
+.modo-escuro .logo-texto{background:#222;border-color:#333}
+.modo-escuro .logo-texto div{color:#fff!important}
+.modo-escuro .admin-box{background:#2b1d00!important;border-color:#ff9800!important}
+.modo-escuro .admin-box b{color:#ffcc80!important}
+.modo-escuro .admin-box span,.modo-escuro .admin-box p{color:#eee!important}
+.modo-escuro .config-box{background:#1e1e1e!important;border-color:#444!important}
+.modo-escuro .config-box b{color:#fff!important}
+.modo-escuro .config-box span,.modo-escuro .config-box p{color:#ccc!important}
+.modo-escuro .config-box input{background:#2a2a2a!important;color:#fff!important;border-color:#555!important}
+.modo-escuro .btn-cinza{background:#333!important;color:#fff!important;border-color:#555!important}
+.modo-escuro .btn-modo{background:#fff;color:#222}
+.modo-escuro .linha-toggle{background:#2a2a2a!important;border-color:#555!important}
+.modo-escuro .linha-toggle b{color:#fff!important}
+.modo-escuro #caixaModal,.modo-escuro #caixaModalAdmin{background:#222!important;color:#fff}
+.modo-escuro #caixaModal h3{color:#7ddb8a!important}
+.modo-escuro #nomeModal{background:#333!important;color:#fff!important;border-color:#555!important}
+.modo-escuro .btn-cancelar{background:#333!important;color:#fff!important;border-color:#555!important}
+.modo-escuro .rodape{color:#aaa!important}
 </style></head>
 <body>
 <canvas id="neveCanvas"></canvas>
@@ -27,7 +62,7 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <div class="logo-texto" id="cabecalhoTopo"><img id="logoTopo" class="logo-img" style="display:none"><div class="igreja" id="txtIgreja">IGREJA BATISTA</div><div class="reobote" id="txtNome">REOBOTE</div><div class="lugares" id="txtSub">LUGARES AMPLOS</div></div>
 <h1 class="titulo-piscando">🙏 24 HORAS DE ORAÇÃO</h1>
 <p style="text-align:center">Sexta 17h até Sábado 17h<br><b>Bairro Laranjeiras</b><br><span id="textoVagasTopo" style="font-size:12px;color:#666"></span><br><span id="status" style="font-size:12px;color:orange">Carregando da planilha...</span></p>
-<p style="text-align:center;font-size:14px">👇 Escolha o horário e digite seu nome:</p>
+<p style="text-align:center;font-size:14px;color:#555">👇 Escolha o horário e digite seu nome:</p>
 <h2>✅ Horários com VAGAS</h2><div id="livres"></div>
 <h2>🔒 Horários CHEIOS / Ocupados</h2><div id="preenchidos" style="background:#f5f5f5;padding:10px;border-radius:10px;font-size:13px"></div>
 <div class="pedidos" style="margin-top:15px"><b>Pedidos de Oração:</b><br>1) Irmãos enfermos<br>2) Ministérios<br>3) Financeiro<br>4) Empregos<br>5) Espiritual / abatimento<br>6) Bairro Laranjeiras - libertação<br>7) Evangelizados</div>
@@ -62,7 +97,7 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <button class="btn-perigo" onclick="limparTudo()">🗑️ LIMPAR TODA A LISTA</button><button class="btn-cinza" onclick="sairAdmin()">Sair do modo Admin</button>
 </div>
 <p style="text-align:center;font-size:11px;color:#999;cursor:pointer" onclick="entrarAdmin()">Acesso do Administrador</p>
-<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a href="#" target="_blank" style="color:#25D366;font-weight:bold;text-decoration:none">👉 Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Versão 1.0.48</span></p>
+<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a href="#" target="_blank">👉 Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Versão 1.0.49</span></p>
 </div>
 <div id="fundoModal" onclick="if(event.target===this)fecharModal()"><div id="caixaModal"><h3>🙏 Reservar horário</h3><p id="textoModal"></p><input id="nomeModal" placeholder="Digite seu nome..."><button class="btn-confirmar" onclick="confirmarReserva()">✅ Confirmar Reserva</button><button class="btn-cancelar" onclick="fecharModal()">Cancelar</button></div></div>
 <div id="fundoModalAdmin" onclick="if(event.target===this)fecharModalAdmin()"><div id="caixaModalAdmin"><h3>🔒 Admin</h3><input id="senhaAdminInput" type="password" placeholder="Senha do Admin..."><button class="btn-confirmar" onclick="confirmarAdmin()" style="background:#ff9800">🔓 Entrar</button><button class="btn-cancelar" onclick="fecharModalAdmin()">Cancelar</button></div></div>
@@ -96,9 +131,9 @@ function render(){
  horarios.forEach(h=>{
   if(desativados.includes(h.key))return;
   let l=dados[h.key]||[];let rest=maxVagas-l.length;
-  let sub=l.length===0?maxVagas+" vagas livres":rest+" vagas livres - "+l.join(" / ")+" ("+l.length+"/"+maxVagas+")";
-  if(rest>0)livres+='<div class="slot"><span><b>'+h.label+'</b><br><span style="font-size:12px;color:#888">'+sub+'</span></span><button class="btn-verde" onclick="ocupar(\''+h.key+'\',\''+h.label+'\')">+ Entrar</button></div>';
-  else cheios+='<div style="padding:8px;border-bottom:1px solid #eee"><b>'+h.label+'</b> - CHEIO - '+l.join(" / ")+'</div>';
+  let sub=l.length===0?'<span class="vagas-livre">'+maxVagas+' vagas livres</span>':'<span class="vagas">'+rest+' vagas livres - '+l.join(' / ')+' ('+l.length+'/'+maxVagas+')</span>';
+  if(rest>0)livres+='<div class="slot"><span><b>'+h.label+'</b>'+sub+'</span><button class="btn-verde" onclick="ocupar(\''+h.key+'\',\''+h.label+'\')">+ Entrar também</button></div>';
+  else cheios+='<div style="padding:8px;border-bottom:1px solid #eee"><b>'+h.label+'</b> - <span class="vagas-cheio">CHEIO - 0 vagas livres</span> - '+l.join(' / ')+'</div>';
  });
  document.getElementById("livres").innerHTML=livres||"Todos cheios!";
  document.getElementById("preenchidos").innerHTML=cheios||"Nenhum horário cheio ainda.";
@@ -125,7 +160,7 @@ function prepararLogo(input){let f=input.files[0];if(!f)return;if(f.size>800000)
 async function salvarCabecalho(){
  let novo={igreja:document.getElementById("cfgIgreja").value.trim()||cabecalho.igreja,nome:document.getElementById("cfgNome").value.trim()||cabecalho.nome,sub:document.getElementById("cfgSub").value.trim()||cabecalho.sub,logo:document.getElementById("cfgLogoUrl").value.trim()||logoTemp||cabecalho.logo,mostrarIgreja:document.getElementById("chkIgreja").checked,mostrarNome:document.getElementById("chkNome").checked,mostrarSub:document.getElementById("chkSub").checked,mostrarLogo:document.getElementById("chkLogo").checked,logoTamanho:parseInt(document.getElementById("rangeLogo").value||180)};
  cabecalho=novo;try{localStorage.setItem('oracao_cabecalho_bak',JSON.stringify(novo))}catch(e){}aplicarCabecalho();
- if(novo.logo.startsWith("data:")){try{localStorage.setItem('oracao_logo_local',novo.logo)}catch(e){}alert("Salvo! Foto só nesse celular.");return}
+ if(novo.logo.startsWith("data:")){try{localStorage.setItem('oracao_logo_local',novo.logo)}catch(e){}document.getElementById("cabecalhoStatus").textContent="✅ Salvo! Foto só nesse celular.";alert("Salvo!");return}
  try{await fetch(URL_PLANILHA,{method:"POST",body:JSON.stringify({acao:"cabecalho",cabecalho:novo})});alert("Salvo! Vale pra todos.")}catch(e){alert("Salvo nesse celular.")}
 }
 async function removerLogo(){if(!confirm("Remover logo e voltar original?"))return;cabecalho={igreja:"IGREJA BATISTA",nome:"REOBOTE",sub:"LUGARES AMPLOS",logo:"",mostrarIgreja:true,mostrarNome:true,mostrarSub:true,mostrarLogo:true,logoTamanho:180};localStorage.removeItem('oracao_cabecalho_bak');try{await fetch(URL_PLANILHA,{method:"POST",body:JSON.stringify({acao:"cabecalho",cabecalho:cabecalho})})}catch(e){}aplicarCabecalho();alert("Voltou ao original!")}

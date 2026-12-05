@@ -74,6 +74,8 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 .linha-toggle{display:flex;justify-content:space-between;align-items:center;background:#fff8e1;border:1px solid #ffcc80;border-radius:10px;padding:8px 10px;margin:6px 0}
 .linha-toggle b{font-size:13px;color:#333}.linha-toggle input{width:auto!important;margin:0!important;transform:scale(1.4)}
 .modo-escuro .linha-toggle{background:#2a2a2a!important;border-color:#555!important}.modo-escuro .linha-toggle b{color:#fff!important}
+.botoes-tamanho{display:flex;gap:8px;margin:6px 0}.botoes-tamanho button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:bold;font-size:16px;background:#1a5c2a;color:#fff}
+#rangeLogo{width:100%!important;accent-color:#1a5c2a}
 </style>
 </head>
 <body>
@@ -108,6 +110,13 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <span style="font-size:12px">Ou envie a foto do celular:</span>
 <input id="cfgLogoFile" type="file" accept="image/*" onchange="prepararLogo(this)" style="border:1px dashed #ff9800;background:#fff8e1!important">
 <img id="previewLogo">
+<div style="background:#e8f5e9;border:1px solid #a5d6a7;border-radius:10px;padding:10px;margin-top:10px">
+<b style="font-size:13px">📐 TAMANHO DO LOGO</b><br>
+<span id="txtTamanhoLogo" style="font-size:13px;font-weight:bold;color:#1a5c2a">Tamanho atual: 180px</span>
+<input id="rangeLogo" type="range" min="80" max="350" step="10" value="180" oninput="mudarTamanhoLogo(this.value)">
+<div class="botoes-tamanho"><button onclick="mudarTamanhoLogo(-20)">➖ Menor</button><button onclick="mudarTamanhoLogo(20)">➕ Maior</button></div>
+<div style="display:flex;gap:6px;margin-top:6px"><button class="btn-cinza" style="margin:0" onclick="mudarTamanhoLogoPara(120)">Pequeno</button><button class="btn-cinza" style="margin:0" onclick="mudarTamanhoLogoPara(180)">Médio</button><button class="btn-cinza" style="margin:0" onclick="mudarTamanhoLogoPara(280)">Grande</button></div>
+</div>
 <p id="cabecalhoStatus" style="font-size:12px;text-align:center;margin:6px 0;color:#555"></p>
 <button class="btn-upload" onclick="salvarCabecalho()">&#128190; SALVAR CABE&Ccedil;ALHO</button>
 <button class="btn-cinza" onclick="mostrarTudoCabecalho()">👁️ Mostrar tudo de novo</button>
@@ -128,7 +137,7 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <button class="btn-cinza" onclick="sairAdmin()">Sair do modo Admin</button>
 </div>
 <p class="link-admin" onclick="entrarAdmin()">Acesso do Administrador</p>
-<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.38</span></p>
+<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.39</span></p>
 </div>
 <div id="fundoModal" onclick="if(event.target===this) fecharModal()">
   <div id="caixaModal">
@@ -151,12 +160,12 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
   </div>
 </div>
 <script>
-const VERSAO_ATUAL = "1.0.38";
+const VERSAO_ATUAL = "1.0.39";
 const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbw_ifgNFOQm6iA3NzUSyEIyPdjIvgaI8ijJHWng67Ip09yg64eq4Yo4c0lw2N6ytLPk/exec";
 let dados = null;
 let cfg=JSON.parse(localStorage.getItem('oracao_cfg')||'{}');
 let maxVagas=cfg.vagas||5, tempoRefresh=cfg.tempo||50, corFundo=cfg.cor||'#f0f2f5', neveLigada=false, desativados=cfg.desativados||[];
-let cabecalho = {igreja:"IGREJA BATISTA", nome:"REOBOTE", sub:"LUGARES AMPLOS", logo:"https://drive.google.com/uc?export=view&id=1ToHkSSWKbuMiLVIrZcnoPduauC6RToyn", mostrarIgreja:true, mostrarNome:true, mostrarSub:true, mostrarLogo:true};
+let cabecalho = {igreja:"IGREJA BATISTA", nome:"REOBOTE", sub:"LUGARES AMPLOS", logo:"https://drive.google.com/uc?export=view&id=1ToHkSSWKbuMiLVIrZcnoPduauC6RToyn", mostrarIgreja:true, mostrarNome:true, mostrarSub:true, mostrarLogo:true, logoTamanho:180};
 let logoTemporario = "";
 let cabecalhoJaCarregou = false;
 const SENHA_HASH_PADRAO = 3945371243;
@@ -166,17 +175,18 @@ async function carregarSenhaGlobal(){ try{ let r = await fetch(URL_PLANILHA + "?
 async function carregarCabecalho(){
   if(cabecalhoJaCarregou) return;
   cabecalhoJaCarregou = true;
-  try{ let bak = JSON.parse(localStorage.getItem('oracao_cabecalho_bak')||'null'); if(bak && bak.nome!==undefined) cabecalho = Object.assign({mostrarIgreja:true,mostrarNome:true,mostrarSub:true,mostrarLogo:true}, bak); }catch(e){}
+  try{ let bak = JSON.parse(localStorage.getItem('oracao_cabecalho_bak')||'null'); if(bak && bak.nome!==undefined) cabecalho = Object.assign({mostrarIgreja:true,mostrarNome:true,mostrarSub:true,mostrarLogo:true,logoTamanho:180}, bak); }catch(e){}
   aplicarCabecalho();
   try{
     let r = await fetch(URL_PLANILHA + "?cabecalho=1&t=" + Date.now());
     let j = await r.json();
     if(j.inscritos) return;
-    if(j.igreja!==undefined || j.logo!==undefined){ cabecalho = Object.assign({mostrarIgreja:true,mostrarNome:true,mostrarSub:true,mostrarLogo:true}, j); localStorage.setItem('oracao_cabecalho_bak', JSON.stringify(cabecalho)); aplicarCabecalho(); }
+    if(j.igreja!==undefined || j.logo!==undefined){ cabecalho = Object.assign({mostrarIgreja:true,mostrarNome:true,mostrarSub:true,mostrarLogo:true,logoTamanho:180}, j); localStorage.setItem('oracao_cabecalho_bak', JSON.stringify(cabecalho)); aplicarCabecalho(); }
   }catch(e){}
 }
 function aplicarCabecalho(){
   let mI = cabecalho.mostrarIgreja!==false, mN = cabecalho.mostrarNome!==false, mS = cabecalho.mostrarSub!==false, mL = cabecalho.mostrarLogo!==false;
+  let tam = parseInt(cabecalho.logoTamanho||180);
   document.getElementById('txtIgreja').textContent = cabecalho.igreja || "";
   document.getElementById('txtNome').textContent = cabecalho.nome || "";
   document.getElementById('txtSub').textContent = cabecalho.sub || "";
@@ -185,7 +195,7 @@ function aplicarCabecalho(){
   document.getElementById('txtSub').style.display = mS ? 'block' : 'none';
   document.getElementById('linhaTopo').style.display = (mI||mN||mS) ? 'block' : 'none';
   let img = document.getElementById('logoTopo');
-  if(cabecalho.logo && mL){ img.src = cabecalho.logo; img.style.display='block'; } else { img.style.display='none'; }
+  if(cabecalho.logo && mL){ img.src = cabecalho.logo; img.style.display='block'; img.style.width=tam+'px'; img.style.maxWidth=tam+'px'; img.style.maxHeight=tam+'px'; } else { img.style.display='none'; }
   let foco = document.activeElement ? document.activeElement.id : "";
   if(foco !== "cfgIgreja") document.getElementById('cfgIgreja').value = cabecalho.igreja || "";
   if(foco !== "cfgNome") document.getElementById('cfgNome').value = cabecalho.nome || "";
@@ -195,9 +205,26 @@ function aplicarCabecalho(){
   document.getElementById('chkNome').checked = mN;
   document.getElementById('chkSub').checked = mS;
   document.getElementById('chkLogo').checked = mL;
+  document.getElementById('rangeLogo').value = tam;
+  document.getElementById('txtTamanhoLogo').textContent = 'Tamanho atual: '+tam+'px';
+  let pv = document.getElementById('previewLogo'); if(pv && pv.style.display!=='none' && pv.src){ pv.style.width=tam+'px'; pv.style.maxWidth=tam+'px'; }
 }
+function mudarTamanhoLogo(valor){
+  let atual = parseInt(cabecalho.logoTamanho||180);
+  let novoTam;
+  if(typeof valor === 'string' && valor.length>3){ novoTam = parseInt(valor); }
+  else { novoTam = atual + parseInt(valor); }
+  if(isNaN(novoTam)) novoTam = 180;
+  novoTam = Math.max(80, Math.min(350, novoTam));
+  cabecalho.logoTamanho = novoTam;
+  document.getElementById('rangeLogo').value = novoTam;
+  document.getElementById('txtTamanhoLogo').textContent = 'Tamanho atual: '+novoTam+'px';
+  let img = document.getElementById('logoTopo');
+  if(img.style.display!=='none'){ img.style.width=novoTam+'px'; img.style.maxWidth=novoTam+'px'; img.style.maxHeight=novoTam+'px'; }
+  let pv = document.getElementById('previewLogo'); if(pv){ pv.style.width=novoTam+'px'; pv.style.maxWidth=novoTam+'px'; }
+}
+function mudarTamanhoLogoPara(t){ cabecalho.logoTamanho = t; document.getElementById('rangeLogo').value=t; document.getElementById('txtTamanhoLogo').textContent='Tamanho atual: '+t+'px'; let img=document.getElementById('logoTopo'); if(img.style.display!=='none'){ img.style.width=t+'px'; img.style.maxWidth=t+'px'; img.style.maxHeight=t+'px'; } }
 function preverCabecalho(){
-  // Mostra na hora no topo, antes mesmo de salvar, pra você ver como vai ficar
   cabecalho.igreja = document.getElementById('cfgIgreja').value;
   cabecalho.nome = document.getElementById('cfgNome').value;
   cabecalho.sub = document.getElementById('cfgSub').value;
@@ -206,6 +233,7 @@ function preverCabecalho(){
   cabecalho.mostrarNome = document.getElementById('chkNome').checked;
   cabecalho.mostrarSub = document.getElementById('chkSub').checked;
   cabecalho.mostrarLogo = document.getElementById('chkLogo').checked;
+  cabecalho.logoTamanho = parseInt(document.getElementById('rangeLogo').value||180);
   document.getElementById('txtIgreja').textContent = cabecalho.igreja;
   document.getElementById('txtNome').textContent = cabecalho.nome;
   document.getElementById('txtSub').textContent = cabecalho.sub;
@@ -214,7 +242,8 @@ function preverCabecalho(){
   document.getElementById('txtSub').style.display = cabecalho.mostrarSub ? 'block' : 'none';
   document.getElementById('linhaTopo').style.display = (cabecalho.mostrarIgreja||cabecalho.mostrarNome||cabecalho.mostrarSub) ? 'block' : 'none';
   let img = document.getElementById('logoTopo');
-  if(cabecalho.logo && cabecalho.mostrarLogo){ img.src = cabecalho.logo; img.style.display='block'; } else { img.style.display='none'; }
+  if(cabecalho.logo && cabecalho.mostrarLogo){ img.src = cabecalho.logo; img.style.display='block'; img.style.width=cabecalho.logoTamanho+'px'; img.style.maxWidth=cabecalho.logoTamanho+'px'; img.style.maxHeight=cabecalho.logoTamanho+'px'; } else { img.style.display='none'; }
+  document.getElementById('txtTamanhoLogo').textContent = 'Tamanho atual: '+cabecalho.logoTamanho+'px';
 }
 function mostrarTudoCabecalho(){
   document.getElementById('chkIgreja').checked=true; document.getElementById('chkNome').checked=true; document.getElementById('chkSub').checked=true; document.getElementById('chkLogo').checked=true;
@@ -223,7 +252,7 @@ function mostrarTudoCabecalho(){
 function prepararLogo(input){
   let f = input.files[0]; if(!f) return;
   let reader = new FileReader();
-  reader.onload = function(e){ logoTemporario = e.target.result; let p = document.getElementById('previewLogo'); p.src = logoTemporario; p.style.display='block'; alert('Foto pronta! Agora clica em SALVAR CABEÇALHO.'); };
+  reader.onload = function(e){ logoTemporario = e.target.result; let p = document.getElementById('previewLogo'); p.src = logoTemporario; p.style.display='block'; p.style.width=(cabecalho.logoTamanho||180)+'px'; alert('Foto pronta! Ajusta o tamanho na barrinha e clica em SALVAR CABEÇALHO.'); };
   reader.readAsDataURL(f);
 }
 async function salvarCabecalho(){
@@ -239,7 +268,8 @@ async function salvarCabecalho(){
     mostrarIgreja: document.getElementById('chkIgreja').checked,
     mostrarNome: document.getElementById('chkNome').checked,
     mostrarSub: document.getElementById('chkSub').checked,
-    mostrarLogo: document.getElementById('chkLogo').checked
+    mostrarLogo: document.getElementById('chkLogo').checked,
+    logoTamanho: parseInt(document.getElementById('rangeLogo').value||180)
   };
   document.getElementById('cabecalhoStatus').textContent='Salvando...';
   cabecalho = novo;
@@ -247,21 +277,21 @@ async function salvarCabecalho(){
   aplicarCabecalho();
   if(novo.logo && novo.logo.startsWith('data:')){
     localStorage.setItem('oracao_logo_local', novo.logo);
-    try{ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'cabecalho', cabecalho: {igreja:novo.igreja, nome:novo.nome, sub:novo.sub, logo:"", mostrarIgreja:novo.mostrarIgreja, mostrarNome:novo.mostrarNome, mostrarSub:novo.mostrarSub, mostrarLogo:novo.mostrarLogo})}); }catch(e){}
-    document.getElementById('cabecalhoStatus').textContent='✅ Salvo! Foto só nesse celular.';
-    alert('Salvo!');
+    try{ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'cabecalho', cabecalho: {igreja:novo.igreja, nome:novo.nome, sub:novo.sub, logo:"", mostrarIgreja:novo.mostrarIgreja, mostrarNome:novo.mostrarNome, mostrarSub:novo.mostrarSub, mostrarLogo:novo.mostrarLogo, logoTamanho:novo.logoTamanho})}); }catch(e){}
+    document.getElementById('cabecalhoStatus').textContent='✅ Salvo! Tamanho '+novo.logoTamanho+'px. Foto só nesse celular.';
+    alert('Salvo! Tamanho '+novo.logoTamanho+'px');
     return;
   }
   try{
     await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'cabecalho', cabecalho: novo})});
-    document.getElementById('cabecalhoStatus').textContent='✅ Salvo! Vale pra todos.';
+    document.getElementById('cabecalhoStatus').textContent='✅ Salvo! Tamanho '+novo.logoTamanho+'px. Vale pra todos.';
   }catch(e){ document.getElementById('cabecalhoStatus').textContent='✅ Salvo nesse celular.'; }
   logoTemporario = "";
-  alert('Salvo! Agora o topo está do jeito que você deixou.');
+  alert('Salvo! Logo com '+novo.logoTamanho+'px');
 }
 async function removerLogo(){
   if(!confirm('Remover logotipo e voltar texto original?')) return;
-  cabecalho = {igreja:"IGREJA BATISTA", nome:"REOBOTE", sub:"LUGARES AMPLOS", logo:"", mostrarIgreja:true, mostrarNome:true, mostrarSub:true, mostrarLogo:true};
+  cabecalho = {igreja:"IGREJA BATISTA", nome:"REOBOTE", sub:"LUGARES AMPLOS", logo:"", mostrarIgreja:true, mostrarNome:true, mostrarSub:true, mostrarLogo:true, logoTamanho:180};
   localStorage.removeItem('oracao_logo_local'); localStorage.removeItem('oracao_cabecalho_bak'); logoTemporario="";
   try{ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'cabecalho', cabecalho: cabecalho})}); }catch(e){}
   aplicarCabecalho();

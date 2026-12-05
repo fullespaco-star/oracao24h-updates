@@ -25,7 +25,7 @@ input{width:100%;padding:14px;border-radius:12px;border:2px solid #25D366;font-s
 .logo-texto{background:#fff;border:1px solid #eee;border-radius:15px;padding:16px 10px;text-align:center;margin-bottom:12px}
 .logo-texto .igreja{color:#000;font-size:13px;letter-spacing:4px;font-weight:bold}.logo-texto .reobote{color:#000;font-size:36px;font-weight:900;letter-spacing:2px;line-height:1.1;font-family:Georgia,serif}.logo-texto .lugares{color:#000;font-size:13px;letter-spacing:3px;margin-top:2px}.logo-texto .linha{width:60px;height:2px;background:#000;margin:8px auto}
 .logo-img{max-width:350px;max-height:350px;border-radius:12px;margin:0 auto 8px;display:block;object-fit:contain}
-.vagas{font-size:12px;color:#ff9800;font-weight:bold}.vagas-cheio{font-size:12px;color:#e53935;font-weight:bold}.vagas-livre{font-size:12px;color:#888;font-weight:bold}
+.vagas{font-size:12px;color:#ff9800;font-weight:bold}.vagas-livre{font-size:12px;color:#888;font-weight:bold}
 .btn-neve{background:#2196F3;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%}.btn-neve-off{background:#90caf9;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%}
 #neveCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none}
 body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{background:#1e1e1e;color:#eee}.modo-escuro h1,.modo-escuro h2,.modo-escuro .rodape b{color:#7ddb8a}.modo-escuro .slot{border-color:#333}.modo-escuro .pedidos{background:#2a2a1a;color:#eee}.modo-escuro .vagas{color:#ff9800}.modo-escuro #preenchidos{background:#222!important;color:#eee}.modo-escuro .logo-texto{background:#222;border-color:#333}.modo-escuro .logo-texto div{color:#fff!important}.modo-escuro .logo-texto .linha{background:#fff}
@@ -35,40 +35,23 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 @keyframes piscar-lento{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.02)}}
 .modo-escuro .admin-box{background:#2b1d00!important;border-color:#ff9800!important}.modo-escuro .admin-box b{color:#ffcc80!important}.modo-escuro .admin-box span,.modo-escuro .admin-box p{color:#eee!important}.modo-escuro .config-box{background:#1e1e1e!important;border-color:#444!important}.modo-escuro .config-box b{color:#fff!important}.modo-escuro .config-box span,.modo-escuro .config-box p{color:#ccc!important}.modo-escuro .config-box input{background:#2a2a2a!important;color:#fff!important;border-color:#555!important}.modo-escuro .btn-cinza{background:#333!important;color:#fff!important;border-color:#555!important}.modo-escuro #listaAdmin,.modo-escuro #listaDesativar{color:#fff!important}.modo-escuro #listaDesativar span{color:#fff!important}.modo-escuro .rodape{color:#aaa!important}.modo-escuro .link-admin{color:#888!important}
 .admin-linha{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #e0e0e0}
-.admin-linha .info{flex:1;min-width:0}
-.admin-linha b{font-size:12px;display:block}
-.admin-linha .nomes{font-size:11px;word-break:break-word;line-height:1.3;color:#666}
-.admin-botoes{display:flex;gap:4px;flex-shrink:0}
-.admin-botoes button{padding:5px 10px;border:none;border-radius:6px;font-weight:bold;color:#fff;font-size:11px;cursor:pointer;white-space:nowrap}
+.admin-linha .info{flex:1;min-width:0}.admin-linha b{font-size:12px;display:block}.admin-linha .nomes{font-size:11px;word-break:break-word;line-height:1.3;color:#666}
+.admin-botoes{display:flex;gap:4px;flex-shrink:0}.admin-botoes button{padding:5px 10px;border:none;border-radius:6px;font-weight:bold;color:#fff;font-size:11px;cursor:pointer;white-space:nowrap}
 .btn-limpar{background:#e53935}.btn-editar{background:#ff9800}
-.modo-escuro .admin-linha{border-bottom-color:#444}
-.modo-escuro .admin-linha .nomes{color:#ccc}
+.modo-escuro .admin-linha{border-bottom-color:#444}.modo-escuro .admin-linha .nomes{color:#ccc}
 #fundoModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:10000;align-items:center;justify-content:center;padding:16px}
 #caixaModal{background:#fff;border-radius:18px;padding:20px;width:100%;max-width:380px;text-align:center}
-#caixaModal h3{margin:0 0 4px;color:#1a5c2a;font-size:20px}
-#caixaModal p{margin:0 0 10px;color:#666;font-size:14px}
-#nomeModal{font-size:18px;text-align:center}
+#caixaModal h3{margin:0 0 4px;color:#1a5c2a;font-size:20px}#caixaModal p{margin:0 0 10px;color:#666;font-size:14px}#nomeModal{font-size:18px;text-align:center}
 .btn-confirmar{background:#25D366;color:#fff;border:none;width:100%;padding:15px;border-radius:12px;font-size:17px;font-weight:bold;margin-top:4px}
 .btn-cancelar{background:#fff;border:1px solid #ccc;width:100%;padding:12px;border-radius:12px;margin-top:8px;font-size:15px}
-.modo-escuro #caixaModal{background:#222!important;color:#fff}
-.modo-escuro #caixaModal h3{color:#7ddb8a!important}
-.modo-escuro #caixaModal p{color:#ccc!important}
-.modo-escuro #nomeModal{background:#333!important;color:#fff!important;border-color:#555!important}
-.modo-escuro .btn-cancelar{background:#333!important;color:#fff!important;border-color:#555!important}
-.campo-senha{position:relative;display:flex;align-items:center}
-.campo-senha input{padding-right:48px}
+.modo-escuro #caixaModal{background:#222!important;color:#fff}.modo-escuro #caixaModal h3{color:#7ddb8a!important}.modo-escuro #caixaModal p{color:#ccc!important}.modo-escuro #nomeModal{background:#333!important;color:#fff!important;border-color:#555!important}.modo-escuro .btn-cancelar{background:#333!important;color:#fff!important;border-color:#555!important}
+.campo-senha{position:relative;display:flex;align-items:center}.campo-senha input{padding-right:48px}
 .btn-olho{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:20px;cursor:pointer;padding:6px}
-.check-mostrar{display:flex;align-items:center;gap:6px;font-size:13px;color:#666;margin:2px 0 8px;text-align:left}
-.check-mostrar input{width:auto;margin:0;padding:0}
-.modo-escuro .check-mostrar{color:#ccc!important}
+.check-mostrar{display:flex;align-items:center;gap:6px;font-size:13px;color:#666;margin:2px 0 8px;text-align:left}.check-mostrar input{width:auto;margin:0;padding:0}.modo-escuro .check-mostrar{color:#ccc!important}
 #fundoModalAdmin{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:10001;align-items:center;justify-content:center;padding:16px}
 #caixaModalAdmin{background:#fff;border-radius:18px;padding:20px;width:100%;max-width:380px;text-align:center}
-#caixaModalAdmin h3{margin:0 0 4px;color:#7a3b00;font-size:20px}
-#caixaModalAdmin p{margin:0 0 10px;color:#666;font-size:14px}
-.modo-escuro #caixaModalAdmin{background:#222!important;color:#fff}
-.modo-escuro #caixaModalAdmin h3{color:#ffcc80!important}
-.modo-escuro #caixaModalAdmin p{color:#ccc!important}
-.modo-escuro #senhaAdminInput{background:#333!important;color:#fff!important;border-color:#555!important}
+#caixaModalAdmin h3{margin:0 0 4px;color:#7a3b00;font-size:20px}#caixaModalAdmin p{margin:0 0 10px;color:#666;font-size:14px}
+.modo-escuro #caixaModalAdmin{background:#222!important;color:#fff}.modo-escuro #caixaModalAdmin h3{color:#ffcc80!important}.modo-escuro #caixaModalAdmin p{color:#ccc!important}.modo-escuro #senhaAdminInput{background:#333!important;color:#fff!important;border-color:#555!important}
 #previewLogo{max-width:350px;max-height:350px;border-radius:10px;display:none;margin:8px auto;border:1px solid #ddd}
 .btn-upload{background:#1a5c2a;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%;margin-top:6px}
 .linha-toggle{display:flex;justify-content:space-between;align-items:center;background:#fff8e1;border:1px solid #ffcc80;border-radius:10px;padding:8px 10px;margin:6px 0}
@@ -76,6 +59,7 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 .modo-escuro .linha-toggle{background:#2a2a2a!important;border-color:#555!important}.modo-escuro .linha-toggle b{color:#fff!important}
 .botoes-tamanho{display:flex;gap:8px;margin:6px 0}.botoes-tamanho button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:bold;font-size:16px;background:#1a5c2a;color:#fff}
 #rangeLogo{width:100%!important;accent-color:#1a5c2a}
+#btnTentar{display:none;background:#e53935;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px}
 </style>
 </head>
 <body>
@@ -87,6 +71,8 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <h1 class="titulo-piscando">&#128591; 24 HORAS DE ORA&Ccedil;&Atilde;O</h1>
 <p style="text-align:center">Sexta 17h at&eacute; S&aacute;bado 17h<br><b>Bairro Laranjeiras</b><br><span id="textoVagasTopo" style="font-size:12px;color:#666">Cada hor&aacute;rio tem 5 vagas - pode orar junto!</span></p>
 <p id="status" style="text-align:center;font-size:12px;color:orange">Carregando da planilha...</p>
+<button id="btnTentar" onclick="carregarDaPlanilha(true)">🔄 TENTAR DE NOVO</button>
+<p id="debugInfo" style="text-align:center;font-size:11px;color:#999;display:none"></p>
 <p style="text-align:center;font-size:14px;color:#555;margin:10px 0">👇 Escolha o horário e digite seu nome:</p>
 <h2>&#9989; Hor&aacute;rios com VAGAS</h2>
 <div id="livres">Carregando...</div>
@@ -138,7 +124,7 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <button class="btn-cinza" onclick="sairAdmin()">Sair do modo Admin</button>
 </div>
 <p class="link-admin" onclick="entrarAdmin()">Acesso do Administrador</p>
-<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.41</span></p>
+<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.44</span></p>
 </div>
 <div id="fundoModal" onclick="if(event.target===this) fecharModal()">
   <div id="caixaModal">
@@ -161,10 +147,10 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
   </div>
 </div>
 <script>
-const VERSAO_ATUAL = "1.0.41";
+const VERSAO_ATUAL = "1.0.44";
 const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbw_ifgNFOQm6iA3NzUSyEIyPdjIvgaI8ijJHWng67Ip09yg64eq4Yo4c0lw2N6ytLPk/exec";
-let dados = null;
-let cfg=JSON.parse(localStorage.getItem('oracao_cfg')||'{}');
+let dados = {};
+let cfg={}; try{cfg=JSON.parse(localStorage.getItem('oracao_cfg')||'{}');}catch(e){}
 let maxVagas=cfg.vagas||5, tempoRefresh=cfg.tempo||50, corFundo=cfg.cor||'#f0f2f5', neveLigada=false, desativados=cfg.desativados||[];
 let cabecalho = {igreja:"IGREJA BATISTA", nome:"REOBOTE", sub:"LUGARES AMPLOS", logo:"https://drive.google.com/uc?export=view&id=1ToHkSSWKbuMiLVIrZcnoPduauC6RToyn", mostrarIgreja:true, mostrarNome:true, mostrarSub:true, mostrarLogo:true, logoTamanho:180};
 let logoTemporario = "";
@@ -173,13 +159,9 @@ const SENHA_HASH_PADRAO = 3945371243;
 let senhaHash = SENHA_HASH_PADRAO;
 function hashSenha(s){ let h = 5381; for(let i=0; i<s.length; i++){ h = ((h*33) + s.charCodeAt(i)) >>> 0; } return h; }
 function destravarApp(){
-  try{
-    localStorage.removeItem('oracao_cabecalho_bak');
-    localStorage.removeItem('oracao_logo_local');
-    localStorage.removeItem('versao_vista');
-  }catch(e){}
+  try{ localStorage.removeItem('oracao_cabecalho_bak'); localStorage.removeItem('oracao_logo_local'); localStorage.removeItem('versao_vista'); }catch(e){}
   alert('Destravado! Vou recarregar limpo.');
-  location.href = location.pathname + '?v=141&limpar=1';
+  location.href = location.pathname + '?v=144&limpar=1';
 }
 if(location.search.includes('limpar=1')){
   try{ localStorage.removeItem('oracao_cabecalho_bak'); localStorage.removeItem('oracao_logo_local'); }catch(e){}
@@ -196,15 +178,15 @@ async function carregarCabecalho(){
   try{
     let ctrl = new AbortController(); setTimeout(()=>ctrl.abort(), 5000);
     let r = await fetch(URL_PLANILHA + "?cabecalho=1&t=" + Date.now(), {signal: ctrl.signal});
-    let j = await r.json();
-    if(j.inscritos) return;
+    let txt = await r.text();
+    let j = JSON.parse(txt);
     if(j.igreja!==undefined || j.logo!==undefined){
       if(j.logo && j.logo.length>5000) j.logo = cabecalho.logo;
       cabecalho = Object.assign({mostrarIgreja:true,mostrarNome:true,mostrarSub:true,mostrarLogo:true,logoTamanho:180}, j);
       try{ localStorage.setItem('oracao_cabecalho_bak', JSON.stringify(cabecalho)); }catch(e){}
       aplicarCabecalho();
     }
-  }catch(e){ document.getElementById('status').textContent='Sem conexão com o cabeçalho, mas os horários carregam normal.'; }
+  }catch(e){}
 }
 function aplicarCabecalho(){
   try{
@@ -281,17 +263,7 @@ async function salvarCabecalho(){
   let vNome = document.getElementById('cfgNome').value.trim();
   let vSub = document.getElementById('cfgSub').value.trim();
   let vLogo = document.getElementById('cfgLogoUrl').value.trim();
-  let novo = {
-    igreja: vIgreja ? vIgreja : cabecalho.igreja,
-    nome: vNome ? vNome : cabecalho.nome,
-    sub: vSub ? vSub : cabecalho.sub,
-    logo: vLogo ? vLogo : (logoTemporario ? logoTemporario : cabecalho.logo),
-    mostrarIgreja: document.getElementById('chkIgreja').checked,
-    mostrarNome: document.getElementById('chkNome').checked,
-    mostrarSub: document.getElementById('chkSub').checked,
-    mostrarLogo: document.getElementById('chkLogo').checked,
-    logoTamanho: parseInt(document.getElementById('rangeLogo').value||180)
-  };
+  let novo = { igreja: vIgreja ? vIgreja : cabecalho.igreja, nome: vNome ? vNome : cabecalho.nome, sub: vSub ? vSub : cabecalho.sub, logo: vLogo ? vLogo : (logoTemporario ? logoTemporario : cabecalho.logo), mostrarIgreja: document.getElementById('chkIgreja').checked, mostrarNome: document.getElementById('chkNome').checked, mostrarSub: document.getElementById('chkSub').checked, mostrarLogo: document.getElementById('chkLogo').checked, logoTamanho: parseInt(document.getElementById('rangeLogo').value||180) };
   document.getElementById('cabecalhoStatus').textContent='Salvando...';
   cabecalho = novo;
   try{ localStorage.setItem('oracao_cabecalho_bak', JSON.stringify(novo)); }catch(e){}
@@ -303,10 +275,7 @@ async function salvarCabecalho(){
     alert('Salvo! Tamanho '+novo.logoTamanho+'px');
     return;
   }
-  try{
-    await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'cabecalho', cabecalho: novo})});
-    document.getElementById('cabecalhoStatus').textContent='✅ Salvo! Tamanho '+novo.logoTamanho+'px. Vale pra todos.';
-  }catch(e){ document.getElementById('cabecalhoStatus').textContent='✅ Salvo nesse celular.'; }
+  try{ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'cabecalho', cabecalho: novo})}); document.getElementById('cabecalhoStatus').textContent='✅ Salvo! Tamanho '+novo.logoTamanho+'px. Vale pra todos.'; }catch(e){ document.getElementById('cabecalhoStatus').textContent='✅ Salvo nesse celular.'; }
   logoTemporario = "";
   alert('Salvo! Logo com '+novo.logoTamanho+'px');
 }
@@ -336,12 +305,15 @@ function normalizar(k){
 function quebrarNomes(v){ return String(v||'').split('/').map(s=>s.trim()).filter(Boolean); }
 function expandirLista(arr){ let out=[]; (arr||[]).forEach(x=>{ let v = typeof x === 'string' ? x : (x && (x.nome || x.Nome || x.name || Object.values(x)[0]) || ""); quebrarNomes(v).forEach(n=>out.push(n)); }); return out; }
 let isAdmin=false, flocos=[];
-function salvarCfg(){localStorage.setItem('oracao_cfg',JSON.stringify({vagas:maxVagas,tempo:tempoRefresh,cor:corFundo,desativados:desativados}));}
-async function carregarDaPlanilha(){
+function salvarCfg(){try{localStorage.setItem('oracao_cfg',JSON.stringify({vagas:maxVagas,tempo:tempoRefresh,cor:corFundo,desativados:desativados}));}catch(e){}}
+async function carregarDaPlanilha(forcar){
+  if(forcar) document.getElementById('btnTentar').style.display='none';
   try{
     let ctrl = new AbortController(); setTimeout(()=>ctrl.abort(), 8000);
-    let r = await fetch(URL_PLANILHA, {signal: ctrl.signal});
-    let bruto = await r.json();
+    let r = await fetch(URL_PLANILHA + "?t=" + Date.now(), {signal: ctrl.signal});
+    let txt = await r.text();
+    let bruto;
+    try{ bruto = JSON.parse(txt); }catch(e){ throw new Error("Resposta não é JSON: " + txt.substring(0,120)); }
     if(bruto && bruto.inscritos) bruto = bruto.inscritos;
     let novo={};
     if(Array.isArray(bruto)){
@@ -353,9 +325,18 @@ async function carregarDaPlanilha(){
         quebrarNomes(nome).forEach(n=>novo[k].push(n));
       });
     }
-    dados = novo; render();
+    dados = novo;
+    document.getElementById('btnTentar').style.display='none';
+    document.getElementById('debugInfo').style.display='none';
+    document.getElementById('status').textContent='Conectado na planilha ✅';
+    render();
     verificarNeve();
-  }catch(e){ document.getElementById('status').textContent='Sem conexão, toque em DESTRAVAR ou recarregue a página...'; }
+  }catch(e){
+    document.getElementById('status').textContent='⚠️ Mostrando horários livres - planilha sem resposta. Clique em TENTAR DE NOVO.';
+    document.getElementById('btnTentar').style.display='block';
+    let dbg = document.getElementById('debugInfo'); dbg.style.display='block'; dbg.textContent='Erro: ' + String(e.message||e).substring(0,150);
+    render();
+  }
 }
 async function verificarNeve(){
   try{
@@ -367,7 +348,7 @@ async function verificarNeve(){
   }catch(e){}
 }
 function render(){
-if(dados===null) return;
+try{
 document.body.style.background=corFundo;
 document.getElementById('textoVagasTopo').textContent='Cada horario tem '+maxVagas+' vagas - pode orar junto!';
 document.getElementById('vagasAtualInfo').textContent='Atual: '+maxVagas+' vagas por horario';
@@ -390,7 +371,6 @@ else cheios+='<div style="padding:8px;border-bottom:1px solid #eee"><b>'+h.label
 });
 document.getElementById('livres').innerHTML=livres||'Todos cheios!';
 document.getElementById('preenchidos').innerHTML=cheios||'Nenhum horario cheio ainda.';
-document.getElementById('status').textContent=total+' pessoas inscritas - Conectado na planilha - Atualiza a cada '+tempoRefresh+'s';
 if(isAdmin){
 let a='';
 horarios.forEach(h=>{
@@ -403,6 +383,7 @@ document.getElementById('listaAdmin').innerHTML=a||'Nenhuma inscricao.';
 let d=''; horarios.forEach(h=>{let off=desativados.includes(h.key); d+='<div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #eee"><span>'+h.label+(off?' (DESATIVADO)':'')+'</span><button onclick="toggleHorario(\''+h.key+'\')" style="padding:4px 8px;border-radius:8px;border:none;background:'+(off?'#25D366':'#e53935')+';color:#fff;font-weight:bold">'+(off?'ATIVAR':'DESATIVAR')+'</button></div>';});
 document.getElementById('listaDesativar').innerHTML=d;
 }
+}catch(e){ document.getElementById('livres').innerHTML='Erro ao desenhar: '+e.message; }
 }
 function ocupar(hr){
   horarioEscolhido = hr;
@@ -499,7 +480,7 @@ function compartilhar(){
 function alternarModoEscuro(){
   let escuro = document.body.classList.toggle('modo-escuro');
   document.getElementById('btnModo').textContent = escuro ? '☀️ Ativar Modo Claro' : '🌙 Ativar Modo Escuro';
-  localStorage.setItem('oracao_modo', escuro ? 'escuro' : 'claro');
+  try{localStorage.setItem('oracao_modo', escuro ? 'escuro' : 'claro');}catch(e){}
 }
 async function alternarNeve(){
   let novoValor = !neveLigada;
@@ -537,17 +518,20 @@ async function verificarVersao(){
   }catch(e){}
 }
 function fecharAvisoVersao(v){
-  localStorage.setItem('versao_vista', v);
+  try{localStorage.setItem('versao_vista', v);}catch(e){}
   document.getElementById('avisoVersao').style.display='none';
   location.reload(true);
 }
 document.getElementById('nomeModal').addEventListener('keydown', function(e){ if(e.key==='Enter') confirmarReserva(); });
 document.getElementById('senhaAdminInput').addEventListener('keydown', function(e){ if(e.key==='Enter') confirmarAdmin(); });
-if(localStorage.getItem('oracao_modo')==='escuro'){ document.body.classList.add('modo-escuro'); document.getElementById('btnModo').textContent='☀️ Ativar Modo Claro'; }
+try{if(localStorage.getItem('oracao_modo')==='escuro'){ document.body.classList.add('modo-escuro'); document.getElementById('btnModo').textContent='☀️ Ativar Modo Claro'; }}catch(e){}
 document.getElementById('inputVagas').value=maxVagas;
 document.getElementById('tempoRefresh').value=tempoRefresh;
 document.getElementById('corFundo').value=corFundo;
 neveLigada = false;
+// MOSTRA NA HORA - NÃO ESPERA PLANILHA
+render();
+aplicarCabecalho();
 carregarSenhaGlobal();
 carregarCabecalho();
 carregarDaPlanilha();

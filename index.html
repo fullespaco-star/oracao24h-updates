@@ -228,14 +228,19 @@ let carregando = false;
 async function carregar(){
   if(carregando) return;
   carregando = true;
+  document.getElementById('linkRodape').href = linkWhats();
+  render();
+  document.getElementById('status').innerHTML = "⏳ Carregando planilha...";
+  if(!URL_PLANILHA || URL_PLANILHA.includes("COLE_AQUI")){
+    document.getElementById('status').innerHTML = "✅ Funcionando offline";
+    carregando = false;
+    return;
+  }
   try{
-    document.getElementById('linkRodape').href = linkWhats();
-    render();
-    if(!URL_PLANILHA || URL_PLANILHA.includes("COLE_AQUI")){
-      document.getElementById('status').innerHTML = "✅ Funcionando offline - atualizando a cada " + tempoSegundos + "s";
-      return;
-    }
-    let r = await fetch(URL_PLANILHA + "?t=" + Date.now(), {redirect: 'follow'});
+    let controller = new AbortController();
+    let timeout = setTimeout(function(){ controller.abort(); }, 8000);
+    let r = await fetch(URL_PLANILHA + "?t=" + Date.now(), {redirect: 'follow', signal: controller.signal});
+    clearTimeout(timeout);
     let txt = await r.text();
     if(txt.includes("<html") || txt.includes("accounts.google") || txt.includes("<!DOCTYPE")){
       document.getElementById('status').innerHTML = "⚠️ Planilha sem acesso - libere para Qualquer pessoa";
@@ -251,7 +256,8 @@ async function carregar(){
       }
     }
   }catch(e){
-    document.getElementById('status').innerHTML = "⚠️ Sem acesso à planilha - usando lista salva";
+    document.getElementById('status').innerHTML = "⚠️ Planilha demorou - mostrando lista salva";
+    render();
   } finally {
     carregando = false;
   }
@@ -335,8 +341,4 @@ function compartilhar(){
   var ORAR = "\uD83D\uDE4F"; var CAL = "\uD83D\uDCC5"; var OK = "\u2705"; var LOCK = "\uD83D\uDD12"; var PARCIAL = "\uD83D\uDFE1"; var WARN = "\u26A0\uFE0F"; var POINT = "\uD83D\uDC49";
   var texto = ORAR + " *24H DE ORA\u00c7\u00c3O - LARANJEIRAS* " + ORAR + "\n";
   texto += "Sexta 17h at\u00e9 S\u00e1bado 17h\n--------------------------------\n" + CAL + " *SEXTA-FEIRA*\n";
-  listaAtual.filter(d=>String(d.horario).toLowerCase().includes("sexta")).forEach(d=>{
-    let qtd = contarVagas(d.nome);
-    if(ehEncerramento(d.horario)) texto += ORAR + " " + d.horario + " - ENCERRAMENTO\n";
-    else if(estaDesativado(d.horario)) return;
-    else if(
+  listaAtual.filter(d=>String(d.horario).toLo

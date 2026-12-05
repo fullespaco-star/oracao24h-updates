@@ -42,6 +42,23 @@ body.modo-escuro{background:#121212!important;color:#eee}
 .cores{display:flex;gap:6px;margin:8px 0}.cores button{flex:1;height:32px;border-radius:8px;border:2px solid #ccc;cursor:pointer}
 .titulo-piscando{animation:piscar-lento 3s ease-in-out infinite}
 @keyframes piscar-lento{0%,100%{opacity:1}50%{opacity:0.25}}
+.versiculo-dia{background:#e8f5e9;border-left:4px solid #25D366;padding:12px;border-radius:10px;margin:10px 0;text-align:center;font-size:14px;line-height:1.5;color:#1a5c2a}
+.versiculo-dia b{display:block;margin-bottom:4px}
+/* CORRECAO MODO ESCURO - ADMIN */
+.modo-escuro .admin-box{background:#2d1e00!important;border-color:#ff9800!important;color:#fff!important}
+.modo-escuro .admin-box b,.modo-escuro .admin-box span,.modo-escuro .admin-box p,.modo-escuro .admin-box div,.modo-escuro .admin-box label{color:#fff!important}
+.modo-escuro .config-box{background:#1e1e1e!important;border-color:#ff9800!important;color:#fff!important}
+.modo-escuro .config-box b,.modo-escuro .config-box span,.modo-escuro .config-box p,.modo-escuro .config-box div{color:#fff!important}
+.modo-escuro .config-box input,.modo-escuro input#nome,.modo-escuro #inputVersiculo{background:#333!important;color:#fff!important;border-color:#ff9800!important}
+.modo-escuro .config-box input::placeholder,.modo-escuro input#nome::placeholder{color:#bbb!important}
+.modo-escuro .btn-cinza{background:#333!important;color:#fff!important;border-color:#555!important}
+.modo-escuro #listaAdmin,.modo-escuro #listaDesativar{color:#fff!important}
+.modo-escuro #listaDesativar span{color:#fff!important}
+.modo-escuro .rodape{color:#aaa!important}
+.modo-escuro .link-admin{color:#888!important}
+.modo-escuro .versiculo-dia{background:#1e3a24!important;color:#fff!important;border-color:#25D366!important}
+.modo-escuro .versiculo-dia b{color:#7ddb8a!important}
+.modo-escuro #vagasAtualInfo,.modo-escuro #corAtualInfo,.modo-escuro #tempoAtualInfo,.modo-escuro #neveStatus,.modo-escuro #versiculoStatus{color:#fff!important}
 </style>
 </head>
 <body>
@@ -54,6 +71,7 @@ body.modo-escuro{background:#121212!important;color:#eee}
 <div class="lugares">LUGARES AMPLOS</div>
 </div>
 <h1 class="titulo-piscando">🙏 24 horas<br>de oração</h1>
+<div id="boxVersiculo" class="versiculo-dia"><b>📖 Versículo do Dia</b><span id="textoVersiculo"></span></div>
 <p style="text-align:center">Sexta 17h até Sábado 17h<br><b>Bairro Laranjeiras</b><br><span id="textoVagasTopo" style="font-size:12px;color:#666">Cada horário tem 5 vagas - pode orar junto!</span></p>
 <p id="status" style="text-align:center;font-size:12px;color:orange">Carregando...</p>
 <label><b>Seu nome:</b></label>
@@ -68,6 +86,14 @@ body.modo-escuro{background:#121212!important;color:#eee}
 <div id="avisoVersao" style="display:none;background:#ffeb3b;border:2px solid #ff9800;padding:12px;border-radius:12px;margin-top:10px;text-align:center;font-weight:bold;font-size:14px"></div>
 <div id="painelAdmin" class="admin-box">
 <b>🔒 PAINEL DO ADMINISTRADOR</b>
+<div class="config-box">
+<b>📖 VERSÍCULO DO DIA</b><br>
+<span style="font-size:12px">Mostrar o versículo do dia para todo mundo?</span>
+<p id="versiculoStatus" style="font-size:12px;text-align:center;margin:8px 0;color:#555"></p>
+<input id="inputVersiculo" type="text" placeholder="Digite o versículo do dia...">
+<button class="btn-laranja" onclick="salvarVersiculo()">💾 SALVAR VERSÍCULO</button>
+<button id="btnVersiculo" class="btn-laranja" style="margin-top:8px;background:#25D366" onclick="alternarVersiculo()">📖 DESATIVAR VERSÍCULO</button>
+</div>
 <div class="config-box">
 <b>👥 CONTROLE DE VAGAS POR HORÁRIO</b><br>
 <span style="font-size:12px">Quantas pessoas podem orar juntas?</span>
@@ -112,13 +138,13 @@ body.modo-escuro{background:#121212!important;color:#eee}
 <button class="btn-cinza" onclick="sairAdmin()">Sair do modo Admin</button>
 </div>
 <p class="link-admin" onclick="entrarAdmin()">Acesso do Administrador</p>
-<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">👉 Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Versão 1.0.4</span></p>
+<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">👉 Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Versão 1.0.5</span></p>
 </div>
 <script>
 const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbyUnvxQSu8N2H3TD1KUlpGVv6s7_DwGD3LrdIncolBlNWI5PNOeYR2wMYP7EA1zNAtu/exec";
 const MEU_WHATS = "15981292015";
 const SENHA_ADMIN = "Margo1983";
-const VERSAO_ATUAL = "1.0.4";
+const VERSAO_ATUAL = "1.0.5";
 const URL_VERSAO = "https://raw.githubusercontent.com/fullespaco-star/oracao24h-updates/main/versao.json";
 let MAX_VAGAS = parseInt(localStorage.getItem("maxVagas") || "5");
 if(isNaN(MAX_VAGAS) || MAX_VAGAS < 1) MAX_VAGAS = 5;
@@ -129,6 +155,23 @@ try{ let mh = localStorage.getItem("meusHorarios"); if(mh) meusHorarios = JSON.p
 let tempoSegundos = parseInt(localStorage.getItem("tempoAtualizar") || "50");
 if(isNaN(tempoSegundos) || tempoSegundos < 3) tempoSegundos = 50;
 let intervaloAtual = null;
+let versiculoAtivo = localStorage.getItem("versiculoAtivo");
+if(versiculoAtivo===null) versiculoAtivo="1";
+let versiculoTexto = localStorage.getItem("versiculoTexto") || "Orai sem cessar. Em tudo dai graças. - 1 Tessalonicenses 5:17-18";
+function aplicarVersiculo(){
+  var box=document.getElementById('boxVersiculo');
+  var txt=document.getElementById('textoVersiculo');
+  if(txt) txt.textContent=versiculoTexto;
+  if(box) box.style.display=(versiculoAtivo==="1")?"block":"none";
+  var st=document.getElementById('versiculoStatus');
+  if(st) st.innerHTML="Versículo: <b>"+(versiculoAtivo==="1"?"ATIVADO":"DESATIVADO")+"</b>";
+  var btn=document.getElementById('btnVersiculo');
+  if(btn){ btn.innerHTML=(versiculoAtivo==="1")?"📖 DESATIVAR VERSÍCULO":"📖 ATIVAR VERSÍCULO"; btn.style.background=(versiculoAtivo==="1")?"#e53935":"#25D366"; }
+  var inp=document.getElementById('inputVersiculo');
+  if(inp) inp.value=versiculoTexto;
+}
+function alternarVersiculo(){ versiculoAtivo=(versiculoAtivo==="1")?"0":"1"; localStorage.setItem("versiculoAtivo",versiculoAtivo); aplicarVersiculo(); }
+function salvarVersiculo(){ var v=document.getElementById('inputVersiculo').value.trim(); if(!v){alert("Digite o versículo!");return;} versiculoTexto=v; localStorage.setItem("versiculoTexto",v); versiculoAtivo="1"; localStorage.setItem("versiculoAtivo","1"); aplicarVersiculo(); alert("Versículo salvo e ativado!"); }
 let listaPadrao = [
  {horario:"Sexta 17h", nome:"Neilon"},
  {horario:"Sexta 18h", nome:""},
@@ -327,7 +370,7 @@ async function salvar(horario, nome){
 }
 function entrarAdmin(){
   let s = prompt("Digite a senha de Administrador:");
-  if(s === SENHA_ADMIN){ isAdmin = true; document.getElementById('painelAdmin').style.display = "block"; aplicarTempo(); atualizarInfoVagas(); atualizarBotaoNeve(); renderAdminDesativar(); aplicarCorFundo(); alert("Bem-vindo!"); render(); }
+  if(s === SENHA_ADMIN){ isAdmin = true; document.getElementById('painelAdmin').style.display = "block"; aplicarTempo(); atualizarInfoVagas(); atualizarBotaoNeve(); renderAdminDesativar(); aplicarCorFundo(); aplicarVersiculo(); alert("Bem-vindo!"); render(); }
   else if(s !== null){ alert("Senha incorreta!"); }
 }
 function sairAdmin(){ isAdmin = false; document.getElementById('painelAdmin').style.display = "none"; render(); }
@@ -341,6 +384,7 @@ async function limparTudo(){
 }
 function compartilhar(){
   var texto = "🙏 *24H DE ORAÇÃO - LARANJEIRAS* 🙏\nSexta 17h até Sábado 17h\n--------------------------------\n";
+  if(versiculoAtivo==="1") texto += "📖 " + versiculoTexto + "\n--------------------------------\n";
   listaAtual.forEach(d=>{
     let qtd = contarVagas(d.nome);
     if(estaDesativado(d.horario)) return;
@@ -377,6 +421,7 @@ atualizarInfoVagas();
 atualizarBotaoNeve();
 aplicarCorFundo();
 aplicarModoEscuro();
+aplicarVersiculo();
 verificarVersao();
 if(neveLigada) iniciarNeve();
 </script>

@@ -228,22 +228,33 @@ let carregando = false;
 async function carregar(){
   if(carregando) return;
   carregando = true;
-  document.getElementById('linkRodape').href = linkWhats();
-  render();
-  if(!URL_PLANILHA || URL_PLANILHA.includes("COLE_AQUI")){ document.getElementById('status').innerHTML = "\u2705 Funcionando offline - atualizando a cada " + tempoSegundos + "s"; carregando=false; return; }
   try{
-    let r = await fetch(URL_PLANILHA + "?t=" + Date.now());
+    document.getElementById('linkRodape').href = linkWhats();
+    render();
+    if(!URL_PLANILHA || URL_PLANILHA.includes("COLE_AQUI")){
+      document.getElementById('status').innerHTML = "✅ Funcionando offline - atualizando a cada " + tempoSegundos + "s";
+      return;
+    }
+    let r = await fetch(URL_PLANILHA + "?t=" + Date.now(), {redirect: 'follow'});
     let txt = await r.text();
-    if(txt.includes("<html") || txt.includes("accounts.google")){ document.getElementById('status').innerHTML = "\u26a0\uFE0F Planilha sem acesso - libere para Qualquer pessoa"; }
-    else {
+    if(txt.includes("<html") || txt.includes("accounts.google") || txt.includes("<!DOCTYPE")){
+      document.getElementById('status').innerHTML = "⚠️ Planilha sem acesso - libere para Qualquer pessoa";
+    } else {
       let dados = JSON.parse(txt);
       if(dados && dados.length > 0){
-        if(JSON.stringify(dados) !== JSON.stringify(listaAtual)){ listaAtual = dados; salvarLocal(); render(); }
-        document.getElementById('status').innerHTML = "\u2705 Conectado - atualizando a cada " + tempoSegundos + "s";
+        listaAtual = dados;
+        salvarLocal();
+        render();
+        document.getElementById('status').innerHTML = "✅ Conectado - atualizando a cada " + tempoSegundos + "s";
+      } else {
+        document.getElementById('status').innerHTML = "⚠️ Planilha vazia - usando lista salva";
       }
     }
-  }catch(e){ document.getElementById('status').innerHTML = "\u26a0\uFE0F Sem acesso \u00e0 planilha - usando lista salva"; }
-  carregando = false;
+  }catch(e){
+    document.getElementById('status').innerHTML = "⚠️ Sem acesso à planilha - usando lista salva";
+  } finally {
+    carregando = false;
+  }
 }
 function ehEncerramento(h){ return String(h).toUpperCase().includes("ENCERRAMENTO"); }
 function render(){
@@ -328,5 +339,4 @@ function compartilhar(){
     let qtd = contarVagas(d.nome);
     if(ehEncerramento(d.horario)) texto += ORAR + " " + d.horario + " - ENCERRAMENTO\n";
     else if(estaDesativado(d.horario)) return;
-    else if(qtd >= MAX_VAGAS) texto += LOCK + " " + d.horario + " - " + d.nome + " \n";
-    else if(qtd > 0) texto += PARCIAL +
+    else if(

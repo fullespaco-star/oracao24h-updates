@@ -18,7 +18,9 @@ input{width:100%;padding:14px;border-radius:12px;border:2px solid #25D366;font-s
 .btn-cinza{background:#fff;border:1px solid #ccc;width:100%;padding:12px;border-radius:12px;margin-top:8px;color:#333;cursor:pointer}.admin-box{background:#fff7e6;border:2px solid #ff9800;padding:12px;border-radius:12px;margin-top:15px;display:none}
 .admin-box b{color:#7a3b00}.btn-perigo{background:#e53935;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px}.rodape{text-align:center;font-size:12px;color:#555;margin-top:15px;border-top:1px solid #eee;padding-top:10px}.rodape b{color:#1a5c2a}.rodape a{color:#25D366;font-weight:bold;text-decoration:none}
 .config-box{background:#fff;border:1px solid #ffcc80;border-radius:10px;padding:10px;margin-top:10px}.config-box b{color:#333}.config-box span{color:#666}.config-box input{padding:10px;margin:5px 0;border:1.5px solid #ddd!important;background:#fff!important;color:#222!important}.btn-laranja{background:#ff9800;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:bold;width:100%;cursor:pointer}
-.logo-texto{background:#fff;border:1px solid #eee;border-radius:15px;padding:16px 10px;text-align:center;margin-bottom:12px}.logo-texto .igreja{color:#000;font-size:13px;letter-spacing:4px;font-weight:bold}.logo-texto .reobote{color:#000;font-size:36px;font-weight:900;font-family:Georgia,serif;line-height:1.1}.logo-texto .lugares{color:#000;font-size:13px;letter-spacing:3px}.logo-img{max-width:350px;border-radius:12px;margin:0 auto 8px;display:block}
+.logo-texto{background:#fff;border:1px solid #eee;border-radius:15px;padding:16px 10px;text-align:center;margin-bottom:12px}.logo-texto .igreja{color:#000;font-size:13px;letter-spacing:4px;font-weight:bold}.logo-texto .reobote{color:#000;font-size:36px;font-weight:900;font-family:Georgia,serif;line-height:1.1}.logo-texto .lugares{color:#000;font-size:13px;letter-spacing:3px}.logo-img{max-width:100%;border-radius:12px;margin:0 auto 8px;display:block;margin-left:auto!important;margin-right:auto!important}
+#cabecalhoTopo{text-align:center!important}
+#logoTopo{margin-left:auto!important;margin-right:auto!important;display:block}
 #neveCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none}
 #fundoModal,#fundoModalAdmin{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:10000;align-items:center;justify-content:center;padding:16px}
 #caixaModal,#caixaModalAdmin{background:#fff;border-radius:18px;padding:20px;width:100%;max-width:380px;text-align:center}
@@ -28,6 +30,7 @@ input{width:100%;padding:14px;border-radius:12px;border:2px solid #25D366;font-s
 .cores{display:flex;gap:6px;margin:8px 0}.cores button{flex:1;height:32px;border-radius:8px;border:2px solid #ccc;cursor:pointer}
 .linha-toggle{display:flex;justify-content:space-between;align-items:center;background:#fff8e1;border:1px solid #ffcc80;border-radius:10px;padding:8px 10px;margin:6px 0}.linha-toggle b{font-size:13px;color:#333}.linha-toggle input{width:auto!important;transform:scale(1.4);margin:0!important}
 #previewLogo{max-width:280px;border-radius:10px;display:none;margin:8px auto}
+.senha-box{position:relative;display:flex;align-items:center}.senha-box input{padding-right:52px}.btn-olho{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:#f0f0f0;border:1px solid #ccc;border-radius:10px;padding:8px 10px;font-size:18px;cursor:pointer;line-height:1}
 body.modo-escuro{background:#121212!important;color:#eee}
 .modo-escuro .card{background:#1e1e1e;color:#eee;box-shadow:none}
 .modo-escuro h1,.modo-escuro h2,.modo-escuro .rodape b{color:#7ddb8a}
@@ -58,6 +61,8 @@ body.modo-escuro{background:#121212!important;color:#eee}
 .modo-escuro .rodape{color:#aaa!important}
 .modo-escuro .secao-dia{background:#2e7d32!important}
 .modo-escuro .secao-dia.sabado{background:#1565c0!important}
+.modo-escuro .btn-olho{background:#444!important;color:#fff!important;border-color:#666!important}
+.modo-escuro .senha-box input{background:#2a2a2a!important;color:#fff!important}
 </style></head>
 <body>
 <canvas id="neveCanvas"></canvas>
@@ -94,7 +99,7 @@ body.modo-escuro{background:#121212!important;color:#eee}
 <button class="btn-laranja" onclick="salvarCabecalho()">💾 SALVAR CABEÇALHO</button>
 <button class="btn-cinza" onclick="removerLogo()">🗑️ Remover logo e voltar original</button></div>
 <div class="config-box"><b>👥 CONTROLE DE VAGAS POR HORÁRIO</b><br><input id="inputVagas" type="number" min="1" max="20" value="5"><button class="btn-laranja" onclick="salvarVagas()">💾 SALVAR VAGAS</button><p id="vagasAtualInfo" style="font-size:12px;text-align:center"></p></div>
-<div class="config-box"><b>🔒 TROCAR SENHA DO ADMINISTRADOR</b><br><span style="font-size:12px">Vale para TODOS os celulares!</span><input id="novaSenha" type="password" placeholder="Nova senha..."><input id="novaSenha2" type="password" placeholder="Repita a nova senha..."><button class="btn-laranja" onclick="trocarSenha()">🔒 SALVAR NOVA SENHA</button></div>
+<div class="config-box"><b>🔒 TROCAR SENHA DO ADMINISTRADOR</b><br><span style="font-size:12px">Vale para TODOS os celulares!</span><div class="senha-box"><input id="novaSenha" type="password" placeholder="Nova senha..."><button type="button" class="btn-olho" onclick="alternarSenha('novaSenha',this)">👁️</button></div><div class="senha-box"><input id="novaSenha2" type="password" placeholder="Repita a nova senha..."><button type="button" class="btn-olho" onclick="alternarSenha('novaSenha2',this)">👁️</button></div><button class="btn-laranja" onclick="trocarSenha()">🔒 SALVAR NOVA SENHA</button></div>
 <div class="config-box"><b>❄️ NEVE CAINDO - PARA TODOS</b><p id="neveStatus" style="font-size:12px;text-align:center"></p><button id="btnNeve" class="btn-laranja" onclick="alternarNeve()">❄️ LIGAR NEVE PARA TODOS</button></div>
 <div class="config-box"><b>🚫 ATIVAR / DESATIVAR HORÁRIO</b><div id="listaDesativar" style="font-size:12px;max-height:200px;overflow:auto"></div></div>
 <div class="config-box"><b>🎨 COR DE FUNDO DO APP</b><div class="cores"><button style="background:#f0f2f5" onclick="escolherCor('#f0f2f5')"></button><button style="background:#e3f2fd" onclick="escolherCor('#e3f2fd')"></button><button style="background:#e8f5e9" onclick="escolherCor('#e8f5e9')"></button><button style="background:#fff3e0" onclick="escolherCor('#fff3e0')"></button><button style="background:#fce4ec" onclick="escolherCor('#fce4ec')"></button><button style="background:#ede7f6" onclick="escolherCor('#ede7f6')"></button></div><input id="corFundo" type="color" value="#f0f2f5"><button class="btn-laranja" onclick="salvarCorFundo()">💾 SALVAR COR DE FUNDO</button></div>
@@ -103,10 +108,10 @@ body.modo-escuro{background:#121212!important;color:#eee}
 <button class="btn-perigo" onclick="limparTudo()">🗑️ LIMPAR TODA A LISTA</button><button class="btn-cinza" onclick="sairAdmin()">Sair do modo Admin</button>
 </div>
 <p style="text-align:center;font-size:11px;color:#999;cursor:pointer" onclick="entrarAdmin()">Acesso do Administrador</p>
-<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a href="#" target="_blank">👉 Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Versão 1.0.51</span></p>
+<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a href="#" target="_blank">👉 Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Versão 1.0.53</span></p>
 </div>
 <div id="fundoModal" onclick="if(event.target===this)fecharModal()"><div id="caixaModal"><h3>🙏 Reservar horário</h3><p id="textoModal"></p><input id="nomeModal" placeholder="Digite seu nome..."><button class="btn-confirmar" onclick="confirmarReserva()">✅ Confirmar Reserva</button><button class="btn-cancelar" onclick="fecharModal()">Cancelar</button></div></div>
-<div id="fundoModalAdmin" onclick="if(event.target===this)fecharModalAdmin()"><div id="caixaModalAdmin"><h3>🔒 Admin</h3><input id="senhaAdminInput" type="password" placeholder="Senha do Admin..."><button class="btn-confirmar" onclick="confirmarAdmin()" style="background:#ff9800">🔓 Entrar</button><button class="btn-cancelar" onclick="fecharModalAdmin()">Cancelar</button></div></div>
+<div id="fundoModalAdmin" onclick="if(event.target===this)fecharModalAdmin()"><div id="caixaModalAdmin"><h3>🔒 Admin</h3><div class="senha-box"><input id="senhaAdminInput" type="password" placeholder="Senha do Admin..."><button type="button" class="btn-olho" onclick="alternarSenha('senhaAdminInput',this)">👁️</button></div><button class="btn-confirmar" onclick="confirmarAdmin()" style="background:#ff9800">🔓 Entrar</button><button class="btn-cancelar" onclick="fecharModalAdmin()">Cancelar</button></div></div>
 <script>
 const URL_PLANILHA="https://script.google.com/macros/s/AKfycbw_ifgNFOQm6iA3NzUSyEIyPdjIvgaI8ijJHWng67Ip09yg64eq4Yo4c0lw2N6ytLPk/exec";
 let dados={},hrEscolhido=null,isAdmin=false,neveLigada=false,flocos=[];
@@ -119,6 +124,7 @@ function hashSenha(s){let h=5381;for(let i=0;i<s.length;i++){h=((h*33)+s.charCod
 function normalizar(k){let s=String(k||"").trim().toLowerCase();if(s.startsWith("sex-")||s.startsWith("sab-"))return s;let dia="sex-";if(s.startsWith("sab")||s.startsWith("sá")||s.startsWith("sa"))dia="sab-";s=s.replace("sexta ","").replace("sábado ","").replace("sabado ","").replace("sexta","").replace("sábado","").replace("sabado","").replace(":00","").trim();if(!s.endsWith("h"))s=s+"h";if(s==="00h")s="24h";return dia+s}
 function quebrarNomes(v){return String(v||"").split("/").map(s=>s.trim()).filter(Boolean)}
 function salvarCfg(){try{localStorage.setItem('oracao_cfg',JSON.stringify({vagas:maxVagas,tempo:tempoRefresh,cor:corFundo,desativados:desativados}))}catch(e){}}
+function alternarSenha(id,btn){let el=document.getElementById(id);if(!el)return;if(el.type==="password"){el.type="text";if(btn)btn.textContent="🙈"}else{el.type="password";if(btn)btn.textContent="👁️"}}
 async function carregar(){
  try{
   let r=await fetch(URL_PLANILHA+"?t="+Date.now());let j=await r.json();let lista=j.inscritos||j||[];
@@ -157,13 +163,13 @@ function aplicarCabecalho(){
  try{
   document.getElementById("txtIgreja").textContent=cabecalho.igreja;document.getElementById("txtNome").textContent=cabecalho.nome;document.getElementById("txtSub").textContent=cabecalho.sub;
   document.getElementById("txtIgreja").style.display=cabecalho.mostrarIgreja?"block":"none";document.getElementById("txtNome").style.display=cabecalho.mostrarNome?"block":"none";document.getElementById("txtSub").style.display=cabecalho.mostrarSub?"block":"none";
-  let img=document.getElementById("logoTopo");if(cabecalho.logo&&cabecalho.mostrarLogo){img.src=cabecalho.logo;img.style.display="block";img.style.width=cabecalho.logoTamanho+"px"}else img.style.display="none";
+  let img=document.getElementById("logoTopo");if(cabecalho.logo&&cabecalho.mostrarLogo){img.src=cabecalho.logo;img.style.display="block";img.style.width=cabecalho.logoTamanho+"px";img.style.marginLeft="auto";img.style.marginRight="auto"}else img.style.display="none";
   document.getElementById("cfgIgreja").value=cabecalho.igreja;document.getElementById("cfgNome").value=cabecalho.nome;document.getElementById("cfgSub").value=cabecalho.sub;document.getElementById("cfgLogoUrl").value=cabecalho.logo;
   document.getElementById("chkIgreja").checked=cabecalho.mostrarIgreja;document.getElementById("chkNome").checked=cabecalho.mostrarNome;document.getElementById("chkSub").checked=cabecalho.mostrarSub;document.getElementById("chkLogo").checked=cabecalho.mostrarLogo;
   document.getElementById("rangeLogo").value=cabecalho.logoTamanho;document.getElementById("txtTamanhoLogo").textContent=cabecalho.logoTamanho+"px";
  }catch(e){}
 }
-function definirTamanhoLogo(v){cabecalho.logoTamanho=Math.max(80,Math.min(350,parseInt(v)||180));document.getElementById("rangeLogo").value=cabecalho.logoTamanho;document.getElementById("txtTamanhoLogo").textContent=cabecalho.logoTamanho+"px";let img=document.getElementById("logoTopo");if(img)img.style.width=cabecalho.logoTamanho+"px"}
+function definirTamanhoLogo(v){cabecalho.logoTamanho=Math.max(80,Math.min(350,parseInt(v)||180));document.getElementById("rangeLogo").value=cabecalho.logoTamanho;document.getElementById("txtTamanhoLogo").textContent=cabecalho.logoTamanho+"px";let img=document.getElementById("logoTopo");if(img){img.style.width=cabecalho.logoTamanho+"px";img.style.maxWidth="100%";img.style.display="block";img.style.marginLeft="auto";img.style.marginRight="auto"}}
 function prepararLogo(input){let f=input.files[0];if(!f)return;if(f.size>800000)return alert("Foto muito grande! Usa link do Drive.");let rd=new FileReader();rd.onload=e=>{logoTemp=e.target.result;let p=document.getElementById("previewLogo");p.src=logoTemp;p.style.display="block";alert("Foto pronta! Clica em SALVAR CABEÇALHO.")};rd.readAsDataURL(f)}
 async function salvarCabecalho(){
  let novo={igreja:document.getElementById("cfgIgreja").value.trim()||cabecalho.igreja,nome:document.getElementById("cfgNome").value.trim()||cabecalho.nome,sub:document.getElementById("cfgSub").value.trim()||cabecalho.sub,logo:document.getElementById("cfgLogoUrl").value.trim()||logoTemp||cabecalho.logo,mostrarIgreja:document.getElementById("chkIgreja").checked,mostrarNome:document.getElementById("chkNome").checked,mostrarSub:document.getElementById("chkSub").checked,mostrarLogo:document.getElementById("chkLogo").checked,logoTamanho:parseInt(document.getElementById("rangeLogo").value||180)};
@@ -189,7 +195,7 @@ async function confirmarReserva(){
 async function limparHorario(hr){if(!confirm("Limpar "+hr+"?"))return;await fetch(URL_PLANILHA,{method:"POST",body:JSON.stringify({acao:"limparHorario",id:hr,horario:hr})});carregar()}
 async function editarHorario(hr){let atual=(dados[hr]||[]).join(" / ");let novo=prompt("Editar "+hr+" - nomes separados por / :",atual);if(novo===null)return;await fetch(URL_PLANILHA,{method:"POST",body:JSON.stringify({acao:"limparHorario",id:hr,horario:hr})});let ns=quebrarNomes(novo);for(let n of ns){await fetch(URL_PLANILHA,{method:"POST",body:JSON.stringify({id:hr,horario:hr,nome:n})})}carregar()}
 async function limparTudo(){if(!confirm("Limpar TUDO?"))return;await fetch(URL_PLANILHA,{method:"POST",body:JSON.stringify({acao:"limpar"})});carregar()}
-function entrarAdmin(){document.getElementById("senhaAdminInput").value="";document.getElementById("fundoModalAdmin").style.display="flex"}
+function entrarAdmin(){document.getElementById("senhaAdminInput").value="";document.getElementById("senhaAdminInput").type="password";document.getElementById("fundoModalAdmin").style.display="flex"}
 function fecharModalAdmin(){document.getElementById("fundoModalAdmin").style.display="none"}
 async function confirmarAdmin(){
  let s=document.getElementById("senhaAdminInput").value;if(!s)return alert("Digite a senha!");
@@ -197,7 +203,7 @@ async function confirmarAdmin(){
  if(String(hashSenha(s))==String(senhaHash)){fecharModalAdmin();isAdmin=true;document.getElementById("painelAdmin").style.display="block";render();aplicarCabecalho()}else alert("Senha incorreta!");
 }
 function sairAdmin(){isAdmin=false;document.getElementById("painelAdmin").style.display="none"}
-async function trocarSenha(){let n1=document.getElementById("novaSenha").value.trim();let n2=document.getElementById("novaSenha2").value.trim();if(n1.length<4)return alert("Senha precisa ter pelo menos 4 caracteres!");if(n1!==n2)return alert("As senhas estão diferentes!");if(!confirm("Trocar senha? Vale para TODOS!"))return;senhaHash=String(hashSenha(n1));try{await fetch(URL_PLANILHA,{method:"POST",body:JSON.stringify({acao:"senha",senhaHash:senhaHash})})}catch(e){}document.getElementById("novaSenha").value="";document.getElementById("novaSenha2").value="";alert("Senha trocada!")}
+async function trocarSenha(){let n1=document.getElementById("novaSenha").value.trim();let n2=document.getElementById("novaSenha2").value.trim();if(n1.length<4)return alert("Senha precisa ter pelo menos 4 caracteres!");if(n1!==n2)return alert("As senhas estão diferentes!");if(!confirm("Trocar senha? Vale para TODOS!"))return;senhaHash=String(hashSenha(n1));try{await fetch(URL_PLANILHA,{method:"POST",body:JSON.stringify({acao:"senha",senhaHash:senhaHash})})}catch(e){}document.getElementById("novaSenha").value="";document.getElementById("novaSenha2").value="";document.getElementById("novaSenha").type="password";document.getElementById("novaSenha2").type="password";alert("Senha trocada!")}
 function salvarVagas(){let v=parseInt(document.getElementById("inputVagas").value);if(v>=1&&v<=20){maxVagas=v;salvarCfg();render();alert("Vagas salvas: "+v)}else alert("Digite de 1 a 20")}
 function salvarTempo(){let t=parseInt(document.getElementById("tempoRefresh").value);if(t>=3){tempoRefresh=t;salvarCfg();render();alert("Tempo salvo!")}}
 function escolherCor(c){document.getElementById("corFundo").value=c;corFundo=c;salvarCfg();render()}

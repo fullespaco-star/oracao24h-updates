@@ -1,116 +1,181 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>24 Horas de Oração</title>
+<title>24 Horas de Oração - Laranjeiras</title>
 <style>
 *{box-sizing:border-box}body{font-family:Arial;background:#f0f2f5;margin:0;padding:12px}.card{background:#fff;border-radius:15px;padding:16px;max-width:450px;margin:auto}
 h1{text-align:center;color:#1a5c2a;font-size:22px}h2{color:#1a5c2a}.slot{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid #eee;border-radius:10px;margin:6px 0}
 .btn-verde{background:#25D366;color:#fff;border:none;padding:10px 12px;border-radius:20px;font-weight:bold}input{width:100%;padding:14px;border-radius:12px;border:2px solid #25D366;font-size:16px;margin:10px 0}
-.pedidos{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px}.btn-share{background:#25D366;color:#fff;border:none;width:100%;padding:15px;border-radius:12px;font-size:16px;font-weight:bold;margin-top:10px}
+.pedidos{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px;line-height:1.6}.btn-share{background:#25D366;color:#fff;border:none;width:100%;padding:15px;border-radius:12px;font-size:16px;font-weight:bold;margin-top:10px}
 .btn-cinza{background:#fff;border:1px solid #ccc;width:100%;padding:12px;border-radius:12px;margin-top:8px}.admin-box{background:#fff7e6;border:2px solid #ff9800;padding:12px;border-radius:12px;margin-top:15px;display:none}
-.btn-perigo{background:#e53935;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px}.rodape{text-align:center;font-size:12px;color:#555;margin-top:15px;border-top:1px solid #eee;padding-top:10px}
-.logo-texto{text-align:center;border:1px solid #eee;border-radius:15px;padding:16px 10px;margin-bottom:12px}.logo-texto .reobote{font-size:36px;font-weight:900;font-family:Georgia,serif}
+.btn-perigo{background:#e53935;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px}.rodape{text-align:center;font-size:12px;color:#555;margin-top:15px;border-top:1px solid #eee;padding-top:10px}.rodape b{color:#1a5c2a}
+.config-box{background:#fff;border:1px solid #ffcc80;border-radius:10px;padding:10px;margin-top:10px}.config-box input{padding:10px;margin:5px 0;border:1.5px solid #ddd!important}.btn-laranja{background:#ff9800;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:bold;width:100%}
+.logo-texto{background:#fff;border:1px solid #eee;border-radius:15px;padding:16px 10px;text-align:center;margin-bottom:12px}.logo-texto .igreja{font-size:13px;letter-spacing:4px;font-weight:bold}.logo-texto .reobote{font-size:36px;font-weight:900;font-family:Georgia,serif}.logo-texto .lugares{font-size:13px;letter-spacing:3px}.logo-img{max-width:350px;border-radius:12px;margin:0 auto 8px;display:block}
 #neveCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none}
 #fundoModal,#fundoModalAdmin{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:10000;align-items:center;justify-content:center;padding:16px}
 #caixaModal,#caixaModalAdmin{background:#fff;border-radius:18px;padding:20px;width:100%;max-width:380px;text-align:center}
 .btn-confirmar{background:#25D366;color:#fff;border:none;width:100%;padding:15px;border-radius:12px;font-size:17px;font-weight:bold}.btn-cancelar{background:#fff;border:1px solid #ccc;width:100%;padding:12px;border-radius:12px;margin-top:8px}
-body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{background:#1e1e1e;color:#eee}.modo-escuro h1,.modo-escuro h2{color:#7ddb8a}.btn-modo{background:#222;color:#fff;border:none;width:100%;padding:12px;border-radius:12px;margin-top:8px;font-weight:bold}
+body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{background:#1e1e1e;color:#eee}.modo-escuro h1,.modo-escuro h2,.modo-escuro .rodape b{color:#7ddb8a}.modo-escuro .slot{border-color:#333}.modo-escuro .pedidos{background:#2a2a1a}.modo-escuro .admin-box{background:#2b1d00!important}.modo-escuro .config-box{background:#1e1e1e!important;border-color:#444!important}.modo-escuro .config-box input{background:#2a2a2a!important;color:#fff!important}
+.btn-modo{background:#222;color:#fff;border:none;width:100%;padding:12px;border-radius:12px;margin-top:8px;font-weight:bold}.modo-escuro .btn-modo{background:#fff;color:#222}
+.titulo-piscando{animation:piscar 6.5s ease-in-out infinite}@keyframes piscar{0%,100%{opacity:1}50%{opacity:.35}}
+.cores{display:flex;gap:6px;margin:8px 0}.cores button{flex:1;height:32px;border-radius:8px;border:2px solid #ccc}
+.linha-toggle{display:flex;justify-content:space-between;align-items:center;background:#fff8e1;border:1px solid #ffcc80;border-radius:10px;padding:8px 10px;margin:6px 0}.linha-toggle input{width:auto!important;transform:scale(1.4)}
+#previewLogo{max-width:280px;border-radius:10px;display:none;margin:8px auto}
 </style></head>
 <body>
+<canvas id="neveCanvas"></canvas>
 <div class="card">
-<div class="logo-texto"><div style="font-size:13px;letter-spacing:4px;font-weight:bold">IGREJA BATISTA</div><div class="reobote">REOBOTE</div><div style="font-size:13px;letter-spacing:3px">LUGARES AMPLOS</div></div>
-<h1>🙏 24 HORAS DE ORAÇÃO</h1>
-<p style="text-align:center">Sexta 17h até Sábado 17h<br><b>Bairro Laranjeiras</b><br><span id="status" style="font-size:12px;color:orange">Carregando da planilha...</span></p>
-<p style="text-align:center">👇 Escolha o horário e digite seu nome:</p>
-<h2>✅ Horários com VAGAS</h2>
-<div id="livres">
-<div class="slot"><span><b>Sexta 17h</b><br><span id="n-sex-17h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sex-17h','Sexta 17h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sexta 18h</b><br><span id="n-sex-18h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sex-18h','Sexta 18h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sexta 19h</b><br><span id="n-sex-19h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sex-19h','Sexta 19h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sexta 20h</b><br><span id="n-sex-20h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sex-20h','Sexta 20h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sexta 21h</b><br><span id="n-sex-21h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sex-21h','Sexta 21h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sexta 22h</b><br><span id="n-sex-22h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sex-22h','Sexta 22h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sexta 23h</b><br><span id="n-sex-23h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sex-23h','Sexta 23h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sexta 24h</b><br><span id="n-sex-24h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sex-24h','Sexta 24h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sábado 01h</b><br><span id="n-sab-01h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sab-01h','Sábado 01h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sábado 02h</b><br><span id="n-sab-02h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sab-02h','Sábado 02h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sábado 03h</b><br><span id="n-sab-03h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sab-03h','Sábado 03h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sábado 04h</b><br><span id="n-sab-04h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sab-04h','Sábado 04h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sábado 05h</b><br><span id="n-sab-05h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sab-05h','Sábado 05h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sábado 06h</b><br><span id="n-sab-06h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sab-06h','Sábado 06h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sábado 07h</b><br><span id="n-sab-07h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sab-07h','Sábado 07h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sábado 08h</b><br><span id="n-sab-08h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sab-08h','Sábado 08h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sábado 09h</b><br><span id="n-sab-09h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sab-09h','Sábado 09h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sábado 10h</b><br><span id="n-sab-10h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sab-10h','Sábado 10h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sábado 11h</b><br><span id="n-sab-11h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sab-11h','Sábado 11h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sábado 12h</b><br><span id="n-sab-12h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sab-12h','Sábado 12h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sábado 13h</b><br><span id="n-sab-13h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sab-13h','Sábado 13h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sábado 14h</b><br><span id="n-sab-14h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sab-14h','Sábado 14h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sábado 15h</b><br><span id="n-sab-15h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sab-15h','Sábado 15h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sábado 16h</b><br><span id="n-sab-16h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sab-16h','Sábado 16h')">+ Entrar</button></div>
-<div class="slot"><span><b>Sábado 17h</b><br><span id="n-sab-17h">5 vagas livres</span></span><button class="btn-verde" onclick="ocupar('sab-17h','Sábado 17h')">+ Entrar</button></div>
-</div>
-<h2>🔒 Horários CHEIOS</h2>
-<div id="preenchidos" style="background:#f5f5f5;padding:10px;border-radius:10px;font-size:13px">Nenhum horário cheio ainda.</div>
+<div class="logo-texto" id="cabecalhoTopo"><img id="logoTopo" class="logo-img" style="display:none"><div class="igreja" id="txtIgreja">IGREJA BATISTA</div><div class="reobote" id="txtNome">REOBOTE</div><div class="lugares" id="txtSub">LUGARES AMPLOS</div></div>
+<h1 class="titulo-piscando">🙏 24 HORAS DE ORAÇÃO</h1>
+<p style="text-align:center">Sexta 17h até Sábado 17h<br><b>Bairro Laranjeiras</b><br><span id="textoVagasTopo" style="font-size:12px;color:#666"></span><br><span id="status" style="font-size:12px;color:orange">Carregando da planilha...</span></p>
+<p style="text-align:center;font-size:14px">👇 Escolha o horário e digite seu nome:</p>
+<h2>✅ Horários com VAGAS</h2><div id="livres"></div>
+<h2>🔒 Horários CHEIOS / Ocupados</h2><div id="preenchidos" style="background:#f5f5f5;padding:10px;border-radius:10px;font-size:13px"></div>
 <div class="pedidos" style="margin-top:15px"><b>Pedidos de Oração:</b><br>1) Irmãos enfermos<br>2) Ministérios<br>3) Financeiro<br>4) Empregos<br>5) Espiritual / abatimento<br>6) Bairro Laranjeiras - libertação<br>7) Evangelizados</div>
 <button class="btn-share" onclick="compartilhar()">📨 COMPARTILHAR NO WHATSAPP</button>
-<button class="btn-modo" onclick="document.body.classList.toggle('modo-escuro')">🌙 Modo Escuro</button>
+<button class="btn-modo" id="btnModo" onclick="alternarModo()">🌙 Ativar Modo Escuro</button>
 <button class="btn-cinza" onclick="carregar()">🔄 TENTAR DE NOVO</button>
-<p style="text-align:center;font-size:11px;color:#999" onclick="entrarAdmin()">Acesso do Administrador</p>
-<div id="painelAdmin" class="admin-box"><b>PAINEL ADMIN</b><div id="listaAdmin"></div><button class="btn-perigo" onclick="limparTudo()">LIMPAR TUDO</button><button class="btn-cinza" onclick="document.getElementById('painelAdmin').style.display='none'">Sair</button></div>
-<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><span style="font-size:11px;color:#999">Versão 1.0.46</span></p>
+<div id="painelAdmin" class="admin-box">
+<b>🔒 PAINEL DO ADMINISTRADOR</b>
+<div class="config-box"><b>🖼️ EDITAR CABEÇALHO / LOGOTIPO</b><br><span style="font-size:12px">Vale para todos!</span>
+<div class="linha-toggle"><b>👁️ Mostrar texto de cima</b><input id="chkIgreja" type="checkbox" checked></div>
+<label style="font-size:12px;font-weight:bold">Texto de cima:</label><input id="cfgIgreja" value="IGREJA BATISTA">
+<div class="linha-toggle"><b>👁️ Mostrar nome grande</b><input id="chkNome" type="checkbox" checked></div>
+<label style="font-size:12px;font-weight:bold">Nome grande:</label><input id="cfgNome" value="REOBOTE">
+<div class="linha-toggle"><b>👁️ Mostrar texto de baixo</b><input id="chkSub" type="checkbox" checked></div>
+<label style="font-size:12px;font-weight:bold">Texto de baixo:</label><input id="cfgSub" value="LUGARES AMPLOS">
+<div class="linha-toggle"><b>👁️ Mostrar logotipo</b><input id="chkLogo" type="checkbox" checked></div>
+<label style="font-size:12px;font-weight:bold">Link do logotipo:</label><input id="cfgLogoUrl" value="https://drive.google.com/uc?export=view&id=1ToHkSSWKbuMiLVIrZcnoPduauC6RToyn">
+<span style="font-size:12px">Ou envie foto:</span><input id="cfgLogoFile" type="file" accept="image/*" onchange="prepararLogo(this)"><img id="previewLogo">
+<b style="font-size:13px">📐 TAMANHO DO LOGO: <span id="txtTamanhoLogo">180px</span></b>
+<input id="rangeLogo" type="range" min="80" max="350" step="10" value="180" oninput="definirTamanhoLogo(this.value)">
+<div style="display:flex;gap:6px"><button class="btn-cinza" style="margin:0" onclick="definirTamanhoLogo(120)">Pequeno</button><button class="btn-cinza" style="margin:0" onclick="definirTamanhoLogo(180)">Médio</button><button class="btn-cinza" style="margin:0" onclick="definirTamanhoLogo(280)">Grande</button></div>
+<p id="cabecalhoStatus" style="font-size:12px;text-align:center"></p>
+<button class="btn-laranja" onclick="salvarCabecalho()">💾 SALVAR CABEÇALHO</button>
+<button class="btn-cinza" onclick="removerLogo()">🗑️ Remover logo e voltar original</button></div>
+<div class="config-box"><b>👥 CONTROLE DE VAGAS POR HORÁRIO</b><br><input id="inputVagas" type="number" min="1" max="20" value="5"><button class="btn-laranja" onclick="salvarVagas()">💾 SALVAR VAGAS</button><p id="vagasAtualInfo" style="font-size:12px;text-align:center"></p></div>
+<div class="config-box"><b>🔒 TROCAR SENHA DO ADMINISTRADOR</b><br><span style="font-size:12px">Vale para TODOS os celulares!</span><input id="novaSenha" type="password" placeholder="Nova senha..."><input id="novaSenha2" type="password" placeholder="Repita a nova senha..."><button class="btn-laranja" onclick="trocarSenha()">🔒 SALVAR NOVA SENHA</button></div>
+<div class="config-box"><b>❄️ NEVE CAINDO - PARA TODOS</b><p id="neveStatus" style="font-size:12px;text-align:center"></p><button id="btnNeve" class="btn-laranja" onclick="alternarNeve()">❄️ LIGAR NEVE PARA TODOS</button></div>
+<div class="config-box"><b>🚫 ATIVAR / DESATIVAR HORÁRIO</b><div id="listaDesativar" style="font-size:12px;max-height:200px;overflow:auto"></div></div>
+<div class="config-box"><b>🎨 COR DE FUNDO DO APP</b><div class="cores"><button style="background:#f0f2f5" onclick="escolherCor('#f0f2f5')"></button><button style="background:#e3f2fd" onclick="escolherCor('#e3f2fd')"></button><button style="background:#e8f5e9" onclick="escolherCor('#e8f5e9')"></button><button style="background:#fff3e0" onclick="escolherCor('#fff3e0')"></button><button style="background:#fce4ec" onclick="escolherCor('#fce4ec')"></button><button style="background:#ede7f6" onclick="escolherCor('#ede7f6')"></button></div><input id="corFundo" type="color" value="#f0f2f5"><button class="btn-laranja" onclick="salvarCorFundo()">💾 SALVAR COR DE FUNDO</button></div>
+<div class="config-box"><b>⏰ CONFIGURAR ATUALIZAÇÃO</b><br><span style="font-size:12px">Tempo em segundos:</span><input id="tempoRefresh" type="number" min="3" max="300" value="50"><button class="btn-laranja" onclick="salvarTempo()">💾 SALVAR TEMPO</button></div>
+<div style="margin-top:12px"><b>Lista de Inscritos - Editar / Limpar</b></div><div id="listaAdmin" style="font-size:13px"></div>
+<button class="btn-perigo" onclick="limparTudo()">🗑️ LIMPAR TODA A LISTA</button><button class="btn-cinza" onclick="sairAdmin()">Sair do modo Admin</button>
+</div>
+<p style="text-align:center;font-size:11px;color:#999;cursor:pointer" onclick="entrarAdmin()">Acesso do Administrador</p>
+<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a href="#" target="_blank" style="color:#25D366;font-weight:bold;text-decoration:none">👉 Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Versão 1.0.48</span></p>
 </div>
 <div id="fundoModal" onclick="if(event.target===this)fecharModal()"><div id="caixaModal"><h3>🙏 Reservar horário</h3><p id="textoModal"></p><input id="nomeModal" placeholder="Digite seu nome..."><button class="btn-confirmar" onclick="confirmarReserva()">✅ Confirmar Reserva</button><button class="btn-cancelar" onclick="fecharModal()">Cancelar</button></div></div>
-<div id="fundoModalAdmin" onclick="if(event.target===this)fecharModalAdmin()"><div id="caixaModalAdmin"><h3>🔒 Admin</h3><input id="senhaAdminInput" type="password" placeholder="Senha..."><button class="btn-confirmar" onclick="confirmarAdmin()" style="background:#ff9800">Entrar</button><button class="btn-cancelar" onclick="fecharModalAdmin()">Cancelar</button></div></div>
+<div id="fundoModalAdmin" onclick="if(event.target===this)fecharModalAdmin()"><div id="caixaModalAdmin"><h3>🔒 Admin</h3><input id="senhaAdminInput" type="password" placeholder="Senha do Admin..."><button class="btn-confirmar" onclick="confirmarAdmin()" style="background:#ff9800">🔓 Entrar</button><button class="btn-cancelar" onclick="fecharModalAdmin()">Cancelar</button></div></div>
 <script>
 const URL_PLANILHA="https://script.google.com/macros/s/AKfycbw_ifgNFOQm6iA3NzUSyEIyPdjIvgaI8ijJHWng67Ip09yg64eq4Yo4c0lw2N6ytLPk/exec";
-let dados={},hrEscolhido=null;
+let dados={},hrEscolhido=null,isAdmin=false,neveLigada=false,flocos=[];
+let cfg={};try{cfg=JSON.parse(localStorage.getItem('oracao_cfg')||'{}')}catch(e){}
+let maxVagas=cfg.vagas||5,tempoRefresh=cfg.tempo||50,corFundo=cfg.cor||'#f0f2f5',desativados=cfg.desativados||[];
+let cabecalho={igreja:"IGREJA BATISTA",nome:"REOBOTE",sub:"LUGARES AMPLOS",logo:"https://drive.google.com/uc?export=view&id=1ToHkSSWKbuMiLVIrZcnoPduauC6RToyn",mostrarIgreja:true,mostrarNome:true,mostrarSub:true,mostrarLogo:true,logoTamanho:180};
+let logoTemp="",senhaHash="3945371243";
+let horarios=[{key:'sex-17h',label:'Sexta 17h'},{key:'sex-18h',label:'Sexta 18h'},{key:'sex-19h',label:'Sexta 19h'},{key:'sex-20h',label:'Sexta 20h'},{key:'sex-21h',label:'Sexta 21h'},{key:'sex-22h',label:'Sexta 22h'},{key:'sex-23h',label:'Sexta 23h'},{key:'sex-24h',label:'Sexta 24h'},{key:'sab-01h',label:'Sábado 01h'},{key:'sab-02h',label:'Sábado 02h'},{key:'sab-03h',label:'Sábado 03h'},{key:'sab-04h',label:'Sábado 04h'},{key:'sab-05h',label:'Sábado 05h'},{key:'sab-06h',label:'Sábado 06h'},{key:'sab-07h',label:'Sábado 07h'},{key:'sab-08h',label:'Sábado 08h'},{key:'sab-09h',label:'Sábado 09h'},{key:'sab-10h',label:'Sábado 10h'},{key:'sab-11h',label:'Sábado 11h'},{key:'sab-12h',label:'Sábado 12h'},{key:'sab-13h',label:'Sábado 13h'},{key:'sab-14h',label:'Sábado 14h'},{key:'sab-15h',label:'Sábado 15h'},{key:'sab-16h',label:'Sábado 16h'},{key:'sab-17h',label:'Sábado 17h'}];
 function hashSenha(s){let h=5381;for(let i=0;i<s.length;i++){h=((h*33)+s.charCodeAt(i))>>>0}return h}
-function normalizar(k){
-  let s=String(k||"").trim().toLowerCase();
-  if(s.startsWith("sex-")||s.startsWith("sab-")) return s;
-  let dia="sex-";
-  if(s.startsWith("sab")||s.startsWith("sá")||s.startsWith("sa")) dia="sab-";
-  s=s.replace("sexta ","").replace("sábado ","").replace("sabado ","").replace("sexta","").replace("sábado","").replace("sabado","").replace(":00","").trim();
-  if(!s.endsWith("h")) s=s+"h";
-  if(s==="00h") s="24h";
-  return dia+s;
-}
+function normalizar(k){let s=String(k||"").trim().toLowerCase();if(s.startsWith("sex-")||s.startsWith("sab-"))return s;let dia="sex-";if(s.startsWith("sab")||s.startsWith("sá")||s.startsWith("sa"))dia="sab-";s=s.replace("sexta ","").replace("sábado ","").replace("sabado ","").replace("sexta","").replace("sábado","").replace("sabado","").replace(":00","").trim();if(!s.endsWith("h"))s=s+"h";if(s==="00h")s="24h";return dia+s}
+function quebrarNomes(v){return String(v||"").split("/").map(s=>s.trim()).filter(Boolean)}
+function salvarCfg(){try{localStorage.setItem('oracao_cfg',JSON.stringify({vagas:maxVagas,tempo:tempoRefresh,cor:corFundo,desativados:desativados}))}catch(e){}}
 async function carregar(){
  try{
-  let r=await fetch(URL_PLANILHA+"?t="+Date.now());
-  let j=await r.json();
-  let lista=j.inscritos||j||[];
-  dados={};
-  lista.forEach(it=>{let k=normalizar(it.id||it.horario);let n=it.nome;if(!k||!n)return;if(!dados[k])dados[k]=[];dados[k].push(n)});
-  for(let k in dados){
-    let el=document.getElementById("n-"+k);
-    if(el){let l=dados[k];let rest=5-l.length;el.textContent=rest+" vagas livres - "+l.join(" / ")+" ("+l.length+"/5)";}
-  }
-  document.getElementById("status").textContent="Conectado ✅ "+Object.values(dados).flat().length+" inscritos";
- }catch(e){document.getElementById("status").textContent="⚠️ Sem conexão - horários livres mostrados. Clique em TENTAR DE NOVO."}
+  let r=await fetch(URL_PLANILHA+"?t="+Date.now());let j=await r.json();let lista=j.inscritos||j||[];
+  dados={};lista.forEach(it=>{let k=normalizar(it.id||it.horario);let ns=quebrarNomes(it.nome);if(!k||!ns.length)return;if(!dados[k])dados[k]=[];ns.forEach(n=>dados[k].push(n))});
+  document.getElementById("status").textContent="Conectado ✅ "+Object.values(dados).flat().length+" inscritos";render();verificarNeve();
+ }catch(e){document.getElementById("status").textContent="⚠️ Mostrando horários livres - clique em TENTAR DE NOVO";render()}
+}
+function render(){
+ try{
+ document.body.style.background=corFundo;
+ document.getElementById("textoVagasTopo").textContent="Cada horário tem "+maxVagas+" vagas - pode orar junto!";
+ document.getElementById("vagasAtualInfo").textContent="Atual: "+maxVagas+" vagas por horário";
+ document.getElementById("neveStatus").textContent=neveLigada?"Neve LIGADA":"Neve DESLIGADA";
+ document.getElementById("btnNeve").textContent=neveLigada?"❄️ DESLIGAR NEVE PARA TODOS":"❄️ LIGAR NEVE PARA TODOS";
+ let livres="",cheios="";
+ horarios.forEach(h=>{
+  if(desativados.includes(h.key))return;
+  let l=dados[h.key]||[];let rest=maxVagas-l.length;
+  let sub=l.length===0?maxVagas+" vagas livres":rest+" vagas livres - "+l.join(" / ")+" ("+l.length+"/"+maxVagas+")";
+  if(rest>0)livres+='<div class="slot"><span><b>'+h.label+'</b><br><span style="font-size:12px;color:#888">'+sub+'</span></span><button class="btn-verde" onclick="ocupar(\''+h.key+'\',\''+h.label+'\')">+ Entrar</button></div>';
+  else cheios+='<div style="padding:8px;border-bottom:1px solid #eee"><b>'+h.label+'</b> - CHEIO - '+l.join(" / ")+'</div>';
+ });
+ document.getElementById("livres").innerHTML=livres||"Todos cheios!";
+ document.getElementById("preenchidos").innerHTML=cheios||"Nenhum horário cheio ainda.";
+ if(isAdmin){
+  let a="";horarios.forEach(h=>{let l=dados[h.key]||[];a+='<div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #eee"><span><b>'+h.label+'</b><br><span style="font-size:11px">'+(l.length?l.join(" / "):"Livre")+'</span></span><span><button onclick="editarHorario(\''+h.key+'\')" style="background:#ff9800;color:#fff;border:none;padding:5px 8px;border-radius:6px;font-weight:bold">Editar</button> <button onclick="limparHorario(\''+h.key+'\')" style="background:#e53935;color:#fff;border:none;padding:5px 8px;border-radius:6px;font-weight:bold">Limpar</button></span></div>'});
+  document.getElementById("listaAdmin").innerHTML=a;
+  let d="";horarios.forEach(h=>{let off=desativados.includes(h.key);d+='<div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #eee"><span>'+h.label+(off?" (DESATIVADO)":"")+'</span><button onclick="toggleHorario(\''+h.key+'\')" style="padding:4px 8px;border:none;border-radius:8px;background:'+(off?"#25D366":"#e53935")+';color:#fff;font-weight:bold">'+(off?"ATIVAR":"DESATIVAR")+'</button></div>'});
+  document.getElementById("listaDesativar").innerHTML=d;
+ }
+ }catch(e){}
+}
+function aplicarCabecalho(){
+ try{
+  document.getElementById("txtIgreja").textContent=cabecalho.igreja;document.getElementById("txtNome").textContent=cabecalho.nome;document.getElementById("txtSub").textContent=cabecalho.sub;
+  document.getElementById("txtIgreja").style.display=cabecalho.mostrarIgreja?"block":"none";document.getElementById("txtNome").style.display=cabecalho.mostrarNome?"block":"none";document.getElementById("txtSub").style.display=cabecalho.mostrarSub?"block":"none";
+  let img=document.getElementById("logoTopo");if(cabecalho.logo&&cabecalho.mostrarLogo){img.src=cabecalho.logo;img.style.display="block";img.style.width=cabecalho.logoTamanho+"px"}else img.style.display="none";
+  document.getElementById("cfgIgreja").value=cabecalho.igreja;document.getElementById("cfgNome").value=cabecalho.nome;document.getElementById("cfgSub").value=cabecalho.sub;document.getElementById("cfgLogoUrl").value=cabecalho.logo;
+  document.getElementById("chkIgreja").checked=cabecalho.mostrarIgreja;document.getElementById("chkNome").checked=cabecalho.mostrarNome;document.getElementById("chkSub").checked=cabecalho.mostrarSub;document.getElementById("chkLogo").checked=cabecalho.mostrarLogo;
+  document.getElementById("rangeLogo").value=cabecalho.logoTamanho;document.getElementById("txtTamanhoLogo").textContent=cabecalho.logoTamanho+"px";
+ }catch(e){}
+}
+function definirTamanhoLogo(v){cabecalho.logoTamanho=Math.max(80,Math.min(350,parseInt(v)||180));document.getElementById("rangeLogo").value=cabecalho.logoTamanho;document.getElementById("txtTamanhoLogo").textContent=cabecalho.logoTamanho+"px";let img=document.getElementById("logoTopo");if(img)img.style.width=cabecalho.logoTamanho+"px"}
+function prepararLogo(input){let f=input.files[0];if(!f)return;if(f.size>800000)return alert("Foto muito grande! Usa link do Drive.");let rd=new FileReader();rd.onload=e=>{logoTemp=e.target.result;let p=document.getElementById("previewLogo");p.src=logoTemp;p.style.display="block";alert("Foto pronta! Clica em SALVAR CABEÇALHO.")};rd.readAsDataURL(f)}
+async function salvarCabecalho(){
+ let novo={igreja:document.getElementById("cfgIgreja").value.trim()||cabecalho.igreja,nome:document.getElementById("cfgNome").value.trim()||cabecalho.nome,sub:document.getElementById("cfgSub").value.trim()||cabecalho.sub,logo:document.getElementById("cfgLogoUrl").value.trim()||logoTemp||cabecalho.logo,mostrarIgreja:document.getElementById("chkIgreja").checked,mostrarNome:document.getElementById("chkNome").checked,mostrarSub:document.getElementById("chkSub").checked,mostrarLogo:document.getElementById("chkLogo").checked,logoTamanho:parseInt(document.getElementById("rangeLogo").value||180)};
+ cabecalho=novo;try{localStorage.setItem('oracao_cabecalho_bak',JSON.stringify(novo))}catch(e){}aplicarCabecalho();
+ if(novo.logo.startsWith("data:")){try{localStorage.setItem('oracao_logo_local',novo.logo)}catch(e){}alert("Salvo! Foto só nesse celular.");return}
+ try{await fetch(URL_PLANILHA,{method:"POST",body:JSON.stringify({acao:"cabecalho",cabecalho:novo})});alert("Salvo! Vale pra todos.")}catch(e){alert("Salvo nesse celular.")}
+}
+async function removerLogo(){if(!confirm("Remover logo e voltar original?"))return;cabecalho={igreja:"IGREJA BATISTA",nome:"REOBOTE",sub:"LUGARES AMPLOS",logo:"",mostrarIgreja:true,mostrarNome:true,mostrarSub:true,mostrarLogo:true,logoTamanho:180};localStorage.removeItem('oracao_cabecalho_bak');try{await fetch(URL_PLANILHA,{method:"POST",body:JSON.stringify({acao:"cabecalho",cabecalho:cabecalho})})}catch(e){}aplicarCabecalho();alert("Voltou ao original!")}
+async function carregarCabecalho(){
+ try{let bak=JSON.parse(localStorage.getItem('oracao_cabecalho_bak')||'null');if(bak&&bak.nome!==undefined&&!(bak.logo&&bak.logo.length>5000))cabecalho=Object.assign(cabecalho,bak)}catch(e){}
+ aplicarCabecalho();
+ try{let r=await fetch(URL_PLANILHA+"?cabecalho=1&t="+Date.now());let j=await r.json();if(j.igreja!==undefined||j.logo!==undefined){if(j.logo&&j.logo.length>5000)j.logo=cabecalho.logo;cabecalho=Object.assign(cabecalho,j);try{localStorage.setItem('oracao_cabecalho_bak',JSON.stringify(cabecalho))}catch(e){}aplicarCabecalho()}}catch(e){}
 }
 function ocupar(k,label){hrEscolhido=k;document.getElementById("textoModal").textContent=label;document.getElementById("nomeModal").value="";document.getElementById("fundoModal").style.display="flex"}
 function fecharModal(){document.getElementById("fundoModal").style.display="none"}
 async function confirmarReserva(){
- let nome=document.getElementById("nomeModal").value.trim();
- if(!nome)return alert("Digite seu nome!");
- try{await fetch(URL_PLANILHA,{method:"POST",body:JSON.stringify({id:hrEscolhido,horario:hrEscolhido,nome:nome})})}catch(e){}
- fecharModal();alert(nome+", você reservou "+hrEscolhido+"! Deus te abençoe!");carregar();
-}
-function entrarAdmin(){document.getElementById("fundoModalAdmin").style.display="flex"}
-function fecharModalAdmin(){document.getElementById("fundoModalAdmin").style.display="none"}
-async function confirmarAdmin(){
- let s=document.getElementById("senhaAdminInput").value;
- let r=await fetch(URL_PLANILHA+"?senha=1&t="+Date.now());let j=await r.json();
- if(String(hashSenha(s))==String(j.senhaHash)){fecharModalAdmin();document.getElementById("painelAdmin").style.display="block";let h="";for(let k in dados){h+="<div><b>"+k+"</b> - "+dados[k].join(" / ")+" <button onclick=\"limparHorario('"+k+"')\">Limpar</button></div>"}document.getElementById("listaAdmin").innerHTML=h||"Vazio";}
- else alert("Senha incorreta!");
+ let nomes=quebrarNomes(document.getElementById("nomeModal").value);if(!nomes.length)return alert("Digite seu nome!");
+ let lista=dados[hrEscolhido]||[];for(let n of nomes){if(lista.includes(n))return alert(n+" já está nesse horário!")}
+ if(lista.length+nomes.length>maxVagas)return alert("Só tem "+(maxVagas-lista.length)+" vagas livres!");
+ try{for(let n of nomes){await fetch(URL_PLANILHA,{method:"POST",body:JSON.stringify({id:hrEscolhido,horario:hrEscolhido,nome:n})})}}catch(e){}
+ fecharModal();alert(nomes.join(" / ")+", você reservou "+hrEscolhido+"!");carregar();
 }
 async function limparHorario(hr){if(!confirm("Limpar "+hr+"?"))return;await fetch(URL_PLANILHA,{method:"POST",body:JSON.stringify({acao:"limparHorario",id:hr,horario:hr})});carregar()}
+async function editarHorario(hr){let atual=(dados[hr]||[]).join(" / ");let novo=prompt("Editar "+hr+" - nomes separados por / :",atual);if(novo===null)return;await fetch(URL_PLANILHA,{method:"POST",body:JSON.stringify({acao:"limparHorario",id:hr,horario:hr})});let ns=quebrarNomes(novo);for(let n of ns){await fetch(URL_PLANILHA,{method:"POST",body:JSON.stringify({id:hr,horario:hr,nome:n})})}carregar()}
 async function limparTudo(){if(!confirm("Limpar TUDO?"))return;await fetch(URL_PLANILHA,{method:"POST",body:JSON.stringify({acao:"limpar"})});carregar()}
+function entrarAdmin(){document.getElementById("senhaAdminInput").value="";document.getElementById("fundoModalAdmin").style.display="flex"}
+function fecharModalAdmin(){document.getElementById("fundoModalAdmin").style.display="none"}
+async function confirmarAdmin(){
+ let s=document.getElementById("senhaAdminInput").value;if(!s)return alert("Digite a senha!");
+ try{let r=await fetch(URL_PLANILHA+"?senha=1&t="+Date.now());let j=await r.json();if(j.senhaHash)senhaHash=String(j.senhaHash)}catch(e){}
+ if(String(hashSenha(s))==String(senhaHash)){fecharModalAdmin();isAdmin=true;document.getElementById("painelAdmin").style.display="block";render();aplicarCabecalho()}else alert("Senha incorreta!");
+}
+function sairAdmin(){isAdmin=false;document.getElementById("painelAdmin").style.display="none"}
+async function trocarSenha(){let n1=document.getElementById("novaSenha").value.trim();let n2=document.getElementById("novaSenha2").value.trim();if(n1.length<4)return alert("Senha precisa ter pelo menos 4 caracteres!");if(n1!==n2)return alert("As senhas estão diferentes!");if(!confirm("Trocar senha? Vale para TODOS!"))return;senhaHash=String(hashSenha(n1));try{await fetch(URL_PLANILHA,{method:"POST",body:JSON.stringify({acao:"senha",senhaHash:senhaHash})})}catch(e){}document.getElementById("novaSenha").value="";document.getElementById("novaSenha2").value="";alert("Senha trocada!")}
+function salvarVagas(){let v=parseInt(document.getElementById("inputVagas").value);if(v>=1&&v<=20){maxVagas=v;salvarCfg();render();alert("Vagas salvas: "+v)}else alert("Digite de 1 a 20")}
+function salvarTempo(){let t=parseInt(document.getElementById("tempoRefresh").value);if(t>=3){tempoRefresh=t;salvarCfg();render();alert("Tempo salvo!")}}
+function escolherCor(c){document.getElementById("corFundo").value=c;corFundo=c;salvarCfg();render()}
+function salvarCorFundo(){corFundo=document.getElementById("corFundo").value;salvarCfg();render();alert("Cor salva!")}
+function toggleHorario(hr){if(desativados.includes(hr))desativados=desativados.filter(x=>x!==hr);else desativados.push(hr);salvarCfg();render()}
 function compartilhar(){
- let t="🙏 24H DE ORAÇÃO - LARANJEIRAS 🙏\nSexta 17h até Sábado 17h\nEntre aqui:\n"+location.href;
+ let t="🙏 *24H DE ORAÇÃO - LARANJEIRAS* 🙏\nSexta 17h até Sábado 17h\n--------------------------------\n📅 *SEXTA-FEIRA*\n";
+ horarios.slice(0,8).forEach(h=>{let l=dados[h.key]||[];if(!l.length)t+="✅ "+h.label+" - Livre\n";else if(l.length>=maxVagas)t+="🔒 "+h.label+" - "+l.join(" / ")+"\n";else t+="✅ "+h.label+" - "+l.join(" / ")+" ("+l.length+"/"+maxVagas+")\n"});
+ t+="--------------------------------\n📅 *SÁBADO*\n";
+ horarios.slice(8).forEach(h=>{let l=dados[h.key]||[];if(h.key==="sab-17h"&&!l.length)t+="🔒 Sábado 17h - Encerramento\n";else if(!l.length)t+="✅ "+h.label+" - Livre\n";else if(l.length>=maxVagas)t+="🔒 "+h.label+" - "+l.join(" / ")+"\n";else t+="✅ "+h.label+" - "+l.join(" / ")+" ("+l.length+"/"+maxVagas+")\n"});
+ t+="--------------------------------\nEntre aqui e reserve seu horário:\n"+location.href;
  window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");
 }
-carregar();
+function alternarModo(){let e=document.body.classList.toggle("modo-escuro");document.getElementById("btnModo").textContent=e?"☀️ Ativar Modo Claro":"🌙 Ativar Modo Escuro";try{localStorage.setItem('oracao_modo',e?"escuro":"claro")}catch(e){}}
+async function verificarNeve(){try{let r=await fetch(URL_PLANILHA+"?neve=1&t="+Date.now());let j=await r.json();if(j.neve===true&&!neveLigada){neveLigada=true;iniciarNeve()}if(j.neve===false&&neveLigada){neveLigada=false;pararNeve()}render()}catch(e){}}
+async function alternarNeve(){let nv=!neveLigada;if(!confirm(nv?"Ligar neve para TODOS?":"Desligar neve para TODOS?"))return;try{await fetch(URL_PLANILHA,{method:"POST",body:JSON.stringify({acao:"neve",valor:nv})});if(nv){neveLigada=true;iniciarNeve()}else{neveLigada=false;pararNeve()}render()}catch(e){alert("Erro ao salvar")}}
+function iniciarNeve(){let c=document.getElementById("neveCanvas");c.style.display="block";let ctx=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;flocos=Array.from({length:80},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*3+1,s:Math.random()*1+0.5}));function desenhar(){if(!neveLigada)return;ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle="white";flocos.forEach(f=>{ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;if(f.y>c.height)f.y=0});requestAnimationFrame(desenhar)}desenhar()}
+function pararNeve(){document.getElementById("neveCanvas").style.display="none"}
+try{if(localStorage.getItem('oracao_modo')==="escuro"){document.body.classList.add("modo-escuro");document.getElementById("btnModo").textContent="☀️ Ativar Modo Claro"}}catch(e){}
+document.getElementById("inputVagas").value=maxVagas;document.getElementById("tempoRefresh").value=tempoRefresh;document.getElementById("corFundo").value=corFundo;
+render();aplicarCabecalho();carregarCabecalho();carregar();
+setInterval(carregar,tempoRefresh*1000);
 </script>
 </body></html>

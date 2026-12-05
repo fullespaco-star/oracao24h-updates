@@ -42,7 +42,6 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 .btn-limpar{background:#e53935}.btn-editar{background:#ff9800}
 .modo-escuro .admin-linha{border-bottom-color:#444}
 .modo-escuro .admin-linha .nomes{color:#ccc}
-/* BOTAO ATUALIZAR - SEGUE O MODO DO APP */
 #avisoVersao{background:#ffeb3b;border:2px solid #ff9800;color:#333;padding:12px;border-radius:12px;margin-top:10px;text-align:center;font-weight:bold;font-size:14px;cursor:pointer;transition:all .3s}
 #avisoVersao span{font-size:12px;font-weight:normal}
 #avisoVersao:hover{transform:scale(1.02)}
@@ -80,11 +79,11 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <button class="btn-cinza" onclick="sairAdmin()">Sair do modo Admin</button>
 </div>
 <p class="link-admin" onclick="entrarAdmin()">Acesso do Administrador</p>
-<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.20</span></p>
+<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.21</span></p>
 </div>
 <script>
-const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbyUnvxQSu8N2H3TD1KUlpGVv6s7_DwGD3LrdIncolBlNWI5PNOeYR2wMYP7EA1zNAtu/exec";
-const VERSAO_ATUAL = "1.0.20";
+const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbxGimuGSyLK4bzxU2nXlfcp7RojkiW9FceL0mCG81-AcktdzvSg-GAISIHn7okzFJ-W/exec";
+const VERSAO_ATUAL = "1.0.21";
 const LINK_OFICIAL = "https://fullespaco-star.github.io/oracao24h-updates/";
 const URL_VERSAO_GITHUB = "https://raw.githubusercontent.com/fullespaco-star/oracao24h-updates/main/version.json";
 let dados = null;
@@ -130,7 +129,7 @@ async function carregarDaPlanilha(){
     let novo={};
     if(Array.isArray(bruto)){
       bruto.forEach(item=>{
-        let k = normalizar(item.horario || item[0] || "");
+        let k = normalizar(item.id || item.horario || item[0] || "");
         let nome = item.nome || item.Nome || item.name || item[1] || "";
         if(!k || !nome) return;
         if(!novo[k]) novo[k]=[];
@@ -201,20 +200,21 @@ if(listaAtual.length + nomesDigitados.length > maxVagas){alert('Só tem '+(maxVa
 document.getElementById('status').textContent='Salvando na planilha...';
 let label=labelDeId(id);
 try{
-  for(let nn of nomesDigitados){ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({horario:label,nome:nn})}); }
+  for(let nn of nomesDigitados){ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({id:id,horario:label,nome:nn})}); }
   alert(' '+nomesDigitados.join(' / ')+', voce reservou '+label+'! Deus te abencoe!');
   carregarDaPlanilha();
 }catch(e){ alert('Erro ao salvar na planilha, tente de novo'); }
 }
-async function limparHorario(id){if(confirm('Limpar '+labelDeId(id)+' na planilha?')){ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'limparHorario',horario:labelDeId(id)})}); carregarDaPlanilha(); }}
+async function limparHorario(id){if(confirm('Limpar '+labelDeId(id)+' na planilha?')){ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'limparHorario',id:id,horario:labelDeId(id)})}); carregarDaPlanilha(); }}
 async function editarHorario(id){
   let atual = expandirLista(dados[id]||[]).join(' / ');
   let novo = prompt('Editar '+labelDeId(id)+' - digite os nomes separados por / :', atual);
   if(novo===null) return;
-  await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'limparHorario',horario:labelDeId(id)})});
+  await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'limparHorario',id:id,horario:labelDeId(id)})});
+  await new Promise(r=>setTimeout(r,800));
   let nomes = quebrarNomes(novo);
   for(let n of nomes){
-    await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({horario:labelDeId(id),nome:n})});
+    await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({id:id,horario:labelDeId(id),nome:n})});
   }
   carregarDaPlanilha();
 }

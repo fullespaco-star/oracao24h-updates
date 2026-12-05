@@ -64,7 +64,7 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <div id="painelAdmin" class="admin-box">
 <b>&#128272; PAINEL DO ADMINISTRADOR</b>
 <div class="config-box"><b>&#128101; CONTROLE DE VAGAS POR HOR&Aacute;RIO</b><br><span style="font-size:12px">Quantas pessoas podem orar juntas?</span><input id="inputVagas" type="number" min="1" max="20" value="5"><button class="btn-laranja" onclick="salvarVagas()">&#128190; SALVAR VAGAS</button><p id="vagasAtualInfo" style="font-size:12px;text-align:center;margin:5px 0;color:#555"></p></div>
-<div class="config-box"><b>&#10052; NEVE CAINDO NA TELA</b><br><span style="font-size:12px">Deixa o app com clima de Natal / inverno.</span><p id="neveStatus" style="font-size:12px;text-align:center;margin:8px 0;color:#555"></p><button id="btnNeve" class="btn-neve" onclick="alternarNeve()">&#10052; LIGAR NEVE</button></div>
+<div class="config-box"><b>&#10052; NEVE CAINDO NA TELA - PARA TODOS</b><br><span style="font-size:12px">Agora é controlada pelo version.json no GitHub. Pra ligar/desligar pra todo mundo, mude lá: "neve": true ou false.</span><p id="neveStatus" style="font-size:12px;text-align:center;margin:8px 0;color:#555"></p><button id="btnNeve" class="btn-neve" onclick="alternarNeve()">&#10052; VER STATUS DA NEVE</button></div>
 <div class="config-box"><b>&#128680; ATIVAR / DESATIVAR HOR&Aacute;RIO</b><br><span style="font-size:12px">Desative um hor&aacute;rio que n&atilde;o vai ter ora&ccedil;&atilde;o.</span><div id="listaDesativar" style="margin-top:8px;font-size:12px;max-height:200px;overflow:auto"></div></div>
 <div class="config-box"><b>&#127912; COR DE FUNDO DO APP</b><br><span style="font-size:12px">Escolha a cor que todo mundo vai ver.</span><div class="cores"><button style="background:#f0f2f5" onclick="escolherCor('#f0f2f5')"></button><button style="background:#e3f2fd" onclick="escolherCor('#e3f2fd')"></button><button style="background:#e8f5e9" onclick="escolherCor('#e8f5e9')"></button><button style="background:#fff3e0" onclick="escolherCor('#fff3e0')"></button><button style="background:#fce4ec" onclick="escolherCor('#fce4ec')"></button><button style="background:#ede7f6" onclick="escolherCor('#ede7f6')"></button></div><input id="corFundo" type="color" value="#f0f2f5" style="padding:4px;height:45px"><button class="btn-laranja" onclick="salvarCorFundo()">&#128190; SALVAR COR DE FUNDO</button><p id="corAtualInfo" style="font-size:12px;text-align:center;margin:5px 0;color:#555"></p></div>
 <div class="config-box"><b>&#9200; CONFIGURAR ATUALIZA&Ccedil;&Atilde;O</b><br><span style="font-size:12px">Tempo para recarregar a p&aacute;gina (em segundos):</span><input id="tempoRefresh" type="number" min="3" max="300" value="50"><button class="btn-laranja" onclick="salvarTempo()">&#128190; SALVAR TEMPO</button><p id="tempoAtualInfo" style="font-size:12px;text-align:center;margin:5px 0;color:#555"></p></div>
@@ -74,15 +74,15 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <button class="btn-cinza" onclick="sairAdmin()">Sair do modo Admin</button>
 </div>
 <p class="link-admin" onclick="entrarAdmin()">Acesso do Administrador</p>
-<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.24</span></p>
+<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.25</span></p>
 </div>
 <script>
-const VERSAO_ATUAL = "1.0.24";
+const VERSAO_ATUAL = "1.0.25";
 const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbw_ifgNFOQm6iA3NzUSyEIyPdjIvgaI8ijJHWng67Ip09yg64eq4Yo4c0lw2N6ytLPk/exec";
 const LINK_OFICIAL = "https://SEU-LINK-AQUI";
 let dados = null;
 let cfg=JSON.parse(localStorage.getItem('oracao_cfg')||'{}');
-let maxVagas=cfg.vagas||5, tempoRefresh=cfg.tempo||50, corFundo=cfg.cor||'#f0f2f5', neveLigada=cfg.neve||false, desativados=cfg.desativados||[];
+let maxVagas=cfg.vagas||5, tempoRefresh=cfg.tempo||50, corFundo=cfg.cor||'#f0f2f5', neveLigada=false, desativados=cfg.desativados||[];
 let horarios=[
 {key:'sex-17h',label:'Sexta 17h'},{key:'sex-18h',label:'Sexta 18h'},{key:'sex-19h',label:'Sexta 19h'},{key:'sex-20h',label:'Sexta 20h'},{key:'sex-21h',label:'Sexta 21h'},{key:'sex-22h',label:'Sexta 22h'},{key:'sex-23h',label:'Sexta 23h'},{key:'sex-24h',label:'Sexta 24h'},{key:'sab-01h',label:'Sábado 01h'},{key:'sab-02h',label:'Sábado 02h'},{key:'sab-03h',label:'Sábado 03h'},{key:'sab-04h',label:'Sábado 04h'},{key:'sab-05h',label:'Sábado 05h'},{key:'sab-06h',label:'Sábado 06h'},{key:'sab-07h',label:'Sábado 07h'},{key:'sab-08h',label:'Sábado 08h'},{key:'sab-09h',label:'Sábado 09h'},{key:'sab-10h',label:'Sábado 10h'},{key:'sab-11h',label:'Sábado 11h'},{key:'sab-12h',label:'Sábado 12h'},{key:'sab-13h',label:'Sábado 13h'},{key:'sab-14h',label:'Sábado 14h'},{key:'sab-15h',label:'Sábado 15h'},{key:'sab-16h',label:'Sábado 16h'},{key:'sab-17h',label:'Sábado 17h'}
 ];
@@ -100,7 +100,7 @@ function normalizar(k){
 function quebrarNomes(v){ return String(v||'').split('/').map(s=>s.trim()).filter(Boolean); }
 function expandirLista(arr){ let out=[]; (arr||[]).forEach(x=>{ let v = typeof x === 'string' ? x : (x && (x.nome || x.Nome || x.name || Object.values(x)[0]) || ""); quebrarNomes(v).forEach(n=>out.push(n)); }); return out; }
 let isAdmin=false, flocos=[];
-function salvarCfg(){localStorage.setItem('oracao_cfg',JSON.stringify({vagas:maxVagas,tempo:tempoRefresh,cor:corFundo,neve:neveLigada,desativados:desativados}));}
+function salvarCfg(){localStorage.setItem('oracao_cfg',JSON.stringify({vagas:maxVagas,tempo:tempoRefresh,cor:corFundo,desativados:desativados}));}
 async function carregarDaPlanilha(){
   try{
     let r = await fetch(URL_PLANILHA);
@@ -138,8 +138,8 @@ document.getElementById('textoVagasTopo').textContent='Cada horario tem '+maxVag
 document.getElementById('vagasAtualInfo').textContent='Atual: '+maxVagas+' vagas por horario';
 document.getElementById('corAtualInfo').textContent='Cor atual: '+corFundo;
 document.getElementById('tempoAtualInfo').textContent='Atual: '+tempoRefresh+' segundos';
-document.getElementById('neveStatus').textContent=neveLigada?'Neve LIGADA':'Neve DESLIGADA';
-document.getElementById('btnNeve').textContent=neveLigada?'DESLIGAR NEVE':'LIGAR NEVE';
+document.getElementById('neveStatus').textContent=neveLigada?'Neve LIGADA para todos (controlada pelo version.json)':'Neve DESLIGADA para todos (controlada pelo version.json)';
+document.getElementById('btnNeve').textContent=neveLigada?'❄️ NEVE LIGADA PARA TODOS':'❄️ NEVE DESLIGADA PARA TODOS';
 document.getElementById('btnNeve').className=neveLigada?'btn-neve-off':'btn-neve';
 let livres='',cheios='',total=0;
 horarios.forEach(h=>{
@@ -228,8 +228,7 @@ function alternarModoEscuro(){
   localStorage.setItem('oracao_modo', escuro ? 'escuro' : 'claro');
 }
 function alternarNeve(){
-  neveLigada=!neveLigada; salvarCfg(); render();
-  if(neveLigada) iniciarNeve(); else pararNeve();
+  alert('A neve agora é controlada pelo version.json no GitHub.\n\nPara ligar pra todos: "neve": true\nPara desligar pra todos: "neve": false\n\nStatus atual: ' + (neveLigada ? 'LIGADA' : 'DESLIGADA'));
 }
 function iniciarNeve(){
   let c=document.getElementById('neveCanvas'); c.style.display='block';
@@ -253,16 +252,27 @@ async function verificarVersao(){
       el.style.display='block';
       el.innerHTML='Nova versão '+j.versao+' disponível! <a href="'+(j.link||location.href)+'">Clique para atualizar</a>';
     }
+    // NEVE CONTROLADA PELO VERSION.JSON - VALE PARA TODOS
+    if(j.neve === true && !neveLigada){
+      neveLigada = true;
+      iniciarNeve();
+    } else if(j.neve === false && neveLigada){
+      neveLigada = false;
+      pararNeve();
+    }
+    render();
   }catch(e){}
 }
 if(localStorage.getItem('oracao_modo')==='escuro'){ document.body.classList.add('modo-escuro'); document.getElementById('btnModo').textContent='☀️ Ativar Modo Claro'; }
 document.getElementById('inputVagas').value=maxVagas;
 document.getElementById('tempoRefresh').value=tempoRefresh;
 document.getElementById('corFundo').value=corFundo;
-if(neveLigada) iniciarNeve();
+// Neve começa desligada até o version.json dizer que é pra ligar - assim vale pra todos
+neveLigada = false;
 carregarDaPlanilha();
 verificarVersao();
 setInterval(carregarDaPlanilha, tempoRefresh*1000);
+setInterval(verificarVersao, 30000);
 </script>
 </body>
 </html>

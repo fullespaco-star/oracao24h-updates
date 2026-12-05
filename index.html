@@ -24,7 +24,7 @@ input{width:100%;padding:14px;border-radius:12px;border:2px solid #25D366;font-s
 .btn-laranja{background:#ff9800;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:bold;width:100%}
 .logo-texto{background:#fff;border:1px solid #eee;border-radius:15px;padding:16px 10px;text-align:center;margin-bottom:12px}
 .logo-texto .igreja{color:#000;font-size:13px;letter-spacing:4px;font-weight:bold}.logo-texto .reobote{color:#000;font-size:36px;font-weight:900;letter-spacing:2px;line-height:1.1;font-family:Georgia,serif}.logo-texto .lugares{color:#000;font-size:13px;letter-spacing:3px;margin-top:2px}.logo-texto .linha{width:60px;height:2px;background:#000;margin:8px auto}
-.logo-img{max-width:180px;max-height:180px;border-radius:12px;margin:0 auto 8px;display:block;object-fit:contain}
+.logo-img{max-width:350px;max-height:350px;border-radius:12px;margin:0 auto 8px;display:block;object-fit:contain}
 .vagas{font-size:12px;color:#ff9800;font-weight:bold}.vagas-cheio{font-size:12px;color:#e53935;font-weight:bold}.vagas-livre{font-size:12px;color:#888;font-weight:bold}
 .btn-neve{background:#2196F3;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%}.btn-neve-off{background:#90caf9;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%}
 #neveCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none}
@@ -69,7 +69,7 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 .modo-escuro #caixaModalAdmin h3{color:#ffcc80!important}
 .modo-escuro #caixaModalAdmin p{color:#ccc!important}
 .modo-escuro #senhaAdminInput{background:#333!important;color:#fff!important;border-color:#555!important}
-#previewLogo{max-width:150px;max-height:150px;border-radius:10px;display:none;margin:8px auto;border:1px solid #ddd}
+#previewLogo{max-width:350px;max-height:350px;border-radius:10px;display:none;margin:8px auto;border:1px solid #ddd}
 .btn-upload{background:#1a5c2a;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%;margin-top:6px}
 .linha-toggle{display:flex;justify-content:space-between;align-items:center;background:#fff8e1;border:1px solid #ffcc80;border-radius:10px;padding:8px 10px;margin:6px 0}
 .linha-toggle b{font-size:13px;color:#333}.linha-toggle input{width:auto!important;margin:0!important;transform:scale(1.4)}
@@ -113,9 +113,9 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <div style="background:#e8f5e9;border:1px solid #a5d6a7;border-radius:10px;padding:10px;margin-top:10px">
 <b style="font-size:13px">📐 TAMANHO DO LOGO</b><br>
 <span id="txtTamanhoLogo" style="font-size:13px;font-weight:bold;color:#1a5c2a">Tamanho atual: 180px</span>
-<input id="rangeLogo" type="range" min="80" max="350" step="10" value="180" oninput="mudarTamanhoLogo(this.value)">
-<div class="botoes-tamanho"><button onclick="mudarTamanhoLogo(-20)">➖ Menor</button><button onclick="mudarTamanhoLogo(20)">➕ Maior</button></div>
-<div style="display:flex;gap:6px;margin-top:6px"><button class="btn-cinza" style="margin:0" onclick="mudarTamanhoLogoPara(120)">Pequeno</button><button class="btn-cinza" style="margin:0" onclick="mudarTamanhoLogoPara(180)">Médio</button><button class="btn-cinza" style="margin:0" onclick="mudarTamanhoLogoPara(280)">Grande</button></div>
+<input id="rangeLogo" type="range" min="80" max="350" step="10" value="180" oninput="definirTamanhoLogo(this.value)">
+<div class="botoes-tamanho"><button onclick="ajustarTamanhoLogo(-20)">➖ Menor</button><button onclick="ajustarTamanhoLogo(20)">➕ Maior</button></div>
+<div style="display:flex;gap:6px;margin-top:6px"><button class="btn-cinza" style="margin:0" onclick="definirTamanhoLogo(120)">Pequeno</button><button class="btn-cinza" style="margin:0" onclick="definirTamanhoLogo(180)">Médio</button><button class="btn-cinza" style="margin:0" onclick="definirTamanhoLogo(280)">Grande</button></div>
 </div>
 <p id="cabecalhoStatus" style="font-size:12px;text-align:center;margin:6px 0;color:#555"></p>
 <button class="btn-upload" onclick="salvarCabecalho()">&#128190; SALVAR CABE&Ccedil;ALHO</button>
@@ -137,7 +137,7 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <button class="btn-cinza" onclick="sairAdmin()">Sair do modo Admin</button>
 </div>
 <p class="link-admin" onclick="entrarAdmin()">Acesso do Administrador</p>
-<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.39</span></p>
+<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.40</span></p>
 </div>
 <div id="fundoModal" onclick="if(event.target===this) fecharModal()">
   <div id="caixaModal">
@@ -160,7 +160,7 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
   </div>
 </div>
 <script>
-const VERSAO_ATUAL = "1.0.39";
+const VERSAO_ATUAL = "1.0.40";
 const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbw_ifgNFOQm6iA3NzUSyEIyPdjIvgaI8ijJHWng67Ip09yg64eq4Yo4c0lw2N6ytLPk/exec";
 let dados = null;
 let cfg=JSON.parse(localStorage.getItem('oracao_cfg')||'{}');
@@ -207,23 +207,19 @@ function aplicarCabecalho(){
   document.getElementById('chkLogo').checked = mL;
   document.getElementById('rangeLogo').value = tam;
   document.getElementById('txtTamanhoLogo').textContent = 'Tamanho atual: '+tam+'px';
-  let pv = document.getElementById('previewLogo'); if(pv && pv.style.display!=='none' && pv.src){ pv.style.width=tam+'px'; pv.style.maxWidth=tam+'px'; }
 }
-function mudarTamanhoLogo(valor){
-  let atual = parseInt(cabecalho.logoTamanho||180);
-  let novoTam;
-  if(typeof valor === 'string' && valor.length>3){ novoTam = parseInt(valor); }
-  else { novoTam = atual + parseInt(valor); }
-  if(isNaN(novoTam)) novoTam = 180;
-  novoTam = Math.max(80, Math.min(350, novoTam));
-  cabecalho.logoTamanho = novoTam;
-  document.getElementById('rangeLogo').value = novoTam;
-  document.getElementById('txtTamanhoLogo').textContent = 'Tamanho atual: '+novoTam+'px';
+function definirTamanhoLogo(v){
+  let t = Math.max(80, Math.min(350, parseInt(v)||180));
+  cabecalho.logoTamanho = t;
+  document.getElementById('rangeLogo').value = t;
+  document.getElementById('txtTamanhoLogo').textContent = 'Tamanho atual: '+t+'px';
   let img = document.getElementById('logoTopo');
-  if(img.style.display!=='none'){ img.style.width=novoTam+'px'; img.style.maxWidth=novoTam+'px'; img.style.maxHeight=novoTam+'px'; }
-  let pv = document.getElementById('previewLogo'); if(pv){ pv.style.width=novoTam+'px'; pv.style.maxWidth=novoTam+'px'; }
+  if(img && img.style.display!=='none'){ img.style.width=t+'px'; img.style.maxWidth=t+'px'; img.style.maxHeight=t+'px'; }
 }
-function mudarTamanhoLogoPara(t){ cabecalho.logoTamanho = t; document.getElementById('rangeLogo').value=t; document.getElementById('txtTamanhoLogo').textContent='Tamanho atual: '+t+'px'; let img=document.getElementById('logoTopo'); if(img.style.display!=='none'){ img.style.width=t+'px'; img.style.maxWidth=t+'px'; img.style.maxHeight=t+'px'; } }
+function ajustarTamanhoLogo(delta){
+  let atual = parseInt(document.getElementById('rangeLogo').value||cabecalho.logoTamanho||180);
+  definirTamanhoLogo(atual + delta);
+}
 function preverCabecalho(){
   cabecalho.igreja = document.getElementById('cfgIgreja').value;
   cabecalho.nome = document.getElementById('cfgNome').value;

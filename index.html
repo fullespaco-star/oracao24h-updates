@@ -57,7 +57,7 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <button class="btn-cinza" onclick="carregar()">🔄 TENTAR DE NOVO</button>
 <p style="text-align:center;font-size:11px;color:#999" onclick="entrarAdmin()">Acesso do Administrador</p>
 <div id="painelAdmin" class="admin-box"><b>PAINEL ADMIN</b><div id="listaAdmin"></div><button class="btn-perigo" onclick="limparTudo()">LIMPAR TUDO</button><button class="btn-cinza" onclick="document.getElementById('painelAdmin').style.display='none'">Sair</button></div>
-<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><span style="font-size:11px;color:#999">Versão 1.0.45</span></p>
+<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><span style="font-size:11px;color:#999">Versão 1.0.46</span></p>
 </div>
 <div id="fundoModal" onclick="if(event.target===this)fecharModal()"><div id="caixaModal"><h3>🙏 Reservar horário</h3><p id="textoModal"></p><input id="nomeModal" placeholder="Digite seu nome..."><button class="btn-confirmar" onclick="confirmarReserva()">✅ Confirmar Reserva</button><button class="btn-cancelar" onclick="fecharModal()">Cancelar</button></div></div>
 <div id="fundoModalAdmin" onclick="if(event.target===this)fecharModalAdmin()"><div id="caixaModalAdmin"><h3>🔒 Admin</h3><input id="senhaAdminInput" type="password" placeholder="Senha..."><button class="btn-confirmar" onclick="confirmarAdmin()" style="background:#ff9800">Entrar</button><button class="btn-cancelar" onclick="fecharModalAdmin()">Cancelar</button></div></div>
@@ -65,13 +65,23 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 const URL_PLANILHA="https://script.google.com/macros/s/AKfycbw_ifgNFOQm6iA3NzUSyEIyPdjIvgaI8ijJHWng67Ip09yg64eq4Yo4c0lw2N6ytLPk/exec";
 let dados={},hrEscolhido=null;
 function hashSenha(s){let h=5381;for(let i=0;i<s.length;i++){h=((h*33)+s.charCodeAt(i))>>>0}return h}
+function normalizar(k){
+  let s=String(k||"").trim().toLowerCase();
+  if(s.startsWith("sex-")||s.startsWith("sab-")) return s;
+  let dia="sex-";
+  if(s.startsWith("sab")||s.startsWith("sá")||s.startsWith("sa")) dia="sab-";
+  s=s.replace("sexta ","").replace("sábado ","").replace("sabado ","").replace("sexta","").replace("sábado","").replace("sabado","").replace(":00","").trim();
+  if(!s.endsWith("h")) s=s+"h";
+  if(s==="00h") s="24h";
+  return dia+s;
+}
 async function carregar(){
  try{
   let r=await fetch(URL_PLANILHA+"?t="+Date.now());
   let j=await r.json();
   let lista=j.inscritos||j||[];
   dados={};
-  lista.forEach(it=>{let k=it.id||it.horario;let n=it.nome;if(!k||!n)return;if(!dados[k])dados[k]=[];dados[k].push(n)});
+  lista.forEach(it=>{let k=normalizar(it.id||it.horario);let n=it.nome;if(!k||!n)return;if(!dados[k])dados[k]=[];dados[k].push(n)});
   for(let k in dados){
     let el=document.getElementById("n-"+k);
     if(el){let l=dados[k];let rest=5-l.length;el.textContent=rest+" vagas livres - "+l.join(" / ")+" ("+l.length+"/5)";}

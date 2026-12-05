@@ -71,6 +71,9 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 .modo-escuro #senhaAdminInput{background:#333!important;color:#fff!important;border-color:#555!important}
 #previewLogo{max-width:150px;max-height:150px;border-radius:10px;display:none;margin:8px auto;border:1px solid #ddd}
 .btn-upload{background:#1a5c2a;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%;margin-top:6px}
+.linha-toggle{display:flex;justify-content:space-between;align-items:center;background:#fff8e1;border:1px solid #ffcc80;border-radius:10px;padding:8px 10px;margin:6px 0}
+.linha-toggle b{font-size:13px;color:#333}.linha-toggle input{width:auto!important;margin:0!important;transform:scale(1.4)}
+.modo-escuro .linha-toggle{background:#2a2a2a!important;border-color:#555!important}.modo-escuro .linha-toggle b{color:#fff!important}
 </style>
 </head>
 <body>
@@ -78,7 +81,7 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <div class="card">
 <div class="logo-texto" id="cabecalhoTopo">
 <img id="logoTopo" class="logo-img" style="display:none" alt="Logotipo">
-<div class="igreja" id="txtIgreja">IGREJA BATISTA</div><div class="reobote" id="txtNome">REOBOTE</div><div class="linha"></div><div class="lugares" id="txtSub">LUGARES AMPLOS</div></div>
+<div class="igreja" id="txtIgreja">IGREJA BATISTA</div><div class="reobote" id="txtNome">REOBOTE</div><div class="linha" id="linhaTopo"></div><div class="lugares" id="txtSub">LUGARES AMPLOS</div></div>
 <h1 class="titulo-piscando">&#128591; 24 HORAS DE ORA&Ccedil;&Atilde;O</h1>
 <p style="text-align:center">Sexta 17h at&eacute; S&aacute;bado 17h<br><b>Bairro Laranjeiras</b><br><span id="textoVagasTopo" style="font-size:12px;color:#666">Cada hor&aacute;rio tem 5 vagas - pode orar junto!</span></p>
 <p id="status" style="text-align:center;font-size:12px;color:orange">Carregando da planilha...</p>
@@ -93,16 +96,21 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <div id="avisoVersao" style="display:none;background:#ffeb3b;border:2px solid #ff9800;padding:12px;border-radius:12px;margin-top:10px;text-align:center;font-weight:bold;font-size:14px"></div>
 <div id="painelAdmin" class="admin-box">
 <b>&#128272; PAINEL DO ADMINISTRADOR</b>
-<div class="config-box"><b>&#128444; EDITAR CABE&Ccedil;ALHO / LOGOTIPO</b><br><span style="font-size:12px">Mude só o que você quiser e clique em SALVAR.</span>
-<label style="font-size:12px;font-weight:bold">Texto de cima:</label><input id="cfgIgreja" type="text" value="IGREJA BATISTA">
-<label style="font-size:12px;font-weight:bold">Nome grande:</label><input id="cfgNome" type="text" value="REOBOTE">
-<label style="font-size:12px;font-weight:bold">Texto de baixo:</label><input id="cfgSub" type="text" value="LUGARES AMPLOS">
-<label style="font-size:12px;font-weight:bold">Link da foto do logotipo:</label><input id="cfgLogoUrl" type="text" value="https://drive.google.com/uc?export=view&id=1GU3s_0tdJJ6qgOdWTCngQUYiVsjCg1yW">
+<div class="config-box"><b>&#128444; EDITAR CABE&Ccedil;ALHO / LOGOTIPO</b><br><span style="font-size:12px">Ligue ou desligue o que você quer mostrar no topo. Vale para todos!</span>
+<div class="linha-toggle"><b>👁️ Mostrar texto de cima</b><input id="chkIgreja" type="checkbox" checked onchange="preverCabecalho()"></div>
+<label style="font-size:12px;font-weight:bold">Texto de cima:</label><input id="cfgIgreja" type="text" value="IGREJA BATISTA" oninput="preverCabecalho()">
+<div class="linha-toggle"><b>👁️ Mostrar nome grande</b><input id="chkNome" type="checkbox" checked onchange="preverCabecalho()"></div>
+<label style="font-size:12px;font-weight:bold">Nome grande:</label><input id="cfgNome" type="text" value="REOBOTE" oninput="preverCabecalho()">
+<div class="linha-toggle"><b>👁️ Mostrar texto de baixo</b><input id="chkSub" type="checkbox" checked onchange="preverCabecalho()"></div>
+<label style="font-size:12px;font-weight:bold">Texto de baixo:</label><input id="cfgSub" type="text" value="LUGARES AMPLOS" oninput="preverCabecalho()">
+<div class="linha-toggle"><b>👁️ Mostrar logotipo / foto</b><input id="chkLogo" type="checkbox" checked onchange="preverCabecalho()"></div>
+<label style="font-size:12px;font-weight:bold">Link da foto do logotipo:</label><input id="cfgLogoUrl" type="text" value="https://drive.google.com/uc?export=view&id=1ToHkSSWKbuMiLVIrZcnoPduauC6RToyn" oninput="preverCabecalho()">
 <span style="font-size:12px">Ou envie a foto do celular:</span>
 <input id="cfgLogoFile" type="file" accept="image/*" onchange="prepararLogo(this)" style="border:1px dashed #ff9800;background:#fff8e1!important">
 <img id="previewLogo">
 <p id="cabecalhoStatus" style="font-size:12px;text-align:center;margin:6px 0;color:#555"></p>
 <button class="btn-upload" onclick="salvarCabecalho()">&#128190; SALVAR CABE&Ccedil;ALHO</button>
+<button class="btn-cinza" onclick="mostrarTudoCabecalho()">👁️ Mostrar tudo de novo</button>
 <button class="btn-cinza" onclick="removerLogo()">&#128465; Remover logotipo e voltar texto original</button></div>
 <div class="config-box"><b>&#128101; CONTROLE DE VAGAS POR HOR&Aacute;RIO</b><br><span style="font-size:12px">Quantas pessoas podem orar juntas?</span><input id="inputVagas" type="number" min="1" max="20" value="5"><button class="btn-laranja" onclick="salvarVagas()">&#128190; SALVAR VAGAS</button><p id="vagasAtualInfo" style="font-size:12px;text-align:center;margin:5px 0;color:#555"></p></div>
 <div class="config-box"><b>&#128272; TROCAR SENHA DO ADMINISTRADOR</b><br><span style="font-size:12px">Vale para TODOS os celulares. Anote em um lugar seguro!</span>
@@ -120,7 +128,7 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <button class="btn-cinza" onclick="sairAdmin()">Sair do modo Admin</button>
 </div>
 <p class="link-admin" onclick="entrarAdmin()">Acesso do Administrador</p>
-<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.37</span></p>
+<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.38</span></p>
 </div>
 <div id="fundoModal" onclick="if(event.target===this) fecharModal()">
   <div id="caixaModal">
@@ -143,12 +151,12 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
   </div>
 </div>
 <script>
-const VERSAO_ATUAL = "1.0.37";
+const VERSAO_ATUAL = "1.0.38";
 const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbw_ifgNFOQm6iA3NzUSyEIyPdjIvgaI8ijJHWng67Ip09yg64eq4Yo4c0lw2N6ytLPk/exec";
 let dados = null;
 let cfg=JSON.parse(localStorage.getItem('oracao_cfg')||'{}');
 let maxVagas=cfg.vagas||5, tempoRefresh=cfg.tempo||50, corFundo=cfg.cor||'#f0f2f5', neveLigada=false, desativados=cfg.desativados||[];
-let cabecalho = {igreja:"IGREJA BATISTA", nome:"REOBOTE", sub:"LUGARES AMPLOS", logo:"https://drive.google.com/uc?export=view&id=1GU3s_0tdJJ6qgOdWTCngQUYiVsjCg1yW"};
+let cabecalho = {igreja:"IGREJA BATISTA", nome:"REOBOTE", sub:"LUGARES AMPLOS", logo:"https://drive.google.com/uc?export=view&id=1ToHkSSWKbuMiLVIrZcnoPduauC6RToyn", mostrarIgreja:true, mostrarNome:true, mostrarSub:true, mostrarLogo:true};
 let logoTemporario = "";
 let cabecalhoJaCarregou = false;
 const SENHA_HASH_PADRAO = 3945371243;
@@ -158,26 +166,59 @@ async function carregarSenhaGlobal(){ try{ let r = await fetch(URL_PLANILHA + "?
 async function carregarCabecalho(){
   if(cabecalhoJaCarregou) return;
   cabecalhoJaCarregou = true;
-  try{ let bak = JSON.parse(localStorage.getItem('oracao_cabecalho_bak')||'null'); if(bak && bak.nome) cabecalho = bak; }catch(e){}
+  try{ let bak = JSON.parse(localStorage.getItem('oracao_cabecalho_bak')||'null'); if(bak && bak.nome!==undefined) cabecalho = Object.assign({mostrarIgreja:true,mostrarNome:true,mostrarSub:true,mostrarLogo:true}, bak); }catch(e){}
   aplicarCabecalho();
   try{
     let r = await fetch(URL_PLANILHA + "?cabecalho=1&t=" + Date.now());
     let j = await r.json();
     if(j.inscritos) return;
-    if(j.igreja || j.logo){ cabecalho = j; localStorage.setItem('oracao_cabecalho_bak', JSON.stringify(cabecalho)); aplicarCabecalho(); }
+    if(j.igreja!==undefined || j.logo!==undefined){ cabecalho = Object.assign({mostrarIgreja:true,mostrarNome:true,mostrarSub:true,mostrarLogo:true}, j); localStorage.setItem('oracao_cabecalho_bak', JSON.stringify(cabecalho)); aplicarCabecalho(); }
   }catch(e){}
 }
 function aplicarCabecalho(){
+  let mI = cabecalho.mostrarIgreja!==false, mN = cabecalho.mostrarNome!==false, mS = cabecalho.mostrarSub!==false, mL = cabecalho.mostrarLogo!==false;
   document.getElementById('txtIgreja').textContent = cabecalho.igreja || "";
   document.getElementById('txtNome').textContent = cabecalho.nome || "";
   document.getElementById('txtSub').textContent = cabecalho.sub || "";
+  document.getElementById('txtIgreja').style.display = mI ? 'block' : 'none';
+  document.getElementById('txtNome').style.display = mN ? 'block' : 'none';
+  document.getElementById('txtSub').style.display = mS ? 'block' : 'none';
+  document.getElementById('linhaTopo').style.display = (mI||mN||mS) ? 'block' : 'none';
   let img = document.getElementById('logoTopo');
-  if(cabecalho.logo){ img.src = cabecalho.logo; img.style.display='block'; } else { img.style.display='none'; }
+  if(cabecalho.logo && mL){ img.src = cabecalho.logo; img.style.display='block'; } else { img.style.display='none'; }
   let foco = document.activeElement ? document.activeElement.id : "";
   if(foco !== "cfgIgreja") document.getElementById('cfgIgreja').value = cabecalho.igreja || "";
   if(foco !== "cfgNome") document.getElementById('cfgNome').value = cabecalho.nome || "";
   if(foco !== "cfgSub") document.getElementById('cfgSub').value = cabecalho.sub || "";
   if(foco !== "cfgLogoUrl") document.getElementById('cfgLogoUrl').value = cabecalho.logo || "";
+  document.getElementById('chkIgreja').checked = mI;
+  document.getElementById('chkNome').checked = mN;
+  document.getElementById('chkSub').checked = mS;
+  document.getElementById('chkLogo').checked = mL;
+}
+function preverCabecalho(){
+  // Mostra na hora no topo, antes mesmo de salvar, pra você ver como vai ficar
+  cabecalho.igreja = document.getElementById('cfgIgreja').value;
+  cabecalho.nome = document.getElementById('cfgNome').value;
+  cabecalho.sub = document.getElementById('cfgSub').value;
+  cabecalho.logo = document.getElementById('cfgLogoUrl').value || cabecalho.logo;
+  cabecalho.mostrarIgreja = document.getElementById('chkIgreja').checked;
+  cabecalho.mostrarNome = document.getElementById('chkNome').checked;
+  cabecalho.mostrarSub = document.getElementById('chkSub').checked;
+  cabecalho.mostrarLogo = document.getElementById('chkLogo').checked;
+  document.getElementById('txtIgreja').textContent = cabecalho.igreja;
+  document.getElementById('txtNome').textContent = cabecalho.nome;
+  document.getElementById('txtSub').textContent = cabecalho.sub;
+  document.getElementById('txtIgreja').style.display = cabecalho.mostrarIgreja ? 'block' : 'none';
+  document.getElementById('txtNome').style.display = cabecalho.mostrarNome ? 'block' : 'none';
+  document.getElementById('txtSub').style.display = cabecalho.mostrarSub ? 'block' : 'none';
+  document.getElementById('linhaTopo').style.display = (cabecalho.mostrarIgreja||cabecalho.mostrarNome||cabecalho.mostrarSub) ? 'block' : 'none';
+  let img = document.getElementById('logoTopo');
+  if(cabecalho.logo && cabecalho.mostrarLogo){ img.src = cabecalho.logo; img.style.display='block'; } else { img.style.display='none'; }
+}
+function mostrarTudoCabecalho(){
+  document.getElementById('chkIgreja').checked=true; document.getElementById('chkNome').checked=true; document.getElementById('chkSub').checked=true; document.getElementById('chkLogo').checked=true;
+  preverCabecalho();
 }
 function prepararLogo(input){
   let f = input.files[0]; if(!f) return;
@@ -190,12 +231,15 @@ async function salvarCabecalho(){
   let vNome = document.getElementById('cfgNome').value.trim();
   let vSub = document.getElementById('cfgSub').value.trim();
   let vLogo = document.getElementById('cfgLogoUrl').value.trim();
-  // LIVRE: se você deixou um campo em branco, mantém o que já tinha. Se digitou, usa o novo.
   let novo = {
     igreja: vIgreja ? vIgreja : cabecalho.igreja,
     nome: vNome ? vNome : cabecalho.nome,
     sub: vSub ? vSub : cabecalho.sub,
-    logo: vLogo ? vLogo : (logoTemporario ? logoTemporario : cabecalho.logo)
+    logo: vLogo ? vLogo : (logoTemporario ? logoTemporario : cabecalho.logo),
+    mostrarIgreja: document.getElementById('chkIgreja').checked,
+    mostrarNome: document.getElementById('chkNome').checked,
+    mostrarSub: document.getElementById('chkSub').checked,
+    mostrarLogo: document.getElementById('chkLogo').checked
   };
   document.getElementById('cabecalhoStatus').textContent='Salvando...';
   cabecalho = novo;
@@ -203,21 +247,21 @@ async function salvarCabecalho(){
   aplicarCabecalho();
   if(novo.logo && novo.logo.startsWith('data:')){
     localStorage.setItem('oracao_logo_local', novo.logo);
-    try{ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'cabecalho', cabecalho: {igreja:novo.igreja, nome:novo.nome, sub:novo.sub, logo:""}})}); }catch(e){}
+    try{ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'cabecalho', cabecalho: {igreja:novo.igreja, nome:novo.nome, sub:novo.sub, logo:"", mostrarIgreja:novo.mostrarIgreja, mostrarNome:novo.mostrarNome, mostrarSub:novo.mostrarSub, mostrarLogo:novo.mostrarLogo})}); }catch(e){}
     document.getElementById('cabecalhoStatus').textContent='✅ Salvo! Foto só nesse celular.';
     alert('Salvo!');
     return;
   }
   try{
     await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'cabecalho', cabecalho: novo})});
-    document.getElementById('cabecalhoStatus').textContent='✅ Salvo! '+novo.igreja+' / '+novo.nome+' / '+novo.sub;
+    document.getElementById('cabecalhoStatus').textContent='✅ Salvo! Vale pra todos.';
   }catch(e){ document.getElementById('cabecalhoStatus').textContent='✅ Salvo nesse celular.'; }
   logoTemporario = "";
-  alert('Salvo! '+novo.igreja+' / '+novo.nome+' / '+novo.sub);
+  alert('Salvo! Agora o topo está do jeito que você deixou.');
 }
 async function removerLogo(){
   if(!confirm('Remover logotipo e voltar texto original?')) return;
-  cabecalho = {igreja:"IGREJA BATISTA", nome:"REOBOTE", sub:"LUGARES AMPLOS", logo:""};
+  cabecalho = {igreja:"IGREJA BATISTA", nome:"REOBOTE", sub:"LUGARES AMPLOS", logo:"", mostrarIgreja:true, mostrarNome:true, mostrarSub:true, mostrarLogo:true};
   localStorage.removeItem('oracao_logo_local'); localStorage.removeItem('oracao_cabecalho_bak'); logoTemporario="";
   try{ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'cabecalho', cabecalho: cabecalho})}); }catch(e){}
   aplicarCabecalho();

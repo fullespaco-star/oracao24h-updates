@@ -54,7 +54,6 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 .modo-escuro #caixaModal p{color:#ccc!important}
 .modo-escuro #nomeModal{background:#333!important;color:#fff!important;border-color:#555!important}
 .modo-escuro .btn-cancelar{background:#333!important;color:#fff!important;border-color:#555!important}
-/* CAMPO DE SENHA COM OLHINHO */
 .campo-senha{position:relative;display:flex;align-items:center}
 .campo-senha input{padding-right:48px}
 .btn-olho{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:20px;cursor:pointer;padding:6px}
@@ -90,11 +89,11 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <div id="painelAdmin" class="admin-box">
 <b>&#128272; PAINEL DO ADMINISTRADOR</b>
 <div class="config-box"><b>&#128101; CONTROLE DE VAGAS POR HOR&Aacute;RIO</b><br><span style="font-size:12px">Quantas pessoas podem orar juntas?</span><input id="inputVagas" type="number" min="1" max="20" value="5"><button class="btn-laranja" onclick="salvarVagas()">&#128190; SALVAR VAGAS</button><p id="vagasAtualInfo" style="font-size:12px;text-align:center;margin:5px 0;color:#555"></p></div>
-<div class="config-box"><b>&#128272; TROCAR SENHA DO ADMINISTRADOR</b><br><span style="font-size:12px">Digite a nova senha para entrar no Admin. Anote em um lugar seguro!</span>
+<div class="config-box"><b>&#128272; TROCAR SENHA DO ADMINISTRADOR</b><br><span style="font-size:12px">Vale para TODOS os celulares. Anote em um lugar seguro!</span>
 <div class="campo-senha"><input id="novaSenha" type="password" placeholder="Digite a nova senha..." autocomplete="new-password"><button class="btn-olho" onclick="alternarOlho('novaSenha',this)" type="button">👁️</button></div>
 <div class="campo-senha"><input id="novaSenha2" type="password" placeholder="Repita a nova senha..." autocomplete="new-password"><button class="btn-olho" onclick="alternarOlho('novaSenha2',this)" type="button">👁️</button></div>
 <label class="check-mostrar"><input type="checkbox" id="checkMostrarNova" onchange="mostrarNovaSenha(this.checked)"> Mostrar senha</label>
-<button class="btn-laranja" onclick="trocarSenha()">&#128272; SALVAR NOVA SENHA</button><p id="senhaAtualInfo" style="font-size:12px;text-align:center;margin:5px 0;color:#555">Senha atual: **** (protegida)</p></div>
+<button class="btn-laranja" onclick="trocarSenha()">&#128272; SALVAR NOVA SENHA</button><p id="senhaAtualInfo" style="font-size:12px;text-align:center;margin:5px 0;color:#555">Senha atual: **** (protegida - vale para todos)</p></div>
 <div class="config-box"><b>&#10052; NEVE CAINDO NA TELA - PARA TODOS</b><br><span style="font-size:12px">Aperte o botão para ligar ou desligar a neve para todo mundo.</span><p id="neveStatus" style="font-size:12px;text-align:center;margin:8px 0;color:#555"></p><button id="btnNeve" class="btn-neve" onclick="alternarNeve()">&#10052; LIGAR NEVE PARA TODOS</button></div>
 <div class="config-box"><b>&#128680; ATIVAR / DESATIVAR HOR&Aacute;RIO</b><br><span style="font-size:12px">Desative um hor&aacute;rio que n&atilde;o vai ter ora&ccedil;&atilde;o.</span><div id="listaDesativar" style="margin-top:8px;font-size:12px;max-height:200px;overflow:auto"></div></div>
 <div class="config-box"><b>&#127912; COR DE FUNDO DO APP</b><br><span style="font-size:12px">Escolha a cor que todo mundo vai ver.</span><div class="cores"><button style="background:#f0f2f5" onclick="escolherCor('#f0f2f5')"></button><button style="background:#e3f2fd" onclick="escolherCor('#e3f2fd')"></button><button style="background:#e8f5e9" onclick="escolherCor('#e8f5e9')"></button><button style="background:#fff3e0" onclick="escolherCor('#fff3e0')"></button><button style="background:#fce4ec" onclick="escolherCor('#fce4ec')"></button><button style="background:#ede7f6" onclick="escolherCor('#ede7f6')"></button></div><input id="corFundo" type="color" value="#f0f2f5" style="padding:4px;height:45px"><button class="btn-laranja" onclick="salvarCorFundo()">&#128190; SALVAR COR DE FUNDO</button><p id="corAtualInfo" style="font-size:12px;text-align:center;margin:5px 0;color:#555"></p></div>
@@ -105,7 +104,7 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <button class="btn-cinza" onclick="sairAdmin()">Sair do modo Admin</button>
 </div>
 <p class="link-admin" onclick="entrarAdmin()">Acesso do Administrador</p>
-<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.32</span></p>
+<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.33</span></p>
 </div>
 <div id="fundoModal" onclick="if(event.target===this) fecharModal()">
   <div id="caixaModal">
@@ -128,18 +127,26 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
   </div>
 </div>
 <script>
-const VERSAO_ATUAL = "1.0.32";
+const VERSAO_ATUAL = "1.0.33";
 const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbw_ifgNFOQm6iA3NzUSyEIyPdjIvgaI8ijJHWng67Ip09yg64eq4Yo4c0lw2N6ytLPk/exec";
 const LINK_OFICIAL = "https://SEU-LINK-AQUI";
 let dados = null;
 let cfg=JSON.parse(localStorage.getItem('oracao_cfg')||'{}');
 let maxVagas=cfg.vagas||5, tempoRefresh=cfg.tempo||50, corFundo=cfg.cor||'#f0f2f5', neveLigada=false, desativados=cfg.desativados||[];
-const SENHA_HASH_PADRAO = 3945371243;
-let senhaHash = localStorage.getItem('oracao_senha_hash') || SENHA_HASH_PADRAO;
+// SENHA GLOBAL - guardada no Google, vale para todos os celulares
+const SENHA_HASH_PADRAO = 3945371243; // hash de reobote123
+let senhaHash = SENHA_HASH_PADRAO;
 function hashSenha(s){
   let h = 5381;
   for(let i=0; i<s.length; i++){ h = ((h*33) + s.charCodeAt(i)) >>> 0; }
   return h;
+}
+async function carregarSenhaGlobal(){
+  try{
+    let r = await fetch(URL_PLANILHA + "?senha=1&t=" + Date.now());
+    let j = await r.json();
+    if(j.senhaHash) senhaHash = String(j.senhaHash);
+  }catch(e){}
 }
 let horarioEscolhido = null;
 let horarios=[
@@ -195,7 +202,7 @@ document.getElementById('textoVagasTopo').textContent='Cada horario tem '+maxVag
 document.getElementById('vagasAtualInfo').textContent='Atual: '+maxVagas+' vagas por horario';
 document.getElementById('corAtualInfo').textContent='Cor atual: '+corFundo;
 document.getElementById('tempoAtualInfo').textContent='Atual: '+tempoRefresh+' segundos';
-document.getElementById('senhaAtualInfo').textContent='Senha atual: **** (protegida)';
+document.getElementById('senhaAtualInfo').textContent='Senha atual: **** (protegida - vale para todos)';
 document.getElementById('neveStatus').textContent=neveLigada?'Neve LIGADA para todos - clique para desligar':'Neve DESLIGADA para todos - clique para ligar';
 document.getElementById('btnNeve').textContent=neveLigada?'❄️ DESLIGAR NEVE PARA TODOS':'❄️ LIGAR NEVE PARA TODOS';
 document.getElementById('btnNeve').className=neveLigada?'btn-neve-off':'btn-neve';
@@ -277,10 +284,11 @@ function entrarAdmin(){
   setTimeout(()=>document.getElementById('senhaAdminInput').focus(), 100);
 }
 function fecharModalAdmin(){ document.getElementById('fundoModalAdmin').style.display='none'; }
-function confirmarAdmin(){
+async function confirmarAdmin(){
   let s = document.getElementById('senhaAdminInput').value;
   if(!s){ alert('Digite a senha!'); return; }
-  if(hashSenha(s) == senhaHash){ fecharModalAdmin(); isAdmin=true; document.getElementById('painelAdmin').style.display='block'; render(); }
+  await carregarSenhaGlobal();
+  if(String(hashSenha(s)) == String(senhaHash)){ fecharModalAdmin(); isAdmin=true; document.getElementById('painelAdmin').style.display='block'; render(); }
   else alert('Senha incorreta!');
 }
 function alternarOlho(id, btn){
@@ -296,19 +304,21 @@ function mostrarNovaSenha(mostrar){
   document.getElementById('novaSenha2').type = mostrar ? 'text' : 'password';
 }
 function sairAdmin(){isAdmin=false;document.getElementById('painelAdmin').style.display='none';}
-function trocarSenha(){
+async function trocarSenha(){
   let n1 = document.getElementById('novaSenha').value.trim();
   let n2 = document.getElementById('novaSenha2').value.trim();
   if(n1.length < 4){ alert('A nova senha precisa ter pelo menos 4 letras ou números!'); return; }
   if(n1 !== n2){ alert('As duas senhas estão diferentes! Digite igual nas duas caixinhas.'); return; }
-  if(!confirm('Trocar a senha do Admin? Anote essa senha, sem ela você não entra mais!')) return;
-  senhaHash = hashSenha(n1);
-  localStorage.setItem('oracao_senha_hash', senhaHash);
+  if(!confirm('Trocar a senha do Admin? Vai valer para TODOS os celulares! Anote essa senha!')) return;
+  senhaHash = String(hashSenha(n1));
+  try{
+    await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'senha', senhaHash: senhaHash})});
+  }catch(e){}
   document.getElementById('novaSenha').value='';
   document.getElementById('novaSenha2').value='';
   document.getElementById('checkMostrarNova').checked=false;
   render();
-  alert('Senha trocada com sucesso!');
+  alert('Senha trocada com sucesso! Já vale em todos os celulares!');
 }
 function salvarVagas(){let v=parseInt(document.getElementById('inputVagas').value); if(v>=1&&v<=20){maxVagas=v;salvarCfg();render();alert('Vagas salvas: '+v);} else alert('Digite de 1 a 20');}
 function salvarTempo(){let t=parseInt(document.getElementById('tempoRefresh').value); if(t>=3){tempoRefresh=t;salvarCfg();render();alert('Tempo salvo!');} }
@@ -386,6 +396,7 @@ document.getElementById('inputVagas').value=maxVagas;
 document.getElementById('tempoRefresh').value=tempoRefresh;
 document.getElementById('corFundo').value=corFundo;
 neveLigada = false;
+carregarSenhaGlobal();
 carregarDaPlanilha();
 verificarVersao();
 setInterval(carregarDaPlanilha, tempoRefresh*1000);

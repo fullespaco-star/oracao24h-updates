@@ -74,10 +74,10 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <button class="btn-cinza" onclick="sairAdmin()">Sair do modo Admin</button>
 </div>
 <p class="link-admin" onclick="entrarAdmin()">Acesso do Administrador</p>
-<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.27</span></p>
+<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.28</span></p>
 </div>
 <script>
-const VERSAO_ATUAL = "1.0.27";
+const VERSAO_ATUAL = "1.0.28";
 const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbw_ifgNFOQm6iA3NzUSyEIyPdjIvgaI8ijJHWng67Ip09yg64eq4Yo4c0lw2N6ytLPk/exec";
 const LINK_OFICIAL = "https://SEU-LINK-AQUI";
 let dados = null;
@@ -178,6 +178,7 @@ document.getElementById('status').textContent='Salvando na planilha...';
 try{
   for(let nn of nomesDigitados){ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({id:hr,horario:hr,nome:nn})}); }
   alert(' '+nomesDigitados.join(' / ')+', voce reservou '+hr+'! Deus te abencoe!');
+  document.getElementById('nome').value = '';
   carregarDaPlanilha();
 }catch(e){ alert('Erro ao salvar na planilha, tente de novo'); }
 }
@@ -252,12 +253,18 @@ async function verificarVersao(){
   try{
     let r=await fetch('version.json?t='+Date.now());
     let j=await r.json();
-    if(j.versao && j.versao!==VERSAO_ATUAL){
+    let jaViu = localStorage.getItem('versao_vista');
+    if(j.versao && j.versao!==VERSAO_ATUAL && jaViu !== j.versao){
       let el=document.getElementById('avisoVersao');
       el.style.display='block';
-      el.innerHTML='Nova versão '+j.versao+' disponível! <a href="'+(j.link||location.href)+'">Clique para atualizar</a>';
+      el.innerHTML='Nova versão '+j.versao+' disponível! <a href="#" onclick="fecharAvisoVersao(\''+j.versao+'\'); return false;">Clique para atualizar</a>';
     }
   }catch(e){}
+}
+function fecharAvisoVersao(v){
+  localStorage.setItem('versao_vista', v);
+  document.getElementById('avisoVersao').style.display='none';
+  location.reload(true);
 }
 if(localStorage.getItem('oracao_modo')==='escuro'){ document.body.classList.add('modo-escuro'); document.getElementById('btnModo').textContent='☀️ Ativar Modo Claro'; }
 document.getElementById('inputVagas').value=maxVagas;

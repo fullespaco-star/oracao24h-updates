@@ -94,13 +94,14 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <div id="painelAdmin" class="admin-box">
 <b>&#128272; PAINEL DO ADMINISTRADOR</b>
 <div class="config-box"><b>&#128444; EDITAR CABE&Ccedil;ALHO / LOGOTIPO</b><br><span style="font-size:12px">Troque os textos e o logotipo. Vale para todos!</span>
-<label style="font-size:12px;font-weight:bold">Texto de cima:</label><input id="cfgIgreja" type="text" placeholder="IGREJA BATISTA">
-<label style="font-size:12px;font-weight:bold">Nome grande:</label><input id="cfgNome" type="text" placeholder="REOBOTE">
-<label style="font-size:12px;font-weight:bold">Texto de baixo:</label><input id="cfgSub" type="text" placeholder="LUGARES AMPLOS">
-<label style="font-size:12px;font-weight:bold">Link da foto do logotipo (opcional):</label><input id="cfgLogoUrl" type="text" placeholder="Cole o link da imagem aqui...">
+<label style="font-size:12px;font-weight:bold">Texto de cima:</label><input id="cfgIgreja" type="text" value="IGREJA BATISTA" oninput="cabecalhoEditado=true">
+<label style="font-size:12px;font-weight:bold">Nome grande:</label><input id="cfgNome" type="text" value="REOBOTE" oninput="cabecalhoEditado=true">
+<label style="font-size:12px;font-weight:bold">Texto de baixo:</label><input id="cfgSub" type="text" value="LUGARES AMPLOS" oninput="cabecalhoEditado=true">
+<label style="font-size:12px;font-weight:bold">Link da foto do logotipo (opcional):</label><input id="cfgLogoUrl" type="text" placeholder="Cole o link da imagem aqui..." oninput="cabecalhoEditado=true">
 <span style="font-size:12px">Ou envie a foto do celular:</span>
 <input id="cfgLogoFile" type="file" accept="image/*" onchange="prepararLogo(this)" style="border:1px dashed #ff9800;background:#fff8e1!important">
 <img id="previewLogo">
+<p id="cabecalhoStatus" style="font-size:12px;text-align:center;margin:6px 0;color:#555"></p>
 <button class="btn-upload" onclick="salvarCabecalho()">&#128190; SALVAR CABE&Ccedil;ALHO</button>
 <button class="btn-cinza" onclick="removerLogo()">&#128465; Remover logotipo e voltar texto original</button>
 <p style="font-size:11px;color:#888;text-align:center">Dica: pra foto aparecer pra todo mundo, o ideal é colar o link. Foto enviada do celular só fica salva nesse celular.</p></div>
@@ -120,7 +121,7 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <button class="btn-cinza" onclick="sairAdmin()">Sair do modo Admin</button>
 </div>
 <p class="link-admin" onclick="entrarAdmin()">Acesso do Administrador</p>
-<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.34</span></p>
+<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.35</span></p>
 </div>
 <div id="fundoModal" onclick="if(event.target===this) fecharModal()">
   <div id="caixaModal">
@@ -143,13 +144,14 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
   </div>
 </div>
 <script>
-const VERSAO_ATUAL = "1.0.34";
+const VERSAO_ATUAL = "1.0.35";
 const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbw_ifgNFOQm6iA3NzUSyEIyPdjIvgaI8ijJHWng67Ip09yg64eq4Yo4c0lw2N6ytLPk/exec";
 const LINK_OFICIAL = "https://SEU-LINK-AQUI";
 let dados = null;
 let cfg=JSON.parse(localStorage.getItem('oracao_cfg')||'{}');
 let maxVagas=cfg.vagas||5, tempoRefresh=cfg.tempo||50, corFundo=cfg.cor||'#f0f2f5', neveLigada=false, desativados=cfg.desativados||[];
 let cabecalho = {igreja:"IGREJA BATISTA", nome:"REOBOTE", sub:"LUGARES AMPLOS", logo:""};
+let cabecalhoEditado = false;
 let logoTemporario = "";
 const SENHA_HASH_PADRAO = 3945371243;
 let senhaHash = SENHA_HASH_PADRAO;
@@ -159,28 +161,34 @@ async function carregarCabecalho(){
   try{
     let r = await fetch(URL_PLANILHA + "?cabecalho=1&t=" + Date.now());
     let j = await r.json();
+    if(j.inscritos){
+      let s=document.getElementById('cabecalhoStatus'); if(s) s.textContent='⚠️ Apps Script ainda velho - publica a Nova versão!'; 
+      return;
+    }
     if(j.igreja || j.logo){ cabecalho = j; }
   }catch(e){}
   let localLogo = localStorage.getItem('oracao_logo_local');
   if(localLogo && !cabecalho.logo) cabecalho.logo = localLogo;
-  aplicarCabecalho();
+  aplicarCabecalho(false);
 }
-function aplicarCabecalho(){
+function aplicarCabecalho(forcar){
   document.getElementById('txtIgreja').textContent = cabecalho.igreja || "IGREJA BATISTA";
   document.getElementById('txtNome').textContent = cabecalho.nome || "REOBOTE";
   document.getElementById('txtSub').textContent = cabecalho.sub || "LUGARES AMPLOS";
   let img = document.getElementById('logoTopo');
   if(cabecalho.logo){ img.src = cabecalho.logo; img.style.display='block'; } else { img.style.display='none'; }
-  let a=document.getElementById('cfgIgreja'); if(a) a.value=cabecalho.igreja||"";
-  let b=document.getElementById('cfgNome'); if(b) b.value=cabecalho.nome||"";
-  let c=document.getElementById('cfgSub'); if(c) c.value=cabecalho.sub||"";
+  // CORREÇÃO: não apaga o que o admin já digitou
+  if(cabecalhoEditado && !forcar) return;
+  let a=document.getElementById('cfgIgreja'); if(a) a.value=cabecalho.igreja||"IGREJA BATISTA";
+  let b=document.getElementById('cfgNome'); if(b) b.value=cabecalho.nome||"REOBOTE";
+  let c=document.getElementById('cfgSub'); if(c) c.value=cabecalho.sub||"LUGARES AMPLOS";
   let d=document.getElementById('cfgLogoUrl'); if(d) d.value = (cabecalho.logo && cabecalho.logo.startsWith('http')) ? cabecalho.logo : "";
 }
 function prepararLogo(input){
   let f = input.files[0]; if(!f) return;
   let reader = new FileReader();
   reader.onload = function(e){
-    logoTemporario = e.target.result;
+    logoTemporario = e.target.result; cabecalhoEditado=true;
     let p = document.getElementById('previewLogo'); p.src = logoTemporario; p.style.display='block';
     alert('Foto pronta! Agora clica em SALVAR CABEÇALHO.');
   };
@@ -193,28 +201,39 @@ async function salvarCabecalho(){
     sub: document.getElementById('cfgSub').value.trim() || "LUGARES AMPLOS",
     logo: document.getElementById('cfgLogoUrl').value.trim() || logoTemporario || cabecalho.logo || ""
   };
+  document.getElementById('cabecalhoStatus').textContent='Salvando...';
+  // Foto do celular é muito grande pro Google, salva só nesse celular
   if(novo.logo && novo.logo.startsWith('data:')){
     localStorage.setItem('oracao_logo_local', novo.logo);
     let paraGoogle = {igreja:novo.igreja, nome:novo.nome, sub:novo.sub, logo:""};
     try{ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'cabecalho', cabecalho: paraGoogle})}); }catch(e){}
-    cabecalho = novo;
-    aplicarCabecalho();
-    alert('Cabeçalho salvo! Textos valem pra todos. A foto ficou salva só nesse celular, porque é muito pesada pro Google. Pra valer pra todos, cole o link da foto.');
+    cabecalho = novo; cabecalhoEditado=false;
+    aplicarCabecalho(true);
+    document.getElementById('cabecalhoStatus').textContent='✅ Textos salvos pra todos. Foto salva só nesse celular.';
+    alert('Salvo! Textos valem pra todos. A foto ficou só nesse celular. Pra valer pra todos, cole o link da foto.');
     return;
   }
   cabecalho = novo;
-  try{ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'cabecalho', cabecalho: novo})}); }catch(e){}
+  try{
+    let r = await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'cabecalho', cabecalho: novo})});
+    // Confere se salvou mesmo, lendo de volta
+    let check = await fetch(URL_PLANILHA + "?cabecalho=1&t=" + Date.now());
+    let cj = await check.json();
+    if(cj.inscritos){ document.getElementById('cabecalhoStatus').textContent='❌ NÃO SALVOU - Apps Script ainda velho! Publica Nova versão.'; alert('NÃO SALVOU! Seu Apps Script ainda é o velho. Vai em Implantar > Gerenciar implantações > Lápis > Nova versão > Implantar'); return; }
+    if(cj.igreja === novo.igreja){ document.getElementById('cabecalhoStatus').textContent='✅ Salvo! Já vale pra todos.'; }
+    else { document.getElementById('cabecalhoStatus').textContent='⚠️ Salvou, mas confere no outro celular.'; }
+  }catch(e){ document.getElementById('cabecalhoStatus').textContent='⚠️ Erro de conexão, tenta de novo.'; }
   localStorage.removeItem('oracao_logo_local');
-  logoTemporario = "";
-  aplicarCabecalho();
+  logoTemporario = ""; cabecalhoEditado=false;
+  aplicarCabecalho(true);
   alert('Cabeçalho salvo! Já vale pra todos os celulares!');
 }
 async function removerLogo(){
   if(!confirm('Remover logotipo e voltar texto original?')) return;
   cabecalho = {igreja:"IGREJA BATISTA", nome:"REOBOTE", sub:"LUGARES AMPLOS", logo:""};
-  localStorage.removeItem('oracao_logo_local'); logoTemporario="";
+  localStorage.removeItem('oracao_logo_local'); logoTemporario=""; cabecalhoEditado=false;
   try{ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'cabecalho', cabecalho: cabecalho})}); }catch(e){}
-  aplicarCabecalho();
+  aplicarCabecalho(true);
   alert('Cabeçalho voltou ao original!');
 }
 let horarioEscolhido = null;
@@ -357,7 +376,7 @@ async function confirmarAdmin(){
   let s = document.getElementById('senhaAdminInput').value;
   if(!s){ alert('Digite a senha!'); return; }
   await carregarSenhaGlobal();
-  if(String(hashSenha(s)) == String(senhaHash)){ fecharModalAdmin(); isAdmin=true; document.getElementById('painelAdmin').style.display='block'; render(); aplicarCabecalho(); }
+  if(String(hashSenha(s)) == String(senhaHash)){ fecharModalAdmin(); isAdmin=true; document.getElementById('painelAdmin').style.display='block'; render(); aplicarCabecalho(true); }
   else alert('Senha incorreta!');
 }
 function alternarOlho(id, btn){

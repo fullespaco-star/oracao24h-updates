@@ -96,6 +96,7 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <button class="btn-share" onclick="compartilhar()">&#128228; COMPARTILHAR NO WHATSAPP</button>
 <button class="btn-modo" id="btnModo" onclick="alternarModoEscuro()">&#127769; Ativar Modo Escuro</button>
 <div id="avisoVersao" style="display:none;background:#ffeb3b;border:2px solid #ff9800;padding:12px;border-radius:12px;margin-top:10px;text-align:center;font-weight:bold;font-size:14px"></div>
+<div style="text-align:center;margin-top:10px"><button class="btn-cinza" style="width:auto;padding:8px 14px;font-size:12px" onclick="destravarApp()">⚠️ Se travar, clique aqui para destravar</button></div>
 <div id="painelAdmin" class="admin-box">
 <b>&#128272; PAINEL DO ADMINISTRADOR</b>
 <div class="config-box"><b>&#128444; EDITAR CABE&Ccedil;ALHO / LOGOTIPO</b><br><span style="font-size:12px">Ligue ou desligue o que você quer mostrar no topo. Vale para todos!</span>
@@ -137,7 +138,7 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <button class="btn-cinza" onclick="sairAdmin()">Sair do modo Admin</button>
 </div>
 <p class="link-admin" onclick="entrarAdmin()">Acesso do Administrador</p>
-<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.40</span></p>
+<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.41</span></p>
 </div>
 <div id="fundoModal" onclick="if(event.target===this) fecharModal()">
   <div id="caixaModal">
@@ -160,7 +161,7 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
   </div>
 </div>
 <script>
-const VERSAO_ATUAL = "1.0.40";
+const VERSAO_ATUAL = "1.0.41";
 const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbw_ifgNFOQm6iA3NzUSyEIyPdjIvgaI8ijJHWng67Ip09yg64eq4Yo4c0lw2N6ytLPk/exec";
 let dados = null;
 let cfg=JSON.parse(localStorage.getItem('oracao_cfg')||'{}');
@@ -171,22 +172,44 @@ let cabecalhoJaCarregou = false;
 const SENHA_HASH_PADRAO = 3945371243;
 let senhaHash = SENHA_HASH_PADRAO;
 function hashSenha(s){ let h = 5381; for(let i=0; i<s.length; i++){ h = ((h*33) + s.charCodeAt(i)) >>> 0; } return h; }
+function destravarApp(){
+  try{
+    localStorage.removeItem('oracao_cabecalho_bak');
+    localStorage.removeItem('oracao_logo_local');
+    localStorage.removeItem('versao_vista');
+  }catch(e){}
+  alert('Destravado! Vou recarregar limpo.');
+  location.href = location.pathname + '?v=141&limpar=1';
+}
+if(location.search.includes('limpar=1')){
+  try{ localStorage.removeItem('oracao_cabecalho_bak'); localStorage.removeItem('oracao_logo_local'); }catch(e){}
+}
 async function carregarSenhaGlobal(){ try{ let r = await fetch(URL_PLANILHA + "?senha=1&t=" + Date.now()); let j = await r.json(); if(j.senhaHash) senhaHash = String(j.senhaHash); }catch(e){} }
 async function carregarCabecalho(){
   if(cabecalhoJaCarregou) return;
   cabecalhoJaCarregou = true;
-  try{ let bak = JSON.parse(localStorage.getItem('oracao_cabecalho_bak')||'null'); if(bak && bak.nome!==undefined) cabecalho = Object.assign({mostrarIgreja:true,mostrarNome:true,mostrarSub:true,mostrarLogo:true,logoTamanho:180}, bak); }catch(e){}
+  try{
+    let bak = JSON.parse(localStorage.getItem('oracao_cabecalho_bak')||'null');
+    if(bak && bak.nome!==undefined && !(bak.logo && bak.logo.length>5000)) cabecalho = Object.assign({mostrarIgreja:true,mostrarNome:true,mostrarSub:true,mostrarLogo:true,logoTamanho:180}, bak);
+  }catch(e){}
   aplicarCabecalho();
   try{
-    let r = await fetch(URL_PLANILHA + "?cabecalho=1&t=" + Date.now());
+    let ctrl = new AbortController(); setTimeout(()=>ctrl.abort(), 5000);
+    let r = await fetch(URL_PLANILHA + "?cabecalho=1&t=" + Date.now(), {signal: ctrl.signal});
     let j = await r.json();
     if(j.inscritos) return;
-    if(j.igreja!==undefined || j.logo!==undefined){ cabecalho = Object.assign({mostrarIgreja:true,mostrarNome:true,mostrarSub:true,mostrarLogo:true,logoTamanho:180}, j); localStorage.setItem('oracao_cabecalho_bak', JSON.stringify(cabecalho)); aplicarCabecalho(); }
-  }catch(e){}
+    if(j.igreja!==undefined || j.logo!==undefined){
+      if(j.logo && j.logo.length>5000) j.logo = cabecalho.logo;
+      cabecalho = Object.assign({mostrarIgreja:true,mostrarNome:true,mostrarSub:true,mostrarLogo:true,logoTamanho:180}, j);
+      try{ localStorage.setItem('oracao_cabecalho_bak', JSON.stringify(cabecalho)); }catch(e){}
+      aplicarCabecalho();
+    }
+  }catch(e){ document.getElementById('status').textContent='Sem conexão com o cabeçalho, mas os horários carregam normal.'; }
 }
 function aplicarCabecalho(){
+  try{
   let mI = cabecalho.mostrarIgreja!==false, mN = cabecalho.mostrarNome!==false, mS = cabecalho.mostrarSub!==false, mL = cabecalho.mostrarLogo!==false;
-  let tam = parseInt(cabecalho.logoTamanho||180);
+  let tam = parseInt(cabecalho.logoTamanho||180); if(isNaN(tam)) tam=180;
   document.getElementById('txtIgreja').textContent = cabecalho.igreja || "";
   document.getElementById('txtNome').textContent = cabecalho.nome || "";
   document.getElementById('txtSub').textContent = cabecalho.sub || "";
@@ -207,6 +230,7 @@ function aplicarCabecalho(){
   document.getElementById('chkLogo').checked = mL;
   document.getElementById('rangeLogo').value = tam;
   document.getElementById('txtTamanhoLogo').textContent = 'Tamanho atual: '+tam+'px';
+  }catch(e){}
 }
 function definirTamanhoLogo(v){
   let t = Math.max(80, Math.min(350, parseInt(v)||180));
@@ -247,6 +271,7 @@ function mostrarTudoCabecalho(){
 }
 function prepararLogo(input){
   let f = input.files[0]; if(!f) return;
+  if(f.size > 800000){ alert('Essa foto está muito grande e vai travar! Usa o link do Drive em vez de enviar do celular.'); input.value=''; return; }
   let reader = new FileReader();
   reader.onload = function(e){ logoTemporario = e.target.result; let p = document.getElementById('previewLogo'); p.src = logoTemporario; p.style.display='block'; p.style.width=(cabecalho.logoTamanho||180)+'px'; alert('Foto pronta! Ajusta o tamanho na barrinha e clica em SALVAR CABEÇALHO.'); };
   reader.readAsDataURL(f);
@@ -269,10 +294,10 @@ async function salvarCabecalho(){
   };
   document.getElementById('cabecalhoStatus').textContent='Salvando...';
   cabecalho = novo;
-  localStorage.setItem('oracao_cabecalho_bak', JSON.stringify(novo));
+  try{ localStorage.setItem('oracao_cabecalho_bak', JSON.stringify(novo)); }catch(e){}
   aplicarCabecalho();
   if(novo.logo && novo.logo.startsWith('data:')){
-    localStorage.setItem('oracao_logo_local', novo.logo);
+    try{ localStorage.setItem('oracao_logo_local', novo.logo); }catch(e){}
     try{ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'cabecalho', cabecalho: {igreja:novo.igreja, nome:novo.nome, sub:novo.sub, logo:"", mostrarIgreja:novo.mostrarIgreja, mostrarNome:novo.mostrarNome, mostrarSub:novo.mostrarSub, mostrarLogo:novo.mostrarLogo, logoTamanho:novo.logoTamanho})}); }catch(e){}
     document.getElementById('cabecalhoStatus').textContent='✅ Salvo! Tamanho '+novo.logoTamanho+'px. Foto só nesse celular.';
     alert('Salvo! Tamanho '+novo.logoTamanho+'px');
@@ -314,7 +339,8 @@ let isAdmin=false, flocos=[];
 function salvarCfg(){localStorage.setItem('oracao_cfg',JSON.stringify({vagas:maxVagas,tempo:tempoRefresh,cor:corFundo,desativados:desativados}));}
 async function carregarDaPlanilha(){
   try{
-    let r = await fetch(URL_PLANILHA);
+    let ctrl = new AbortController(); setTimeout(()=>ctrl.abort(), 8000);
+    let r = await fetch(URL_PLANILHA, {signal: ctrl.signal});
     let bruto = await r.json();
     if(bruto && bruto.inscritos) bruto = bruto.inscritos;
     let novo={};
@@ -329,7 +355,7 @@ async function carregarDaPlanilha(){
     }
     dados = novo; render();
     verificarNeve();
-  }catch(e){ document.getElementById('status').textContent='Sem conexao com a planilha, tentando de novo...'; }
+  }catch(e){ document.getElementById('status').textContent='Sem conexão, toque em DESTRAVAR ou recarregue a página...'; }
 }
 async function verificarNeve(){
   try{

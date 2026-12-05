@@ -54,6 +54,21 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 .modo-escuro #caixaModal p{color:#ccc!important}
 .modo-escuro #nomeModal{background:#333!important;color:#fff!important;border-color:#555!important}
 .modo-escuro .btn-cancelar{background:#333!important;color:#fff!important;border-color:#555!important}
+/* CAMPO DE SENHA COM OLHINHO */
+.campo-senha{position:relative;display:flex;align-items:center}
+.campo-senha input{padding-right:48px}
+.btn-olho{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:20px;cursor:pointer;padding:6px}
+.check-mostrar{display:flex;align-items:center;gap:6px;font-size:13px;color:#666;margin:2px 0 8px;text-align:left}
+.check-mostrar input{width:auto;margin:0;padding:0}
+.modo-escuro .check-mostrar{color:#ccc!important}
+#fundoModalAdmin{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:10001;align-items:center;justify-content:center;padding:16px}
+#caixaModalAdmin{background:#fff;border-radius:18px;padding:20px;width:100%;max-width:380px;text-align:center}
+#caixaModalAdmin h3{margin:0 0 4px;color:#7a3b00;font-size:20px}
+#caixaModalAdmin p{margin:0 0 10px;color:#666;font-size:14px}
+.modo-escuro #caixaModalAdmin{background:#222!important;color:#fff}
+.modo-escuro #caixaModalAdmin h3{color:#ffcc80!important}
+.modo-escuro #caixaModalAdmin p{color:#ccc!important}
+.modo-escuro #senhaAdminInput{background:#333!important;color:#fff!important;border-color:#555!important}
 </style>
 </head>
 <body>
@@ -75,7 +90,11 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <div id="painelAdmin" class="admin-box">
 <b>&#128272; PAINEL DO ADMINISTRADOR</b>
 <div class="config-box"><b>&#128101; CONTROLE DE VAGAS POR HOR&Aacute;RIO</b><br><span style="font-size:12px">Quantas pessoas podem orar juntas?</span><input id="inputVagas" type="number" min="1" max="20" value="5"><button class="btn-laranja" onclick="salvarVagas()">&#128190; SALVAR VAGAS</button><p id="vagasAtualInfo" style="font-size:12px;text-align:center;margin:5px 0;color:#555"></p></div>
-<div class="config-box"><b>&#128272; TROCAR SENHA DO ADMINISTRADOR</b><br><span style="font-size:12px">Digite a nova senha para entrar no Admin. Anote em um lugar seguro!</span><input id="novaSenha" type="text" placeholder="Digite a nova senha..." autocomplete="off"><input id="novaSenha2" type="text" placeholder="Repita a nova senha..." autocomplete="off"><button class="btn-laranja" onclick="trocarSenha()">&#128272; SALVAR NOVA SENHA</button><p id="senhaAtualInfo" style="font-size:12px;text-align:center;margin:5px 0;color:#555">Senha atual: **** (protegida)</p></div>
+<div class="config-box"><b>&#128272; TROCAR SENHA DO ADMINISTRADOR</b><br><span style="font-size:12px">Digite a nova senha para entrar no Admin. Anote em um lugar seguro!</span>
+<div class="campo-senha"><input id="novaSenha" type="password" placeholder="Digite a nova senha..." autocomplete="new-password"><button class="btn-olho" onclick="alternarOlho('novaSenha',this)" type="button">👁️</button></div>
+<div class="campo-senha"><input id="novaSenha2" type="password" placeholder="Repita a nova senha..." autocomplete="new-password"><button class="btn-olho" onclick="alternarOlho('novaSenha2',this)" type="button">👁️</button></div>
+<label class="check-mostrar"><input type="checkbox" id="checkMostrarNova" onchange="mostrarNovaSenha(this.checked)"> Mostrar senha</label>
+<button class="btn-laranja" onclick="trocarSenha()">&#128272; SALVAR NOVA SENHA</button><p id="senhaAtualInfo" style="font-size:12px;text-align:center;margin:5px 0;color:#555">Senha atual: **** (protegida)</p></div>
 <div class="config-box"><b>&#10052; NEVE CAINDO NA TELA - PARA TODOS</b><br><span style="font-size:12px">Aperte o botão para ligar ou desligar a neve para todo mundo.</span><p id="neveStatus" style="font-size:12px;text-align:center;margin:8px 0;color:#555"></p><button id="btnNeve" class="btn-neve" onclick="alternarNeve()">&#10052; LIGAR NEVE PARA TODOS</button></div>
 <div class="config-box"><b>&#128680; ATIVAR / DESATIVAR HOR&Aacute;RIO</b><br><span style="font-size:12px">Desative um hor&aacute;rio que n&atilde;o vai ter ora&ccedil;&atilde;o.</span><div id="listaDesativar" style="margin-top:8px;font-size:12px;max-height:200px;overflow:auto"></div></div>
 <div class="config-box"><b>&#127912; COR DE FUNDO DO APP</b><br><span style="font-size:12px">Escolha a cor que todo mundo vai ver.</span><div class="cores"><button style="background:#f0f2f5" onclick="escolherCor('#f0f2f5')"></button><button style="background:#e3f2fd" onclick="escolherCor('#e3f2fd')"></button><button style="background:#e8f5e9" onclick="escolherCor('#e8f5e9')"></button><button style="background:#fff3e0" onclick="escolherCor('#fff3e0')"></button><button style="background:#fce4ec" onclick="escolherCor('#fce4ec')"></button><button style="background:#ede7f6" onclick="escolherCor('#ede7f6')"></button></div><input id="corFundo" type="color" value="#f0f2f5" style="padding:4px;height:45px"><button class="btn-laranja" onclick="salvarCorFundo()">&#128190; SALVAR COR DE FUNDO</button><p id="corAtualInfo" style="font-size:12px;text-align:center;margin:5px 0;color:#555"></p></div>
@@ -86,7 +105,7 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <button class="btn-cinza" onclick="sairAdmin()">Sair do modo Admin</button>
 </div>
 <p class="link-admin" onclick="entrarAdmin()">Acesso do Administrador</p>
-<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.31</span></p>
+<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.32</span></p>
 </div>
 <div id="fundoModal" onclick="if(event.target===this) fecharModal()">
   <div id="caixaModal">
@@ -98,14 +117,23 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
     <button class="btn-cancelar" onclick="fecharModal()">Cancelar</button>
   </div>
 </div>
+<div id="fundoModalAdmin" onclick="if(event.target===this) fecharModalAdmin()">
+  <div id="caixaModalAdmin">
+    <h3>🔒 Acesso do Administrador</h3>
+    <p>Digite a senha do Admin:</p>
+    <div class="campo-senha"><input id="senhaAdminInput" type="password" placeholder="Senha do Admin..." autocomplete="current-password"><button class="btn-olho" onclick="alternarOlho('senhaAdminInput',this)" type="button">👁️</button></div>
+    <label class="check-mostrar"><input type="checkbox" id="checkMostrarAdmin" onchange="mostrarSenhaAdmin(this.checked)"> Mostrar senha</label>
+    <button class="btn-confirmar" onclick="confirmarAdmin()" style="background:#ff9800">🔓 Entrar</button>
+    <button class="btn-cancelar" onclick="fecharModalAdmin()">Cancelar</button>
+  </div>
+</div>
 <script>
-const VERSAO_ATUAL = "1.0.31";
+const VERSAO_ATUAL = "1.0.32";
 const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbw_ifgNFOQm6iA3NzUSyEIyPdjIvgaI8ijJHWng67Ip09yg64eq4Yo4c0lw2N6ytLPk/exec";
 const LINK_OFICIAL = "https://SEU-LINK-AQUI";
 let dados = null;
 let cfg=JSON.parse(localStorage.getItem('oracao_cfg')||'{}');
 let maxVagas=cfg.vagas||5, tempoRefresh=cfg.tempo||50, corFundo=cfg.cor||'#f0f2f5', neveLigada=false, desativados=cfg.desativados||[];
-// SENHA GUARDADA COMO HASH - não aparece no código em texto
 const SENHA_HASH_PADRAO = 3945371243;
 let senhaHash = localStorage.getItem('oracao_senha_hash') || SENHA_HASH_PADRAO;
 function hashSenha(s){
@@ -242,9 +270,30 @@ async function editarHorario(hr){
 }
 async function limparTudo(){if(confirm('Limpar TODA a planilha? Isso apaga tudo mesmo!')){ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'limpar'})}); carregarDaPlanilha(); }}
 function entrarAdmin(){
-  let s=prompt('Senha do Admin:');
-  if(s && hashSenha(s) == senhaHash){isAdmin=true;document.getElementById('painelAdmin').style.display='block';render();}
-  else if(s!==null) alert('Senha incorreta!');
+  document.getElementById('senhaAdminInput').value='';
+  document.getElementById('senhaAdminInput').type='password';
+  document.getElementById('checkMostrarAdmin').checked=false;
+  document.getElementById('fundoModalAdmin').style.display='flex';
+  setTimeout(()=>document.getElementById('senhaAdminInput').focus(), 100);
+}
+function fecharModalAdmin(){ document.getElementById('fundoModalAdmin').style.display='none'; }
+function confirmarAdmin(){
+  let s = document.getElementById('senhaAdminInput').value;
+  if(!s){ alert('Digite a senha!'); return; }
+  if(hashSenha(s) == senhaHash){ fecharModalAdmin(); isAdmin=true; document.getElementById('painelAdmin').style.display='block'; render(); }
+  else alert('Senha incorreta!');
+}
+function alternarOlho(id, btn){
+  let el = document.getElementById(id);
+  if(el.type==='password'){ el.type='text'; btn.textContent='🙈'; }
+  else { el.type='password'; btn.textContent='👁️'; }
+}
+function mostrarSenhaAdmin(mostrar){
+  document.getElementById('senhaAdminInput').type = mostrar ? 'text' : 'password';
+}
+function mostrarNovaSenha(mostrar){
+  document.getElementById('novaSenha').type = mostrar ? 'text' : 'password';
+  document.getElementById('novaSenha2').type = mostrar ? 'text' : 'password';
 }
 function sairAdmin(){isAdmin=false;document.getElementById('painelAdmin').style.display='none';}
 function trocarSenha(){
@@ -257,6 +306,7 @@ function trocarSenha(){
   localStorage.setItem('oracao_senha_hash', senhaHash);
   document.getElementById('novaSenha').value='';
   document.getElementById('novaSenha2').value='';
+  document.getElementById('checkMostrarNova').checked=false;
   render();
   alert('Senha trocada com sucesso!');
 }
@@ -330,6 +380,7 @@ function fecharAvisoVersao(v){
   location.reload(true);
 }
 document.getElementById('nomeModal').addEventListener('keydown', function(e){ if(e.key==='Enter') confirmarReserva(); });
+document.getElementById('senhaAdminInput').addEventListener('keydown', function(e){ if(e.key==='Enter') confirmarAdmin(); });
 if(localStorage.getItem('oracao_modo')==='escuro'){ document.body.classList.add('modo-escuro'); document.getElementById('btnModo').textContent='☀️ Ativar Modo Claro'; }
 document.getElementById('inputVagas').value=maxVagas;
 document.getElementById('tempoRefresh').value=tempoRefresh;

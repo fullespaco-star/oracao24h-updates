@@ -42,6 +42,19 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 .btn-limpar{background:#e53935}.btn-editar{background:#ff9800}
 .modo-escuro .admin-linha{border-bottom-color:#444}
 .modo-escuro .admin-linha .nomes{color:#ccc}
+/* JANELA DE DIGITAR O NOME */
+#fundoModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:10000;align-items:center;justify-content:center;padding:16px}
+#caixaModal{background:#fff;border-radius:18px;padding:20px;width:100%;max-width:380px;text-align:center}
+#caixaModal h3{margin:0 0 4px;color:#1a5c2a;font-size:20px}
+#caixaModal p{margin:0 0 10px;color:#666;font-size:14px}
+#nomeModal{font-size:18px;text-align:center}
+.btn-confirmar{background:#25D366;color:#fff;border:none;width:100%;padding:15px;border-radius:12px;font-size:17px;font-weight:bold;margin-top:4px}
+.btn-cancelar{background:#fff;border:1px solid #ccc;width:100%;padding:12px;border-radius:12px;margin-top:8px;font-size:15px}
+.modo-escuro #caixaModal{background:#222!important;color:#fff}
+.modo-escuro #caixaModal h3{color:#7ddb8a!important}
+.modo-escuro #caixaModal p{color:#ccc!important}
+.modo-escuro #nomeModal{background:#333!important;color:#fff!important;border-color:#555!important}
+.modo-escuro .btn-cancelar{background:#333!important;color:#fff!important;border-color:#555!important}
 </style>
 </head>
 <body>
@@ -51,8 +64,7 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <h1 class="titulo-piscando">&#128591; 24 HORAS DE ORA&Ccedil;&Atilde;O</h1>
 <p style="text-align:center">Sexta 17h at&eacute; S&aacute;bado 17h<br><b>Bairro Laranjeiras</b><br><span id="textoVagasTopo" style="font-size:12px;color:#666">Cada hor&aacute;rio tem 5 vagas - pode orar junto!</span></p>
 <p id="status" style="text-align:center;font-size:12px;color:orange">Carregando da planilha...</p>
-<label><b>Seu nome:</b></label>
-<input id="nome" type="text" placeholder="Digite seu nome...">
+<p style="text-align:center;font-size:14px;color:#555;margin:10px 0">👇 Escolha o horário e digite seu nome:</p>
 <h2>&#9989; Hor&aacute;rios com VAGAS</h2>
 <div id="livres">Carregando...</div>
 <h2>&#128272; Hor&aacute;rios CHEIOS / Ocupados</h2>
@@ -74,15 +86,29 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <button class="btn-cinza" onclick="sairAdmin()">Sair do modo Admin</button>
 </div>
 <p class="link-admin" onclick="entrarAdmin()">Acesso do Administrador</p>
-<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.28</span></p>
+<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.29</span></p>
 </div>
+
+<!-- JANELA QUE ABRE QUANDO CLICA NO HORARIO -->
+<div id="fundoModal" onclick="if(event.target===this) fecharModal()">
+  <div id="caixaModal">
+    <h3>🙏 Reservar horário</h3>
+    <p id="textoModal">Sexta 17h</p>
+    <label style="text-align:left;display:block;font-weight:bold;font-size:14px">Seu nome:</label>
+    <input id="nomeModal" type="text" placeholder="Digite seu nome..." autocomplete="name">
+    <button class="btn-confirmar" onclick="confirmarReserva()">✅ Confirmar Reserva</button>
+    <button class="btn-cancelar" onclick="fecharModal()">Cancelar</button>
+  </div>
+</div>
+
 <script>
-const VERSAO_ATUAL = "1.0.28";
+const VERSAO_ATUAL = "1.0.29";
 const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbw_ifgNFOQm6iA3NzUSyEIyPdjIvgaI8ijJHWng67Ip09yg64eq4Yo4c0lw2N6ytLPk/exec";
 const LINK_OFICIAL = "https://SEU-LINK-AQUI";
 let dados = null;
 let cfg=JSON.parse(localStorage.getItem('oracao_cfg')||'{}');
 let maxVagas=cfg.vagas||5, tempoRefresh=cfg.tempo||50, corFundo=cfg.cor||'#f0f2f5', neveLigada=false, desativados=cfg.desativados||[];
+let horarioEscolhido = null;
 let horarios=[
 {key:'sex-17h',label:'Sexta 17h'},{key:'sex-18h',label:'Sexta 18h'},{key:'sex-19h',label:'Sexta 19h'},{key:'sex-20h',label:'Sexta 20h'},{key:'sex-21h',label:'Sexta 21h'},{key:'sex-22h',label:'Sexta 22h'},{key:'sex-23h',label:'Sexta 23h'},{key:'sex-24h',label:'Sexta 24h'},{key:'sab-01h',label:'Sábado 01h'},{key:'sab-02h',label:'Sábado 02h'},{key:'sab-03h',label:'Sábado 03h'},{key:'sab-04h',label:'Sábado 04h'},{key:'sab-05h',label:'Sábado 05h'},{key:'sab-06h',label:'Sábado 06h'},{key:'sab-07h',label:'Sábado 07h'},{key:'sab-08h',label:'Sábado 08h'},{key:'sab-09h',label:'Sábado 09h'},{key:'sab-10h',label:'Sábado 10h'},{key:'sab-11h',label:'Sábado 11h'},{key:'sab-12h',label:'Sábado 12h'},{key:'sab-13h',label:'Sábado 13h'},{key:'sab-14h',label:'Sábado 14h'},{key:'sab-15h',label:'Sábado 15h'},{key:'sab-16h',label:'Sábado 16h'},{key:'sab-17h',label:'Sábado 17h'}
 ];
@@ -166,21 +192,36 @@ let d=''; horarios.forEach(h=>{let off=desativados.includes(h.key); d+='<div sty
 document.getElementById('listaDesativar').innerHTML=d;
 }
 }
-async function ocupar(hr){
-let nomesDigitados=quebrarNomes(document.getElementById('nome').value);
-if(nomesDigitados.length===0){alert('Digite seu nome primeiro!');document.getElementById('nome').focus();return;}
-if(!dados) dados={};
-if(!dados[hr]) dados[hr]=[];
-let listaAtual=expandirLista(dados[hr]);
-for(let nn of nomesDigitados){ if(listaAtual.includes(nn)){alert(nn+' ja esta nesse horario!');return;} }
-if(listaAtual.length + nomesDigitados.length > maxVagas){alert('Só tem '+(maxVagas-listaAtual.length)+' vagas livres nesse horário!');return;}
-document.getElementById('status').textContent='Salvando na planilha...';
-try{
-  for(let nn of nomesDigitados){ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({id:hr,horario:hr,nome:nn})}); }
-  alert(' '+nomesDigitados.join(' / ')+', voce reservou '+hr+'! Deus te abencoe!');
-  document.getElementById('nome').value = '';
-  carregarDaPlanilha();
-}catch(e){ alert('Erro ao salvar na planilha, tente de novo'); }
+// NOVO: ABRE A CAIXINHA PRA DIGITAR O NOME
+function ocupar(hr){
+  horarioEscolhido = hr;
+  let h = horarios.find(x=>x.key===hr);
+  document.getElementById('textoModal').textContent = h ? h.label + ' - Digite seu nome:' : hr;
+  document.getElementById('nomeModal').value = '';
+  document.getElementById('fundoModal').style.display = 'flex';
+  setTimeout(()=>document.getElementById('nomeModal').focus(), 100);
+}
+function fecharModal(){
+  document.getElementById('fundoModal').style.display = 'none';
+  horarioEscolhido = null;
+}
+async function confirmarReserva(){
+  let hr = horarioEscolhido;
+  if(!hr) return;
+  let nomesDigitados = quebrarNomes(document.getElementById('nomeModal').value);
+  if(nomesDigitados.length===0){ alert('Digite seu nome primeiro!'); document.getElementById('nomeModal').focus(); return; }
+  if(!dados) dados={};
+  if(!dados[hr]) dados[hr]=[];
+  let listaAtual = expandirLista(dados[hr]);
+  for(let nn of nomesDigitados){ if(listaAtual.includes(nn)){ alert(nn+' ja esta nesse horario!'); return; } }
+  if(listaAtual.length + nomesDigitados.length > maxVagas){ alert('Só tem '+(maxVagas-listaAtual.length)+' vagas livres nesse horário!'); return; }
+  document.getElementById('status').textContent='Salvando na planilha...';
+  try{
+    for(let nn of nomesDigitados){ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({id:hr,horario:hr,nome:nn})}); }
+    fecharModal();
+    alert(' '+nomesDigitados.join(' / ')+', voce reservou '+hr+'! Deus te abencoe!');
+    carregarDaPlanilha();
+  }catch(e){ alert('Erro ao salvar na planilha, tente de novo'); }
 }
 async function limparHorario(hr){if(confirm('Limpar '+hr+' na planilha?')){ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'limparHorario',id:hr,horario:hr})}); carregarDaPlanilha(); }}
 async function editarHorario(hr){
@@ -266,6 +307,7 @@ function fecharAvisoVersao(v){
   document.getElementById('avisoVersao').style.display='none';
   location.reload(true);
 }
+document.getElementById('nomeModal').addEventListener('keydown', function(e){ if(e.key==='Enter') confirmarReserva(); });
 if(localStorage.getItem('oracao_modo')==='escuro'){ document.body.classList.add('modo-escuro'); document.getElementById('btnModo').textContent='☀️ Ativar Modo Claro'; }
 document.getElementById('inputVagas').value=maxVagas;
 document.getElementById('tempoRefresh').value=tempoRefresh;

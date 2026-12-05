@@ -22,6 +22,8 @@ input{width:100%;padding:14px;border-radius:12px;border:2px solid #25D366;font-s
 .config-box{background:#fff;border:1px solid #ffcc80;border-radius:10px;padding:10px;margin-top:10px}
 .config-box input{padding:10px;margin:5px 0}
 .btn-laranja{background:#ff9800;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:bold;width:100%}
+</style>
+<style>
 .logo-texto{background:#fff;border:1px solid #eee;border-radius:15px;padding:16px 10px;text-align:center;margin-bottom:12px}
 .logo-texto .igreja{color:#000;font-size:13px;letter-spacing:4px;font-weight:bold}
 .logo-texto .reobote{color:#000;font-size:36px;font-weight:900;letter-spacing:2px;line-height:1.1;font-family:Georgia,serif}
@@ -40,32 +42,7 @@ body.modo-escuro{background:#121212!important;color:#eee}
 .btn-modo{background:#222;color:#fff;border:none;width:100%;padding:12px;border-radius:12px;margin-top:8px;font-weight:bold}
 .modo-escuro .btn-modo{background:#fff;color:#222}
 .cores{display:flex;gap:6px;margin:8px 0}.cores button{flex:1;height:32px;border-radius:8px;border:2px solid #ccc;cursor:pointer}
-.titulo-piscando{animation:piscar-lento 3s ease-in-out infinite}
-@keyframes piscar-lento{0%,100%{opacity:1}50%{opacity:0.25}}
-.versiculo-dia{background:#e8f5e9;border-left:4px solid #25D366;padding:12px;border-radius:10px;margin:10px 0;text-align:center;font-size:14px;line-height:1.5;color:#1a5c2a}
-.versiculo-dia b{display:block;margin-bottom:4px}
-.modo-escuro .admin-box{background:#2d1e00!important;border-color:#ff9800!important;color:#fff!important}
-.modo-escuro .admin-box b,.modo-escuro .admin-box span,.modo-escuro .admin-box p,.modo-escuro .admin-box div,.modo-escuro .admin-box label{color:#fff!important}
-.modo-escuro .config-box{background:#1e1e1e!important;border-color:#ff9800!important;color:#fff!important}
-.modo-escuro .config-box b,.modo-escuro .config-box span,.modo-escuro .config-box p,.modo-escuro .config-box div{color:#fff!important}
-.modo-escuro .config-box input,.modo-escuro input#nome,.modo-escuro #inputVersiculo{background:#333!important;color:#fff!important;border-color:#ff9800!important}
-.modo-escuro .config-box input::placeholder,.modo-escuro input#nome::placeholder{color:#bbb!important}
-.modo-escuro .btn-cinza{background:#333!important;color:#fff!important;border-color:#555!important}
-.modo-escuro #listaAdmin,.modo-escuro #listaDesativar{color:#fff!important}
-.modo-escuro #listaDesativar span{color:#fff!important}
-.modo-escuro .rodape{color:#aaa!important}
-.modo-escuro .link-admin{color:#888!important}
-.modo-escuro .versiculo-dia{background:#1e3a24!important;color:#fff!important;border-color:#25D366!important}
-.modo-escuro .versiculo-dia b{color:#7ddb8a!important}
-.modo-escuro #vagasAtualInfo,.modo-escuro #corAtualInfo,.modo-escuro #tempoAtualInfo,.modo-escuro #neveStatus,.modo-escuro #versiculoStatus{color:#fff!important}
-</style>
-</head>
-<body>
-<canvas id="neveCanvas"></canvas>
-<div class="card">
-<div class="logo-texto"><div class="igreja">IGREJA BATISTA</div><div class="reobote">REOBOTE</div><div class="linha"></div><div class="lugares">LUGARES AMPLOS</div></div>
-<h1 class="titulo-piscando">🙏 24 horas<br>de oração</h1>
-<div id="boxVersiculo" class="versiculo-dia"><b>📖 Versículo do Dia</b><span id="textoVersiculo"></span></div>
+.titulo-piscando{animation:p
 <p style="text-align:center">Sexta 17h até Sábado 17h<br><b>Bairro Laranjeiras</b><br><span id="textoVagasTopo" style="font-size:12px;color:#666">Cada horário tem 5 vagas - pode orar junto!</span></p>
 <p id="status" style="text-align:center;font-size:12px;color:orange">Carregando...</p>
 <label><b>Seu nome:</b></label>
@@ -77,9 +54,8 @@ body.modo-escuro{background:#121212!important;color:#eee}
 <div class="pedidos" style="margin-top:15px"><b>Pedidos de Oração:</b><br>1) Irmãos enfermos<br>2) Ministérios<br>3) Financeiro<br>4) Empregos<br>5) Espiritual / abatimento<br>6) Bairro Laranjeiras - libertação<br>7) Evangelizados</div>
 <button class="btn-share" onclick="compartilhar()">📣 COMPARTILHAR NO WHATSAPP</button>
 <button class="btn-modo" id="btnModo" onclick="alternarModoEscuro()">🌙 Ativar Modo Escuro</button>
-<div id="avisoVersao" style="display:none;background:#ffeb3b;border:2px solid #ff9800;padding:12px;border-radius:12px;margin-top:10px;text-align:center;font-weight:bold;font-size:14px">
-</div>
-<div id="painelAdmin" class="admin-box">
+<div id="avisoVersao" style="display:none;background:#ffeb3b;border:2px solid #ff9800;padding:12px;border-radius:12px;margin-top:10px;text-align:center;font-weight:bold;font-size:14px"></div>
+  <div id="painelAdmin" class="admin-box">
 <b>🔒 PAINEL DO ADMINISTRADOR</b>
 <div class="config-box"><b>📖 VERSÍCULO DO DIA - PARA TODO MUNDO</b><br><span style="font-size:12px">Mostrar o versículo para todas as pessoas?</span><p id="versiculoStatus" style="font-size:12px;text-align:center;margin:8px 0;color:#555"></p><input id="inputVersiculo" type="text" placeholder="Digite o versículo do dia..."><button class="btn-laranja" onclick="salvarVersiculo()">💾 SALVAR VERSÍCULO PARA TODOS</button><button id="btnVersiculo" class="btn-laranja" style="margin-top:8px;background:#25D366" onclick="alternarVersiculo()">📖 DESATIVAR VERSÍCULO</button></div>
 <div class="config-box"><b>❄️ NEVE PARA TODO MUNDO</b><br><span style="font-size:12px">Esse botão liga/desliga a neve no celular de TODAS as pessoas.</span><p id="neveStatus" style="font-size:12px;text-align:center;margin:8px 0;color:#555"></p><button id="btnNeve" class="btn-neve" onclick="alternarNeveGlobal()">❄️ LIGAR NEVE PARA TODOS</button></div>
@@ -94,7 +70,7 @@ body.modo-escuro{background:#121212!important;color:#eee}
 <p class="link-admin" onclick="entrarAdmin()">Acesso do Administrador</p>
 <p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">👉 Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Versão 1.0.7</span></p>
 </div>
-<script>
+  <script>
 const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbyUnvxQSu8N2H3TD1KUlpGVv6s7_DwGD3LrdIncolBlNWI5PNOeYR2wMYP7EA1zNAtu/exec";
 const MEU_WHATS = "15981292015";
 const SENHA_ADMIN = "Margo1983";
@@ -112,22 +88,11 @@ let intervaloAtual = null;
 let versiculoAtivo = localStorage.getItem("versiculoAtivo");
 if(versiculoAtivo===null) versiculoAtivo="1";
 let versiculoTexto = localStorage.getItem("versiculoTexto") || "Orai sem cessar. Em tudo dai graças. - 1 Tessalonicenses 5:17-18";
-function aplicarVersiculo(){
-  var box=document.getElementById('boxVersiculo');
-  var txt=document.getElementById('textoVersiculo');
-  if(txt) txt.textContent=versiculoTexto;
-  if(box) box.style.display=(versiculoAtivo==="1")?"block":"none";
-  var st=document.getElementById('versiculoStatus');
-  if(st) st.innerHTML="Versículo para todos: <b>"+(versiculoAtivo==="1"?"ATIVADO":"DESATIVADO")+"</b>";
-  var btn=document.getElementById('btnVersiculo');
-  if(btn){ btn.innerHTML=(versiculoAtivo==="1")?"📖 DESATIVAR VERSÍCULO PARA TODOS":"📖 ATIVAR VERSÍCULO PARA TODOS"; btn.style.background=(versiculoAtivo==="1")?"#e53935":"#25D366"; }
-  var inp=document.getElementById('inputVersiculo');
-  if(inp) inp.value=versiculoTexto;
-}
+function aplicarVersiculo(){ var box=document.getElementById('boxVersiculo'); var txt=document.getElementById('textoVersiculo'); if(txt) txt.textContent=versiculoTexto; if(box) box.style.display=(versiculoAtivo==="1")?"block":"none"; var st=document.getElementById('versiculoStatus'); if(st) st.innerHTML="Versículo para todos: <b>"+(versiculoAtivo==="1"?"ATIVADO":"DESATIVADO")+"</b>"; var btn=document.getElementById('btnVersiculo'); if(btn){ btn.innerHTML=(versiculoAtivo==="1")?"📖 DESATIVAR VERSÍCULO PARA TODOS":"📖 ATIVAR VERSÍCULO PARA TODOS"; btn.style.background=(versiculoAtivo==="1")?"#e53935":"#25D366"; } var inp=document.getElementById('inputVersiculo'); if(inp) inp.value=versiculoTexto; }
 async function salvarConfigGlobal(cfg){ try{ await fetch(URL_PLANILHA, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body: JSON.stringify(Object.assign({tipo:"config"}, cfg))}); }catch(e){} }
 async function alternarVersiculo(){ versiculoAtivo=(versiculoAtivo==="1")?"0":"1"; localStorage.setItem("versiculoAtivo",versiculoAtivo); aplicarVersiculo(); await salvarConfigGlobal({versiculoAtivo: versiculoAtivo==="1"}); alert(versiculoAtivo==="1" ? "Versículo ATIVADO para todo mundo!" : "Versículo DESATIVADO para todo mundo!"); }
 async function salvarVersiculo(){ var v=document.getElementById('inputVersiculo').value.trim(); if(!v){alert("Digite o versículo!");return;} versiculoTexto=v; localStorage.setItem("versiculoTexto",v); versiculoAtivo="1"; localStorage.setItem("versiculoAtivo","1"); aplicarVersiculo(); await salvarConfigGlobal({versiculoTexto: v, versiculoAtivo: true}); alert("Versículo salvo e ativado para todo mundo!"); }
-let listaPadrao = [{horario:"Sexta 17h", nome:"Neilon"},{horario:"Sexta 18h", nome:""},{horario:"Sexta 19h", nome:""},{horario:"Sexta 20h", nome:""},{horario:"Sexta 21h", nome:"Marcelo e Margo"},{horario:"Sexta 22h", nome:""},{horario:"Sexta 23h", nome:""},{horario:"Sexta 24h", nome:""},{horario:"Sábado 01h", nome:""},{horario:"Sábado 02h", nome:"Gilberto"},{horario:"Sábado 03h", nome:""},{horario:"Sábado 04h", nome:""},{horario:"Sábado 05h", nome:""},{horario:"Sábado 06h", nome:""},{horario:"Sábado 07h", nome:""},{horario:"Sábado 08h", nome:""},{horario:"Sábado 09h", nome:""},{horario:"Sábado 10h", nome:""},{horario:"Sábado 11h", nome:""},{horario:"Sábado 12h", nome:""},{horario:"Sábado 13h", nome:""},{horario:"Sábado 14h", nome:""},{horario:"Sábado 15h", nome:""},{horario:"Sábado 16h", nome:""},{horario:"Sábado 17h", nome:""}];
+  let listaPadrao = [{horario:"Sexta 17h", nome:"Neilon"},{horario:"Sexta 18h", nome:""},{horario:"Sexta 19h", nome:""},{horario:"Sexta 20h", nome:""},{horario:"Sexta 21h", nome:"Marcelo e Margo"},{horario:"Sexta 22h", nome:""},{horario:"Sexta 23h", nome:""},{horario:"Sexta 24h", nome:""},{horario:"Sábado 01h", nome:""},{horario:"Sábado 02h", nome:"Gilberto"},{horario:"Sábado 03h", nome:""},{horario:"Sábado 04h", nome:""},{horario:"Sábado 05h", nome:""},{horario:"Sábado 06h", nome:""},{horario:"Sábado 07h", nome:""},{horario:"Sábado 08h", nome:""},{horario:"Sábado 09h", nome:""},{horario:"Sábado 10h", nome:""},{horario:"Sábado 11h", nome:""},{horario:"Sábado 12h", nome:""},{horario:"Sábado 13h", nome:""},{horario:"Sábado 14h", nome:""},{horario:"Sábado 15h", nome:""},{horario:"Sábado 16h", nome:""},{horario:"Sábado 17h", nome:""}];
 let listaAtual = listaPadrao;
 try{ let salva = localStorage.getItem("listaOracao"); if(salva){ let tmp = JSON.parse(salva); if(Array.isArray(tmp) && tmp.length>0) listaAtual = tmp; } }catch(e){}
 function salvarLocal(){ try{ localStorage.setItem("listaOracao", JSON.stringify(listaAtual)); localStorage.setItem("meuHorario", meuHorario); localStorage.setItem("meusHorarios", JSON.stringify(meusHorarios)); localStorage.setItem("maxVagas", String(MAX_VAGAS)); }catch(e){} }
@@ -138,14 +103,14 @@ function removerNome(s, rem){ return listaNomes(s).filter(n=>n.toLowerCase()!==r
 function nomeAtualDoUsuario(){ let c=document.getElementById('nome'); if(c && c.value.trim()) return c.value.trim(); return localStorage.getItem("ultimoNome") || ""; }
 function atualizarInfoVagas(){ var info=document.getElementById('vagasAtualInfo'); if(info) info.innerHTML="Atual: <b>"+MAX_VAGAS+" vagas</b> por horário"; var campo=document.getElementById('inputVagas'); if(campo) campo.value=MAX_VAGAS; var topo=document.getElementById('textoVagasTopo'); if(topo) topo.innerHTML="Cada horário tem "+MAX_VAGAS+" vagas - pode orar junto!"; }
 function salvarVagas(){ var v=parseInt(document.getElementById('inputVagas').value); if(isNaN(v)||v<1){alert("Coloque no mínimo 1 vaga!");return;} if(v>20){alert("Máximo 20 vagas!");return;} MAX_VAGAS=v; salvarLocal(); atualizarInfoVagas(); render(); alert("Salvo! Agora cada horário tem "+v+" vagas."); }
-  let neveLigada = false;
+let neveLigada = false;
 let neveAnimId=null; let flocos=[];
 function atualizarBotaoNeve(){ var btn=document.getElementById('btnNeve'); var st=document.getElementById('neveStatus'); if(neveLigada){ if(btn){btn.innerHTML="❄️ DESLIGAR NEVE PARA TODOS";btn.className="btn-neve-off";} if(st) st.innerHTML="Neve para todos: <b>LIGADA</b>"; } else { if(btn){btn.innerHTML="❄️ LIGAR NEVE PARA TODOS";btn.className="btn-neve";} if(st) st.innerHTML="Neve para todos: <b>DESLIGADA</b>"; } }
 async function alternarNeveGlobal(){ let novo = !neveLigada; if(!confirm((novo ? "LIGAR" : "DESLIGAR") + " a neve no celular de TODO MUNDO?")) return; neveLigada = novo; atualizarBotaoNeve(); if(neveLigada) iniciarNeve(); else pararNeve(); await salvarConfigGlobal({neve: novo}); alert(novo ? "Neve LIGADA para todo mundo! ❄️" : "Neve DESLIGADA para todo mundo!"); }
-async function carregarConfigGlobal(){ try{ let r = await fetch(URL_PLANILHA + "?action=config&t=" + Date.now(), {redirect:'follow'}); let txt = await r.text(); if(txt.includes("{")){ let cfg = JSON.parse(txt); if(typeof cfg.neve !== "undefined"){ neveLigada = (cfg.neve === true || cfg.neve === 1 || cfg.neve === "1" || cfg.neve === "true"); atualizarBotaoNeve(); if(neveLigada) iniciarNeve(); else pararNeve(); } if(typeof cfg.versiculoTexto !== "undefined" && cfg.versiculoTexto){ versiculoTexto = cfg.versiculoTexto; localStorage.setItem("versiculoTexto", versiculoTexto); } if(typeof cfg.versiculoAtivo !== "undefined"){ versiculoAtivo = cfg.versiculoAtivo ? "1" : "0"; localStorage.setItem("versiculoAtivo", versiculoAtivo); } aplicarVersiculo(); } }catch(e){} }
+async function carregarConfigGlobal(){ try{ let r = await fetch(URL_PLANILHA + "?action=config&t=" + Date.now(), {redirect:'follow'}); let txt = await r.text(); if(txt.trim().startsWith("[")) return; if(!txt.includes("{")) return; let cfg = JSON.parse(txt); if(typeof cfg.neve !== "undefined"){ neveLigada = (cfg.neve === true || cfg.neve === 1 || cfg.neve === "1" || cfg.neve === "true"); atualizarBotaoNeve(); if(neveLigada) iniciarNeve(); else pararNeve(); } if(typeof cfg.versiculoTexto !== "undefined" && cfg.versiculoTexto){ versiculoTexto = cfg.versiculoTexto; localStorage.setItem("versiculoTexto", versiculoTexto); } if(typeof cfg.versiculoAtivo !== "undefined"){ versiculoAtivo = cfg.versiculoAtivo ? "1" : "0"; localStorage.setItem("versiculoAtivo", versiculoAtivo); } aplicarVersiculo(); }catch(e){} }
 function iniciarNeve(){ var canvas=document.getElementById('neveCanvas'); if(!canvas) return; canvas.style.display="block"; var ctx=canvas.getContext("2d"); function redim(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;} redim(); window.addEventListener("resize",redim); flocos=[]; for(let i=0;i<70;i++){flocos.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*3+1,vel:Math.random()*1+0.5,fase:Math.random()*6});} function desenhar(){ if(!neveLigada) return; ctx.clearRect(0,0,canvas.width,canvas.height); ctx.fillStyle="rgba(255,255,255,0.9)"; flocos.forEach(f=>{f.y+=f.vel;f.fase+=0.02;f.x+=Math.sin(f.fase)*0.5; if(f.y>canvas.height+10){f.y=-10;f.x=Math.random()*canvas.width;} ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill();}); neveAnimId=requestAnimationFrame(desenhar); } if(neveAnimId) cancelAnimationFrame(neveAnimId); desenhar(); }
 function pararNeve(){ if(neveAnimId) cancelAnimationFrame(neveAnimId); var c=document.getElementById('neveCanvas'); if(c){var x=c.getContext("2d"); x.clearRect(0,0,c.width,c.height); c.style.display="none";} }
-let horariosDesativados=[];
+                       let horariosDesativados=[];
 try{ horariosDesativados=JSON.parse(localStorage.getItem("horariosDesativados")||"[]"); }catch(e){}
 let corFundoApp=localStorage.getItem("corFundoApp")||"#f0f2f5";
 let modoEscuro=localStorage.getItem("modoEscuro")==="1";
@@ -170,23 +135,7 @@ function sairAdmin(){ isAdmin = false; document.getElementById('painelAdmin').st
 async function adminLiberar(horario){ if(confirm("ADMIN: Limpar " + horario + "?")){ listaAtual.forEach(d=>{ if(d.horario===horario) d.nome=""; }); salvarLocal(); render(); await salvar(horario, ""); carregar(); } }
 async function adminTrocar(horario, nomeAtual){ let novo = prompt("ADMIN: Editar " + horario, nomeAtual); if(novo !== null){ let nomes = listaNomes(novo); if(nomes.length > MAX_VAGAS){ alert("Máximo de " + MAX_VAGAS + " pessoas!"); return; } listaAtual.forEach(d=>{ if(d.horario===horario) d.nome=nomes.join(" / "); }); salvarLocal(); render(); await salvar(horario, nomes.join(" / ")); carregar(); } }
 async function limparTudo(){ if(!confirm("ADMIN: Limpar TODA a lista?")) return; if(!confirm("Confirmar de novo?")) return; for(let d of listaAtual){ await salvar(d.horario, ""); d.nome=""; } meuHorario = ""; meusHorarios = []; salvarLocal(); alert("Lista limpa!"); render(); carregar(); }
-function compartilhar(){
-  var texto = "🙏 *24H DE ORAÇÃO - LARANJEIRAS* 🙏\n";
-  texto += "Sexta 17h até Sábado 17h\n";
-  texto += "--------------------------------\n";
-  if(versiculoAtivo==="1") texto += "📖 " + versiculoTexto + "\n--------------------------------\n";
-  listaAtual.forEach(d=>{
-    let qtd = contarVagas(d.nome);
-    if(estaDesativado(d.horario)) return;
-    if(qtd >= MAX_VAGAS) texto += "🔒 " + d.horario + " - " + d.nome + "\n";
-    else if(qtd > 0) texto += "🟡 " + d.horario + " - " + d.nome + " (" + qtd + "/" + MAX_VAGAS + " vagas)\n";
-    else texto += "✅ " + d.horario + " - Livre\n";
-  });
-  texto += "--------------------------------\n";
-  texto += "⚠️ Pedidos: Irmãos enfermos, Ministérios, Financeiro, Empregos, Espiritual, Bairro Laranjeiras\n\n";
-  texto += "👉 Abra o app:\nhttps://fullespaco-star.github.io/oracao24h-updates/";
-  window.open("https://wa.me/?text=" + encodeURIComponent(texto));
-}
+function compartilhar(){ var texto = "🙏 *24H DE ORAÇÃO - LARANJEIRAS* 🙏\n"; texto += "Sexta 17h até Sábado 17h\n"; texto += "--------------------------------\n"; if(versiculoAtivo==="1") texto += "📖 " + versiculoTexto + "\n--------------------------------\n"; listaAtual.forEach(d=>{ let qtd = contarVagas(d.nome); if(estaDesativado(d.horario)) return; if(qtd >= MAX_VAGAS) texto += "🔒 " + d.horario + " - " + d.nome + "\n"; else if(qtd > 0) texto += "🟡 " + d.horario + " - " + d.nome + " (" + qtd + "/" + MAX_VAGAS + " vagas)\n"; else texto += "✅ " + d.horario + " - Livre\n"; }); texto += "--------------------------------\n"; texto += "⚠️ Pedidos: Irmãos enfermos, Ministérios, Financeiro, Empregos, Espiritual, Bairro Laranjeiras\n\n"; texto += "👉 Abra o app:\nhttps://fullespaco-star.github.io/oracao24h-updates/"; window.open("https://wa.me/?text=" + encodeURIComponent(texto)); }
 async function verificarVersao(){ var aviso = document.getElementById('avisoVersao'); if(!aviso) return; try{ let r = await fetch(URL_VERSAO + "?t=" + Date.now()); if(!r.ok) return; let dados = await r.json(); if(dados.versao && dados.versao !== VERSAO_ATUAL){ aviso.style.display = "block"; aviso.innerHTML = "🔄 NOVA VERSÃO " + dados.versao + " DISPONÍVEL!<br><span style='font-weight:normal;font-size:12px'>" + (dados.mensagem || "") + "</span><br><button onclick='atualizarApp()' style='background:#25D366;color:#fff;border:none;padding:10px 20px;border-radius:20px;font-weight:bold;margin-top:8px'>ATUALIZAR AGORA</button>"; } else { aviso.style.display = "none"; } }catch(e){} }
 function atualizarApp(){ var aviso = document.getElementById('avisoVersao'); if(aviso) aviso.innerHTML = "Atualizando... aguarde 🙏"; if('caches' in window){ caches.keys().then(function(nomes){ return Promise.all(nomes.map(function(n){ return caches.delete(n); })); }).finally(function(){ window.location.replace(window.location.href.split('?')[0] + '?v=' + Date.now()); }); } else { window.location.replace(window.location.href.split('?')[0] + '?v=' + Date.now()); } }
 carregar();
@@ -200,4 +149,4 @@ aplicarVersiculo();
 verificarVersao();
 </script>
 </body>
-</html>
+</html>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               

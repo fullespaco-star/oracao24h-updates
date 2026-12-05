@@ -42,6 +42,12 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 .btn-limpar{background:#e53935}.btn-editar{background:#ff9800}
 .modo-escuro .admin-linha{border-bottom-color:#444}
 .modo-escuro .admin-linha .nomes{color:#ccc}
+/* BOTAO ATUALIZAR - SEGUE O MODO DO APP */
+#avisoVersao{background:#ffeb3b;border:2px solid #ff9800;color:#333;padding:12px;border-radius:12px;margin-top:10px;text-align:center;font-weight:bold;font-size:14px;cursor:pointer;transition:all .3s}
+#avisoVersao span{font-size:12px;font-weight:normal}
+#avisoVersao:hover{transform:scale(1.02)}
+.modo-escuro #avisoVersao{background:#3a2a00!important;border-color:#ff9800!important;color:#ffcc80!important;box-shadow:0 0 12px rgba(255,152,0,.4)}
+.modo-escuro #avisoVersao span{color:#ffcc80!important}
 </style>
 </head>
 <body>
@@ -60,7 +66,7 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <div class="pedidos" style="margin-top:15px"><b>Pedidos de Ora&ccedil;&atilde;o:</b><br>1) Irm&atilde;os enfermos<br>2) Minist&eacute;rios<br>3) Financeiro<br>4) Empregos<br>5) Espiritual / abatimento<br>6) Bairro Laranjeiras - liberta&ccedil;&atilde;o<br>7) Evangelizados</div>
 <button class="btn-share" onclick="compartilhar()">&#128228; COMPARTILHAR NO WHATSAPP</button>
 <button class="btn-modo" id="btnModo" onclick="alternarModoEscuro()">&#127769; Ativar Modo Escuro</button>
-<div id="avisoVersao" style="display:none;background:#ffeb3b;border:2px solid #ff9800;padding:12px;border-radius:12px;margin-top:10px;text-align:center;font-weight:bold;font-size:14px;cursor:pointer"></div>
+<div id="avisoVersao" style="display:none"></div>
 <div id="painelAdmin" class="admin-box">
 <b>&#128272; PAINEL DO ADMINISTRADOR</b>
 <div class="config-box"><b>&#128101; CONTROLE DE VAGAS POR HOR&Aacute;RIO</b><br><span style="font-size:12px">Quantas pessoas podem orar juntas?</span><input id="inputVagas" type="number" min="1" max="20" value="5"><button class="btn-laranja" onclick="salvarVagas()">&#128190; SALVAR VAGAS</button><p id="vagasAtualInfo" style="font-size:12px;text-align:center;margin:5px 0;color:#555"></p></div>
@@ -74,22 +80,34 @@ body.modo-escuro{background:#121212!important;color:#eee}.modo-escuro .card{back
 <button class="btn-cinza" onclick="sairAdmin()">Sair do modo Admin</button>
 </div>
 <p class="link-admin" onclick="entrarAdmin()">Acesso do Administrador</p>
-<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.18</span></p>
+<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a id="linkRodape" href="#" target="_blank">&#128073; Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers&atilde;o 1.0.20</span></p>
 </div>
 <script>
 const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbyUnvxQSu8N2H3TD1KUlpGVv6s7_DwGD3LrdIncolBlNWI5PNOeYR2wMYP7EA1zNAtu/exec";
-const VERSAO_ATUAL = "1.0.18";
+const VERSAO_ATUAL = "1.0.20";
 const LINK_OFICIAL = "https://fullespaco-star.github.io/oracao24h-updates/";
 const URL_VERSAO_GITHUB = "https://raw.githubusercontent.com/fullespaco-star/oracao24h-updates/main/version.json";
 let dados = null;
 let cfg=JSON.parse(localStorage.getItem('oracao_cfg')||'{}');
-let maxVagas=cfg.vagas||5, tempoRefresh=cfg.tempo||50, corFundo=cfg.cor||'#f0f2f5', neveLigada=cfg.neve||false, desativados=cfg.desativados||[];
+let maxVagas=cfg.vagas||5, tempoRefresh=cfg.tempo||50, corFundo=cfg.cor||'#f0f2f5', neveLigada=cfg.neve||false, desativados=(cfg.desativados||[]).map(d=>{ if(d==='17h') return 'sex-17h'; return d; });
 let horarios=[
-{key:'17h',label:'Sexta 17h'},{key:'18h',label:'Sexta 18h'},{key:'19h',label:'Sexta 19h'},{key:'20h',label:'Sexta 20h'},{key:'21h',label:'Sexta 21h'},{key:'22h',label:'Sexta 22h'},{key:'23h',label:'Sexta 23h'},{key:'24h',label:'Sexta 24h'},{key:'01h',label:'S\u00e1bado 01h'},{key:'02h',label:'S\u00e1bado 02h'},{key:'03h',label:'S\u00e1bado 03h'},{key:'04h',label:'S\u00e1bado 04h'},{key:'05h',label:'S\u00e1bado 05h'},{key:'06h',label:'S\u00e1bado 06h'},{key:'07h',label:'S\u00e1bado 07h'},{key:'08h',label:'S\u00e1bado 08h'},{key:'09h',label:'S\u00e1bado 09h'},{key:'10h',label:'S\u00e1bado 10h'},{key:'11h',label:'S\u00e1bado 11h'},{key:'12h',label:'S\u00e1bado 12h'},{key:'13h',label:'S\u00e1bado 13h'},{key:'14h',label:'S\u00e1bado 14h'},{key:'15h',label:'S\u00e1bado 15h'},{key:'16h',label:'S\u00e1bado 16h'},{key:'17h',label:'S\u00e1bado 17h'}
+{id:'sex-17h',label:'Sexta 17h'},{id:'sex-18h',label:'Sexta 18h'},{id:'sex-19h',label:'Sexta 19h'},{id:'sex-20h',label:'Sexta 20h'},{id:'sex-21h',label:'Sexta 21h'},{id:'sex-22h',label:'Sexta 22h'},{id:'sex-23h',label:'Sexta 23h'},{id:'sex-24h',label:'Sexta 24h'},{id:'sab-01h',label:'S\u00e1bado 01h'},{id:'sab-02h',label:'S\u00e1bado 02h'},{id:'sab-03h',label:'S\u00e1bado 03h'},{id:'sab-04h',label:'S\u00e1bado 04h'},{id:'sab-05h',label:'S\u00e1bado 05h'},{id:'sab-06h',label:'S\u00e1bado 06h'},{id:'sab-07h',label:'S\u00e1bado 07h'},{id:'sab-08h',label:'S\u00e1bado 08h'},{id:'sab-09h',label:'S\u00e1bado 09h'},{id:'sab-10h',label:'S\u00e1bado 10h'},{id:'sab-11h',label:'S\u00e1bado 11h'},{id:'sab-12h',label:'S\u00e1bado 12h'},{id:'sab-13h',label:'S\u00e1bado 13h'},{id:'sab-14h',label:'S\u00e1bado 14h'},{id:'sab-15h',label:'S\u00e1bado 15h'},{id:'sab-16h',label:'S\u00e1bado 16h'},{id:'sab-17h',label:'S\u00e1bado 17h'}
 ];
-function normalizar(k){ let s=String(k).replace("Sexta ","").replace("S\u00e1bado ","").replace("Sabado ","").replace(":00","").trim(); if(!s.endsWith("h")) s=s+"h"; if(s==="00h") s="24h"; return s; }
+function normalizar(k){
+  let s=String(k||'').trim();
+  if(s.startsWith('sex-')||s.startsWith('sab-')) return s.toLowerCase();
+  let dia='sex-';
+  let low=s.toLowerCase();
+  if(low.includes('sab')) dia='sab-';
+  else if(low.includes('sex')) dia='sex-';
+  s=s.replace("Sexta ","").replace("S\u00e1bado ","").replace("Sabado ","").replace(":00","").trim();
+  if(!s.endsWith("h")) s=s+"h";
+  if(s==="00h") s="24h";
+  return dia+s;
+}
 function quebrarNomes(v){ return String(v||'').split('/').map(s=>s.trim()).filter(Boolean); }
 function expandirLista(arr){ let out=[]; (arr||[]).forEach(x=>{ let v = typeof x === 'string' ? x : (x && (x.nome || x.Nome || x.name || Object.values(x)[0]) || ""); quebrarNomes(v).forEach(n=>out.push(n)); }); return out; }
+function labelDeId(id){ let h=horarios.find(x=>x.id===id); return h?h.label:id; }
 let isAdmin=false, flocos=[];
 function salvarCfg(){localStorage.setItem('oracao_cfg',JSON.stringify({vagas:maxVagas,tempo:tempoRefresh,cor:corFundo,neve:neveLigada,desativados:desativados}));}
 async function verificarAtualizacao(){
@@ -100,7 +118,7 @@ async function verificarAtualizacao(){
     if(j.versao && j.versao !== VERSAO_ATUAL){
       let box = document.getElementById('avisoVersao');
       box.style.display='block';
-      box.innerHTML = "🔔 Nova versão disponível: "+j.versao+" (você está na "+VERSAO_ATUAL+")<br><span style='font-size:12px'>Clique aqui para atualizar</span>";
+      box.innerHTML = "🔔 Nova versão disponível: "+j.versao+" (você está na "+VERSAO_ATUAL+")<br><span>Clique aqui para atualizar</span>";
       box.onclick = ()=>{ if(j.link) window.open(j.link,'_blank'); else location.reload(true); };
     }
   }catch(e){}
@@ -137,7 +155,7 @@ async function carregarDaPlanilha(){
 }
 function render(){
 if(dados===null) return;
-document.body.style.background=corFundo;
+if(!document.body.classList.contains('modo-escuro')) document.body.style.background=corFundo;
 document.getElementById('textoVagasTopo').textContent='Cada horario tem '+maxVagas+' vagas - pode orar junto!';
 document.getElementById('vagasAtualInfo').textContent='Atual: '+maxVagas+' vagas por horario';
 document.getElementById('corAtualInfo').textContent='Cor atual: '+corFundo;
@@ -147,13 +165,13 @@ document.getElementById('btnNeve').textContent=neveLigada?'DESLIGAR NEVE':'LIGAR
 document.getElementById('btnNeve').className=neveLigada?'btn-neve-off':'btn-neve';
 let livres='',cheios='',total=0;
 horarios.forEach(h=>{
-let hr=h.key;
-if(desativados.includes(hr)) return;
-let lista=expandirLista(dados[hr]||[]);
+let id=h.id;
+if(desativados.includes(id)) return;
+let lista=expandirLista(dados[id]||[]);
 total+=lista.length;
 let rest=maxVagas-lista.length;
 let sub = lista.length===0 ? '<span class="vagas-livre">'+maxVagas+' vagas livres</span>' : '<span class="vagas">'+rest+' vagas livres - '+lista.join(' / ')+'</span> <span style="font-size:10px;color:#999">('+lista.length+'/'+maxVagas+')</span>';
-if(rest>0) livres+='<div class="slot"><span><b style="font-size:17px">'+h.label+'</b><br>'+sub+'</span><button class="btn-verde" onclick="ocupar(\''+hr+'\')">+ Entrar tamb\u00e9m</button></div>';
+if(rest>0) livres+='<div class="slot"><span><b style="font-size:17px">'+h.label+'</b><br>'+sub+'</span><button class="btn-verde" onclick="ocupar(\''+id+'\')">+ Entrar tamb\u00e9m</button></div>';
 else cheios+='<div style="padding:8px;border-bottom:1px solid #eee"><b>'+h.label+'</b> - <span style="color:#e53935;font-weight:bold">CHEIO - 0 vagas livres</span> - '+lista.join(' / ')+'</div>';
 });
 document.getElementById('livres').innerHTML=livres||'Todos cheios!';
@@ -162,40 +180,41 @@ document.getElementById('status').textContent=total+' pessoas inscritas - Conect
 if(isAdmin){
 let a='';
 horarios.forEach(h=>{
-  let l=expandirLista(dados[h.key]||[]);
+  let l=expandirLista(dados[h.id]||[]);
   let rest = maxVagas - l.length;
   let texto = l.length===0 ? 'Livre - '+maxVagas+' vagas' : rest+' livres - '+l.join(' / ')+' ('+l.length+'/'+maxVagas+')';
-  a+='<div class="admin-linha"><div class="info"><b>'+h.label+'</b><span class="nomes">'+texto+'</span></div><div class="admin-botoes"><button class="btn-limpar" onclick="limparHorario(\''+h.key+'\')">Limpar</button><button class="btn-editar" onclick="editarHorario(\''+h.key+'\')">Editar</button></div></div>';
+  a+='<div class="admin-linha"><div class="info"><b>'+h.label+'</b><span class="nomes">'+texto+'</span></div><div class="admin-botoes"><button class="btn-limpar" onclick="limparHorario(\''+h.id+'\')">Limpar</button><button class="btn-editar" onclick="editarHorario(\''+h.id+'\')">Editar</button></div></div>';
 });
 document.getElementById('listaAdmin').innerHTML=a||'Nenhuma inscricao.';
-let d=''; horarios.forEach(h=>{let off=desativados.includes(h.key); d+='<div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #eee"><span>'+h.label+(off?' (DESATIVADO)':'')+'</span><button onclick="toggleHorario(\''+h.key+'\')" style="padding:4px 8px;border-radius:8px;border:none;background:'+(off?'#25D366':'#e53935')+';color:#fff;font-weight:bold">'+(off?'ATIVAR':'DESATIVAR')+'</button></div>';});
+let d=''; horarios.forEach(h=>{let off=desativados.includes(h.id); d+='<div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #eee"><span>'+h.label+(off?' (DESATIVADO)':'')+'</span><button onclick="toggleHorario(\''+h.id+'\')" style="padding:4px 8px;border-radius:8px;border:none;background:'+(off?'#25D366':'#e53935')+';color:#fff;font-weight:bold">'+(off?'ATIVAR':'DESATIVAR')+'</button></div>';});
 document.getElementById('listaDesativar').innerHTML=d;
 }
 }
-async function ocupar(hr){
+async function ocupar(id){
 let nomesDigitados=quebrarNomes(document.getElementById('nome').value);
 if(nomesDigitados.length===0){alert('Digite seu nome primeiro!');document.getElementById('nome').focus();return;}
 if(!dados) dados={};
-if(!dados[hr]) dados[hr]=[];
-let listaAtual=expandirLista(dados[hr]);
+if(!dados[id]) dados[id]=[];
+let listaAtual=expandirLista(dados[id]);
 for(let nn of nomesDigitados){ if(listaAtual.includes(nn)){alert(nn+' ja esta nesse horario!');return;} }
 if(listaAtual.length + nomesDigitados.length > maxVagas){alert('Só tem '+(maxVagas-listaAtual.length)+' vagas livres nesse horário!');return;}
 document.getElementById('status').textContent='Salvando na planilha...';
+let label=labelDeId(id);
 try{
-  for(let nn of nomesDigitados){ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({horario:hr,nome:nn})}); }
-  alert(' '+nomesDigitados.join(' / ')+', voce reservou '+hr+'! Deus te abencoe!');
+  for(let nn of nomesDigitados){ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({horario:label,nome:nn})}); }
+  alert(' '+nomesDigitados.join(' / ')+', voce reservou '+label+'! Deus te abencoe!');
   carregarDaPlanilha();
 }catch(e){ alert('Erro ao salvar na planilha, tente de novo'); }
 }
-async function limparHorario(hr){if(confirm('Limpar '+hr+' na planilha?')){ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'limparHorario',horario:hr})}); carregarDaPlanilha(); }}
-async function editarHorario(hr){
-  let atual = expandirLista(dados[hr]||[]).join(' / ');
-  let novo = prompt('Editar '+hr+' - digite os nomes separados por / :', atual);
+async function limparHorario(id){if(confirm('Limpar '+labelDeId(id)+' na planilha?')){ await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'limparHorario',horario:labelDeId(id)})}); carregarDaPlanilha(); }}
+async function editarHorario(id){
+  let atual = expandirLista(dados[id]||[]).join(' / ');
+  let novo = prompt('Editar '+labelDeId(id)+' - digite os nomes separados por / :', atual);
   if(novo===null) return;
-  await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'limparHorario',horario:hr})});
+  await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({acao:'limparHorario',horario:labelDeId(id)})});
   let nomes = quebrarNomes(novo);
   for(let n of nomes){
-    await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({horario:hr,nome:n})});
+    await fetch(URL_PLANILHA,{method:'POST',body:JSON.stringify({horario:labelDeId(id),nome:n})});
   }
   carregarDaPlanilha();
 }
@@ -206,19 +225,21 @@ function salvarVagas(){let v=parseInt(document.getElementById('inputVagas').valu
 function salvarTempo(){let t=parseInt(document.getElementById('tempoRefresh').value); if(t>=3){tempoRefresh=t;salvarCfg();render();alert('Tempo salvo!');} }
 function escolherCor(c){document.getElementById('corFundo').value=c; corFundo=c; salvarCfg(); render();}
 function salvarCorFundo(){corFundo=document.getElementById('corFundo').value; salvarCfg(); render(); alert('Cor salva!');}
-function toggleHorario(hr){if(desativados.includes(hr)) desativados=desativados.filter(x=>x!==hr); else desativados.push(hr); salvarCfg(); render();}
+function toggleHorario(id){if(desativados.includes(id)) desativados=desativados.filter(x=>x!==id); else desativados.push(id); salvarCfg(); render();}
 function compartilhar(){
   let t = "🙏 *24H DE ORAÇÃO - LARANJEIRAS* 🙏\nSexta 17h até Sábado 17h\n--------------------------------\n📅 *SEXTA-FEIRA*\n";
   horarios.slice(0,8).forEach(h=>{
-    let l = expandirLista((dados||{})[h.key]||[]);
-    if(l.length===0) t += "✅ "+h.label+" - Livre\n";
+    let l = expandirLista((dados||{})[h.id]||[]);
+    if(desativados.includes(h.id)) t += "🔒 "+h.label+" - Desativado\n";
+    else if(l.length===0) t += "✅ "+h.label+" - Livre\n";
     else if(l.length>=maxVagas) t += "🔒 "+h.label+" - "+l.join(" / ")+" \n";
     else t += "✅ "+h.label+" - "+l.join(" / ")+" ("+l.length+"/"+maxVagas+")\n";
   });
   t += "--------------------------------\n📅 *SÁBADO*\n";
   horarios.slice(8).forEach(h=>{
-    let l = expandirLista((dados||{})[h.key]||[]);
-    if(h.key==='17h' && l.length===0) t += "🔒 Sábado 17h - Encerramento \n";
+    let l = expandirLista((dados||{})[h.id]||[]);
+    if(desativados.includes(h.id)) t += "🔒 "+h.label+" - Desativado\n";
+    else if(h.id==='sab-17h' && l.length===0) t += "🔒 Sábado 17h - Encerramento \n";
     else if(l.length===0) t += "✅ "+h.label+" - Livre\n";
     else if(l.length>=maxVagas) t += "🔒 "+h.label+" - "+l.join(" / ")+" \n";
     else t += "✅ "+h.label+" - "+l.join(" / ")+" ("+l.length+"/"+maxVagas+")\n";
@@ -227,7 +248,7 @@ function compartilhar(){
   t += "\n\n👉 Escolha seu horário aqui:\n"+LINK_OFICIAL;
   window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
 }
-function alternarModoEscuro(){document.body.classList.toggle('modo-escuro');let e=document.body.classList.contains('modo-escuro');document.getElementById('btnModo').textContent=e?'Ativar Modo Claro':'Ativar Modo Escuro';localStorage.setItem('modoEscuro',e?'1':'0');}
+function alternarModoEscuro(){document.body.classList.toggle('modo-escuro');let e=document.body.classList.contains('modo-escuro');document.getElementById('btnModo').textContent=e?'Ativar Modo Claro':'Ativar Modo Escuro';localStorage.setItem('modoEscuro',e?'1':'0'); if(!e) document.body.style.background=corFundo;}
 if(localStorage.getItem('modoEscuro')==='1'){document.body.classList.add('modo-escuro');document.getElementById('btnModo').textContent='Ativar Modo Claro';}
 function alternarNeve(){neveLigada=!neveLigada;salvarCfg();render();iniciarNeve();}
 function iniciarNeve(){let c=document.getElementById('neveCanvas'); if(!neveLigada){c.style.display='none';return;} c.style.display='block'; c.width=innerWidth; c.height=innerHeight; let ctx=c.getContext('2d'); flocos=[]; for(let i=0;i<80;i++) flocos.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*3+1,s:Math.random()*1+0.5});

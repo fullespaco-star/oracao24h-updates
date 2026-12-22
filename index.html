@@ -3,12 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>24 Horas de Oração - Laranjeiras</title>
+<title>24 Horas de Ora莽茫o - Laranjeiras</title>
 <style>
 *{box-sizing:border-box}body{font-family:Arial;background:#f0f2f5;margin:0;padding:12px;color:#222}
 .card{background:#fff;border-radius:15px;padding:16px;max-width:450px;margin:auto;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-h1{text-align:center;color:#1a5c2a;font-size:22px;margin:10px 0}
-h2{color:#1a5c2a;font-size:18px;margin:20px 0 8px}
+.logo-topo{background:#fff;border:1px solid #eee;border-radius:15px;padding:16px 10px;text-align:center;margin-bottom:12px}
+.logo-topo .igreja{color:#333;font-size:13px;letter-spacing:4px;font-weight:bold}
+.logo-topo .reobote{color:#333;font-size:36px;font-weight:900;font-family:Georgia,serif;line-height:1.1}
+.logo-topo .lugares{color:#999;font-size:13px;letter-spacing:3px}
+.logo-img{max-width:100%;border-radius:12px;margin:0 auto 8px;display:block}
+.btn-verde-app{background:#25D366;color:#fff;border:none;width:100%;padding:14px;border-radius:25px;font-weight:bold;font-size:16px;margin:10px 0;cursor:pointer}
+.resumo{display:flex;gap:8px;margin:12px 0}.resumo div{flex:1;background:#f8f9fa;border-radius:12px;padding:10px;text-align:center}
+.resumo b{font-size:20px;display:block}.resumo span{font-size:11px;color:#666}
+.abas{display:flex;gap:8px;margin:12px 0}.abas button{flex:1;padding:12px;border-radius:12px;border:1px solid #ddd;background:#fff;font-weight:bold;cursor:pointer}
+.abas button.ativa{background:#1a5c2a;color:#fff}
 .secao-dia{background:#1a5c2a;color:#fff;padding:10px 12px;border-radius:10px;font-size:16px;font-weight:bold;margin:18px 0 8px;text-align:center}
 .secao-dia.sabado{background:#1565c0}
 .slot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid #eee;border-radius:10px;margin:6px 0;background:#fff}
@@ -16,7 +24,7 @@ h2{color:#1a5c2a;font-size:18px;margin:20px 0 8px}
 .vagas{font-size:12px;color:#ff9800;font-weight:bold;line-height:1.4;display:block;margin-top:2px}
 .vagas-livre{font-size:12px;color:#888;font-weight:bold;display:block;margin-top:2px}
 .vagas-cheio{font-size:12px;color:#e53935;font-weight:bold}
-.btn-verde{background:#25D366;color:#fff;border:none;padding:10px 12px;border-radius:20px;font-weight:bold;white-space:nowrap;flex-shrink:0;cursor:pointer}
+.btn-verde{background:#25D366;color:#fff;border:none;padding:10px 12px;border-radius:20px;font-weight:bold;white-space:nowrap;cursor:pointer}
 input{width:100%;padding:14px;border-radius:12px;border:2px solid #25D366;font-size:16px;margin:10px 0;background:#fff;color:#222}
 textarea{box-sizing:border-box}
 .pedidos{background:#fff8e1;padding:12px;border-radius:10px;font-size:14px;line-height:1.6;color:#333}
@@ -26,606 +34,295 @@ textarea{box-sizing:border-box}
 .admin-box b{color:#7a3b00}
 .btn-perigo{background:#e53935;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px}
 .rodape{text-align:center;font-size:12px;color:#555;margin-top:15px;border-top:1px solid #eee;padding-top:10px}
-.rodape b{color:#1a5c2a}
-.rodape a{color:#25D366;font-weight:bold;text-decoration:none}
+.rodape b{color:#1a5c2a}.rodape a{color:#25D366;font-weight:bold;text-decoration:none}
 .config-box{background:#fff;border:1px solid #ffcc80;border-radius:10px;padding:10px;margin-top:10px}
-.config-box b{color:#333}
-.config-box span{color:#666}
+.config-box b{color:#333}.config-box span{color:#666}
 .config-box input{padding:10px;margin:5px 0;border:1.5px solid #ddd!important;background:#fff!important;color:#222!important}
 .btn-laranja{background:#ff9800;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:bold;width:100%;cursor:pointer}
-.logo-texto{background:#111;border:1px solid #111;border-radius:15px;padding:16px 10px;text-align:center;margin-bottom:12px}
-.logo-texto .igreja{color:#fff;font-size:13px;letter-spacing:4px;font-weight:bold}
-.logo-texto .reobote{color:#fff;font-size:36px;font-weight:900;font-family:Georgia,serif;line-height:1.1}
-.logo-texto .lugares{color:#fff;font-size:13px;letter-spacing:3px}
-.logo-img{max-width:100%;border-radius:12px;margin:0 auto 8px;display:block;margin-left:auto!important;margin-right:auto!important;background:#111;padding:10px}
-#cabecalhoTopo{text-align:center!important}
-#logoTopo{margin-left:auto!important;margin-right:auto!important;display:block}
-#neveCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none}
-#fundoModal,#fundoModalAdmin{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:10000;align-items:center;justify-content:center;padding:16px}
-#caixaModal,#caixaModalAdmin{background:#fff;border-radius:18px;padding:20px;width:100%;max-width:380px;text-align:center}
+#fundoModal,#fundoModalAdmin,#fundoModalAviso{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:10000;align-items:center;justify-content:center;padding:16px}
+#caixaModal,#caixaModalAdmin,#caixaModalAviso{background:#fff;border-radius:18px;padding:20px;width:100%;max-width:380px;text-align:center}
 .btn-confirmar{background:#25D366;color:#fff;border:none;width:100%;padding:15px;border-radius:12px;font-size:17px;font-weight:bold}
 .btn-cancelar{background:#fff;border:1px solid #ccc;width:100%;padding:12px;border-radius:12px;margin-top:8px}
 .btn-modo{background:#222;color:#fff;border:none;width:100%;padding:12px;border-radius:12px;margin-top:8px;font-weight:bold}
 .titulo-piscando{animation:piscar 6.5s ease-in-out infinite}@keyframes piscar{0%,100%{opacity:1}50%{opacity:.35}}
 .cores{display:flex;gap:6px;margin:8px 0}.cores button{flex:1;height:32px;border-radius:8px;border:2px solid #ccc;cursor:pointer}
 .linha-toggle{display:flex;justify-content:space-between;align-items:center;background:#fff8e1;border:1px solid #ffcc80;border-radius:10px;padding:8px 10px;margin:6px 0}
-.linha-toggle b{font-size:13px;color:#333}
-.linha-toggle input{width:auto!important;transform:scale(1.4);margin:0!important}
-#previewLogo{max-width:280px;border-radius:10px;display:none;margin:8px auto;background:#111;padding:8px}
-.senha-box{position:relative;display:flex;align-items:center}
-.senha-box input{padding-right:52px}
+.linha-toggle b{font-size:13px;color:#333}.linha-toggle input{width:auto!important;transform:scale(1.4);margin:0!important}
+#previewLogo{max-width:280px;border-radius:10px;display:none;margin:8px auto}
+.senha-box{position:relative;display:flex;align-items:center}.senha-box input{padding-right:52px}
 .btn-olho{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:#f0f0f0;border:1px solid #ccc;border-radius:10px;padding:8px 10px;font-size:18px;cursor:pointer;line-height:1}
 body.modo-escuro{background:#121212!important;color:#eee}
-.modo-escuro .card{background:#1e1e1e;color:#eee;box-shadow:none}
-.modo-escuro h1,.modo-escuro h2,.modo-escuro .rodape b{color:#7ddb8a}
-.modo-escuro .slot{background:#1e1e1e;border-color:#333}
-.modo-escuro .slot b{color:#fff}
-.modo-escuro .vagas{color:#ffb74d}
-.modo-escuro .vagas-livre{color:#aaa}
-.modo-escuro .vagas-cheio{color:#ff8a80}
-.modo-escuro .pedidos{background:#2a2a1a;color:#eee}
-.modo-escuro #preenchidos{background:#222!important;color:#eee}
-.modo-escuro .logo-texto{background:#111;border-color:#111}
-.modo-escuro .logo-texto div{color:#fff!important}
-.modo-escuro .admin-box{background:#2b1d00!important;border-color:#ff9800!important}
-.modo-escuro .admin-box b{color:#ffcc80!important}
-.modo-escuro .admin-box span,.modo-escuro .admin-box p{color:#eee!important}
-.modo-escuro .config-box{background:#1e1e1e!important;border-color:#444!important}
-.modo-escuro .config-box b{color:#fff!important}
-.modo-escuro .config-box span,.modo-escuro .config-box p{color:#ccc!important}
-.modo-escuro .config-box input{background:#2a2a2a!important;color:#fff!important;border-color:#555!important}
-.modo-escuro .config-box textarea{background:#2a2a2a!important;color:#fff!important;border-color:#555!important}
-.modo-escuro .btn-cinza{background:#333!important;color:#fff!important;border-color:#555!important}
-.modo-escuro .btn-modo{background:#fff;color:#222}
-.modo-escuro .linha-toggle{background:#2a2a2a!important;border-color:#555!important}
-.modo-escuro .linha-toggle b{color:#fff!important}
-.modo-escuro #caixaModal,.modo-escuro #caixaModalAdmin{background:#222!important;color:#fff}
-.modo-escuro #caixaModal h3{color:#7ddb8a!important}
-.modo-escuro #nomeModal{background:#333!important;color:#fff!important;border-color:#555!important}
-.modo-escuro .btn-cancelar{background:#333!important;color:#fff!important;border-color:#555!important}
-.modo-escuro .rodape{color:#aaa!important}
-.modo-escuro .secao-dia{background:#2e7d32!important}
-.modo-escuro .secao-dia.sabado{background:#1565c0!important}
-.modo-escuro .btn-olho{background:#444!important;color:#fff!important;border-color:#666!important}
-.modo-escuro .senha-box input{background:#2a2a2a!important;color:#fff!important}
+.modo-escuro .card{background:#1e1e1e;color:#eee}.modo-escuro .slot{background:#1e1e1e;border-color:#333}.modo-escuro .slot b{color:#fff}
+.modo-escuro .pedidos{background:#2a2a1a;color:#eee}.modo-escuro .logo-topo{background:#222;border-color:#333}.modo-escuro .logo-topo div{color:#fff!important}
+.modo-escuro .admin-box{background:#2b1d00!important}.modo-escuro .config-box{background:#1e1e1e!important;border-color:#444!important}
+.modo-escuro .btn-cinza{background:#333!important;color:#fff!important}.modo-escuro .btn-modo{background:#fff;color:#222}
+.modo-escuro #caixaModal,.modo-escuro #caixaModalAdmin,.modo-escuro #caixaModalAviso{background:#222!important;color:#fff}
+#neveCanvas,#oracaoCanvas,#fogosCanvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;display:none;max-width:none;max-height:none}#neveCanvas{z-index:9999}#oracaoCanvas{z-index:9998}#fogosCanvas{z-index:10001}
 </style>
+
+<style>
+:root{color-scheme:light}
+body{padding:clamp(10px,3vw,22px);background:linear-gradient(145deg,#edf4ef,#e8eef7);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.card{max-width:520px;padding:clamp(15px,4vw,22px);border-radius:22px;box-shadow:0 12px 38px rgba(20,45,30,.10)}
+.logo-topo{border-radius:18px;padding:20px 12px;border-color:#e5eee7}
+.btn-verde-app,.btn-share,.btn-verde,.btn-confirmar{background:linear-gradient(135deg,#20bd62,#168c4c)}
+.btn-verde-app,.btn-share{box-shadow:0 5px 14px rgba(37,211,102,.18)}
+.resumo div{background:#f2f7f3;border:1px solid #e5eee7;border-radius:15px;padding:13px 8px}
+.resumo b{font-size:23px;color:#1a5c2a}
+.abas button{border-radius:14px;padding:13px;border-color:#e3e8e4}
+.abas button.ativa{background:#1a5c2a;border-color:#1a5c2a}
+.slot{border-radius:15px;border-color:#e8eee9;padding:13px;box-shadow:0 2px 7px rgba(0,0,0,.025)}
+.slot b{font-size:16px}
+.btn-verde{padding:11px 13px}
+input,textarea{border-radius:13px!important}
+input:focus,textarea:focus{outline:2px solid rgba(37,211,102,.2);border-color:#168c4c!important}
+.config-box{border-radius:14px;padding:13px}
+.admin-box{border-radius:16px}
+#caixaModal,#caixaModalAdmin,#caixaModalAviso{border-radius:22px;box-shadow:0 18px 55px rgba(0,0,0,.22)}
+button{transition:transform .12s ease,filter .12s ease}
+button:active{transform:scale(.98);filter:brightness(.96)}
+.rodape{padding-bottom:8px}
+.modo-escuro{background:#101713!important;color:#edf4ef}
+.modo-escuro .card{background:#1b2420;color:#edf4ef;box-shadow:0 12px 38px rgba(0,0,0,.28)}
+.modo-escuro .resumo div{background:#25332b;border-color:#35473b}
+.modo-escuro .resumo b{color:#8be0a9}
+.modo-escuro .abas button{background:#26332c;border-color:#3b4b40;color:#eee}
+.modo-escuro .abas button.ativa{background:#1a7540}
+.modo-escuro .slot{background:#202c25;border-color:#35473b}
+.modo-escuro .slot b{color:#fff}
+.modo-escuro input,.modo-escuro textarea{background:#202c25!important;color:#fff!important;border-color:#496252!important}
+.modo-escuro .config-box{background:#202c25!important;border-color:#425447!important}
+.modo-escuro .config-box b,.modo-escuro .linha-toggle b{color:#f2f6f3}
+.modo-escuro .linha-toggle{background:#2b3525;border-color:#5b5638}
+.modo-escuro #preenchidos{background:#202c25!important}
+@media(max-width:380px){.slot{align-items:flex-start;flex-direction:column}.slot .btn-verde{width:100%}.logo-topo .reobote{font-size:31px}.resumo{gap:5px}}
+</style>
+
 </head>
 <body>
 <canvas id="neveCanvas"></canvas>
+<canvas id="oracaoCanvas"></canvas>
+<canvas id="fogosCanvas"></canvas>
 <div class="card">
-<div class="logo-texto" id="cabecalhoTopo">
+<div class="logo-topo" id="cabecalhoTopo">
 <img id="logoTopo" class="logo-img" style="display:none">
+<div style="color:#25D366;font-size:22px">馃檹</div>
 <div class="igreja" id="txtIgreja">IGREJA BATISTA</div>
 <div class="reobote" id="txtNome">REOBOTE</div>
 <div class="lugares" id="txtSub">LUGARES AMPLOS</div>
 </div>
-<h1 class="titulo-piscando">🙏 24 HORAS DE ORAÇÃO</h1>
-<p style="text-align:center">Sexta 17h até Sábado 17h<br><b>Bairro Laranjeiras</b><br><span id="textoVagasTopo" style="font-size:12px;color:#666"></span><br><span id="status" style="font-size:12px;color:orange">Carregando da planilha...</span></p>
-<p style="text-align:center;font-size:14px;color:#555">👇 Escolha o horário e digite seu nome:</p>
-<div class="secao-dia">📅 SEXTA-FEIRA</div>
-<div id="livresSex"></div>
-<div class="secao-dia sabado">📅 SÁBADO</div>
-<div id="livresSab"></div>
-<h2>🔒 Horários CHEIOS / Ocupados</h2>
-<div id="preenchidos" style="background:#f5f5f5;padding:10px;border-radius:10px;font-size:13px">Nenhum horário cheio ainda.</div>
-<div class="pedidos" id="caixaPedidos" style="margin-top:15px"><b>Pedidos de Oração:</b><br>1) Irmãos enfermos<br>2) Ministérios<br>3) Financeiro<br>4) Empregos<br>5) Espiritual / abatimento<br>6) Bairro Laranjeiras - libertação<br>7) Evangelizados</div>
-<button class="btn-share" onclick="compartilhar()">📨 COMPARTILHAR NO WHATSAPP</button>
-<button class="btn-modo" id="btnModo" onclick="alternarModo()">🌙 Ativar Modo Escuro</button>
-<button class="btn-cinza" onclick="carregar()">🔄 TENTAR DE NOVO</button>
+<h1 class="titulo-piscando" style="text-align:center;color:#1a5c2a;font-size:22px;margin:10px 0">馃檹 24 HORAS DE ORA脟脙O</h1>
+<button class="btn-verde-app">馃檹 24H DE ORA脟脙O</button>
+<p style="text-align:center">Sexta 17h at茅 S谩bado 17h<br><b>Bairro Laranjeiras</b><br><span id="textoVagasTopo" style="font-size:12px;color:#666"></span><br><span id="status" style="font-size:12px;color:orange">Carregando da planilha...</span></p>
+
+<div class="resumo">
+<div><b id="resTotal">0</b><span>Hor谩rios</span></div>
+<div><b id="resLivres">0</b><span>Livres</span></div>
+<div><b id="resInscritos">0</b><span>Inscritos</span></div>
+</div>
+
+<div class="abas">
+<button id="abaSex" class="ativa" onclick="mostrarDia('sex')">馃搮 SEXTA</button>
+<button id="abaSab" onclick="mostrarDia('sab')">馃搮 S脕BADO</button>
+</div>
+
+<p style="text-align:center;font-size:14px;color:#555">馃憞 Escolha o hor谩rio e digite seu nome:</p>
+<div id="boxSex"><div class="secao-dia">馃搮 SEXTA-FEIRA</div><div id="livresSex"></div></div>
+<div id="boxSab" style="display:none"><div class="secao-dia sabado">馃搮 S脕BADO</div><div id="livresSab"></div></div>
+
+<h2>馃敀 Hor谩rios CHEIOS / Ocupados</h2>
+<div id="preenchidos" style="background:#f5f5f5;padding:10px;border-radius:10px;font-size:13px">Nenhum hor谩rio cheio ainda.</div>
+
+<div class="pedidos" id="caixaPedidos" style="margin-top:15px"><b>Pedidos de Ora莽茫o:</b><br>1) Irm茫os enfermos<br>2) Minist茅rios<br>3) Financeiro<br>4) Empregos<br>5) Espiritual / abatimento<br>6) Bairro Laranjeiras - liberta莽茫o<br>7) Evangelizados</div>
+
+<button class="btn-share" onclick="compartilhar()">馃摬 COMPARTILHAR NO WHATSAPP</button>
+<button class="btn-modo" id="btnModo" onclick="alternarModo()">馃寵 Ativar Modo Escuro</button>
+<button class="btn-cinza" onclick="carregar()">馃攧 TENTAR DE NOVO</button>
+
 <div id="painelAdmin" class="admin-box">
-<b>🔒 PAINEL DO ADMINISTRADOR</b>
-<div class="config-box"><b>🖼️ EDITAR CABEÇALHO / LOGOTIPO</b><br><span style="font-size:12px">Vale para todos!</span>
-<div class="linha-toggle"><b>👁️ Mostrar texto de cima</b><input id="chkIgreja" type="checkbox" checked></div>
+<b>馃攼 PAINEL DO ADMINISTRADOR</b>
+<div class="config-box"><b>馃柤锔� EDITAR CABE脟ALHO / LOGOTIPO</b><br><span style="font-size:12px">Vale para todos!</span>
+<div class="linha-toggle"><b>馃憗锔� Mostrar texto de cima</b><input id="chkIgreja" type="checkbox" checked></div>
 <label style="font-size:12px;font-weight:bold">Texto de cima:</label><input id="cfgIgreja" value="IGREJA BATISTA">
-<div class="linha-toggle"><b>👁️ Mostrar nome grande</b><input id="chkNome" type="checkbox" checked></div>
+<div class="linha-toggle"><b>馃憗锔� Mostrar nome grande</b><input id="chkNome" type="checkbox" checked></div>
 <label style="font-size:12px;font-weight:bold">Nome grande:</label><input id="cfgNome" value="REOBOTE">
-<div class="linha-toggle"><b>👁️ Mostrar texto de baixo</b><input id="chkSub" type="checkbox" checked></div>
+<div class="linha-toggle"><b>馃憗锔� Mostrar texto de baixo</b><input id="chkSub" type="checkbox" checked></div>
 <label style="font-size:12px;font-weight:bold">Texto de baixo:</label><input id="cfgSub" value="LUGARES AMPLOS">
-<div class="linha-toggle"><b>👁️ Mostrar logotipo</b><input id="chkLogo" type="checkbox" checked></div>
+<div class="linha-toggle"><b>馃憗锔� Mostrar logotipo</b><input id="chkLogo" type="checkbox" checked></div>
 <label style="font-size:12px;font-weight:bold">Link do logotipo:</label><input id="cfgLogoUrl" value="https://drive.google.com/thumbnail?id=1GU3s_0tdJJ6qgOdWTCngQUYiVsjCg1yW&sz=w1000">
 <span style="font-size:12px">Ou envie foto:</span><input id="cfgLogoFile" type="file" accept="image/*" onchange="prepararLogo(this)"><img id="previewLogo">
-<b style="font-size:13px">📐 TAMANHO DO LOGO: <span id="txtTamanhoLogo">180px</span></b>
+<b style="font-size:13px">馃搹 TAMANHO DO LOGO: <span id="txtTamanhoLogo">180px</span></b>
 <input id="rangeLogo" type="range" min="80" max="350" step="10" value="180" oninput="definirTamanhoLogo(this.value)">
-<div style="display:flex;gap:6px"><button class="btn-cinza" style="margin:0" onclick="definirTamanhoLogo(120)">Pequeno</button><button class="btn-cinza" style="margin:0" onclick="definirTamanhoLogo(180)">Médio</button><button class="btn-cinza" style="margin:0" onclick="definirTamanhoLogo(280)">Grande</button></div>
 <p id="cabecalhoStatus" style="font-size:12px;text-align:center"></p>
-<button class="btn-laranja" onclick="salvarCabecalho()">💾 SALVAR CABEÇALHO</button>
-<button class="btn-cinza" onclick="removerLogo()">🗑️ Remover logo e voltar original</button></div>
-<div class="config-box"><b>👥 CONTROLE DE VAGAS POR HORÁRIO</b><br><input id="inputVagas" type="number" min="1" max="20" value="5"><button class="btn-laranja" onclick="salvarVagas()">💾 SALVAR VAGAS</button><p id="vagasAtualInfo" style="font-size:12px;text-align:center"></p></div>
-<div class="config-box"><b>🙏 EDITAR PEDIDOS DE ORAÇÃO</b><br><span style="font-size:12px">Um pedido por linha. Vale para todos!</span><textarea id="cfgPedidos" rows="7" style="width:100%;padding:10px;border-radius:10px;border:1.5px solid #ddd;margin:8px 0;font-size:14px;font-family:Arial">1) Irmãos enfermos
-2) Ministérios
+<button class="btn-laranja" onclick="salvarCabecalho()">馃捑 SALVAR CABE脟ALHO</button>
+<button class="btn-cinza" onclick="removerLogo()">馃棏锔� Remover logo e voltar original</button></div>
+
+<div class="config-box"><b>馃懃 CONTROLE DE VAGAS POR HOR脕RIO</b><br><input id="inputVagas" type="number" min="1" max="20" value="5"><button class="btn-laranja" onclick="salvarVagas()">馃捑 SALVAR VAGAS</button><p id="vagasAtualInfo" style="font-size:12px;text-align:center"></p></div>
+
+<div class="config-box"><b>馃檹 EDITAR PEDIDOS DE ORA脟脙O</b><br><span style="font-size:12px">Um pedido por linha. Vale para todos!</span><textarea id="cfgPedidos" rows="7" style="width:100%;padding:10px;border-radius:10px;border:1.5px solid #ddd;margin:8px 0;font-size:14px;font-family:Arial">1) Irm茫os enfermos
+2) Minist茅rios
 3) Financeiro
 4) Empregos
 5) Espiritual / abatimento
-6) Bairro Laranjeiras - libertação
-7) Evangelizados</textarea><button class="btn-laranja" onclick="salvarPedidos()">💾 SALVAR PEDIDOS</button><p id="pedidosStatus" style="font-size:12px;text-align:center"></p></div>
-<div class="config-box"><b>🔒 TROCAR SENHA DO ADMINISTRADOR</b><br><span style="font-size:12px">Vale para TODOS os celulares!</span><div class="senha-box"><input id="novaSenha" type="password" placeholder="Nova senha..."><button type="button" class="btn-olho" onclick="alternarSenha('novaSenha',this)">👁️</button></div><div class="senha-box"><input id="novaSenha2" type="password" placeholder="Repita a nova senha..."><button type="button" class="btn-olho" onclick="alternarSenha('novaSenha2',this)">👁️</button></div><button class="btn-laranja" onclick="trocarSenha()">🔒 SALVAR NOVA SENHA</button></div>
-<div class="config-box"><b>❄️ NEVE CAINDO - PARA TODOS</b><p id="neveStatus" style="font-size:12px;text-align:center"></p><button id="btnNeve" class="btn-laranja" onclick="alternarNeve()">❄️ LIGAR NEVE PARA TODOS</button></div>
-<div class="config-box"><b>🚫 ATIVAR / DESATIVAR HORÁRIO</b><div id="listaDesativar" style="font-size:12px;max-height:200px;overflow:auto"></div></div>
-<div class="config-box"><b>🎨 COR DE FUNDO DO APP</b><div class="cores"><button style="background:#f0f2f5" onclick="escolherCor('#f0f2f5')"></button><button style="background:#e3f2fd" onclick="escolherCor('#e3f2fd')"></button><button style="background:#e8f5e9" onclick="escolherCor('#e8f5e9')"></button><button style="background:#fff3e0" onclick="escolherCor('#fff3e0')"></button><button style="background:#fce4ec" onclick="escolherCor('#fce4ec')"></button><button style="background:#ede7f6" onclick="escolherCor('#ede7f6')"></button></div><input id="corFundo" type="color" value="#f0f2f5"><button class="btn-laranja" onclick="salvarCorFundo()">💾 SALVAR COR DE FUNDO</button></div>
-<div class="config-box"><b>⏰ CONFIGURAR ATUALIZAÇÃO</b><br><span style="font-size:12px">Tempo em segundos:</span><input id="tempoRefresh" type="number" min="3" max="300" value="50"><button class="btn-laranja" onclick="salvarTempo()">💾 SALVAR TEMPO</button></div>
+6) Bairro Laranjeiras - liberta莽茫o
+7) Evangelizados</textarea><button class="btn-laranja" onclick="salvarPedidos()">馃捑 SALVAR PEDIDOS</button><p id="pedidosStatus" style="font-size:12px;text-align:center"></p></div>
+
+<div class="config-box"><b>馃攼 TROCAR SENHA DO ADMINISTRADOR</b><br><span style="font-size:12px">Vale para TODOS os celulares!</span><div class="senha-box"><input id="novaSenha" type="password" placeholder="Nova senha..."><button type="button" class="btn-olho" onclick="alternarSenha('novaSenha',this)">馃憗锔�</button></div><div class="senha-box"><input id="novaSenha2" type="password" placeholder="Repita a nova senha..."><button type="button" class="btn-olho" onclick="alternarSenha('novaSenha2',this)">馃憗锔�</button></div><button class="btn-laranja" onclick="trocarSenha()">馃攼 SALVAR NOVA SENHA</button></div>
+
+<div class="config-box"><b>鉂勶笍 NEVE CAINDO - PARA TODOS</b><p id="neveStatus" style="font-size:12px;text-align:center"></p><button id="btnNeve" class="btn-laranja" onclick="alternarNeve()">鉂勶笍 LIGAR NEVE PARA TODOS</button></div>
+<div class="config-box"><b>馃檹 ORA脟脮ES CAINDO - PARA TODOS</b><p id="oracaoStatus" style="font-size:12px;text-align:center"></p><button id="btnOracao" class="btn-laranja" onclick="alternarOracao()">馃檹 LIGAR ORA脟脮ES PARA TODOS</button></div>
+<div class="config-box"><b>馃巻 FOGOS DE ARTIF脥CIO NA RESERVA - PARA TODOS</b><p id="fogosStatus" style="font-size:12px;text-align:center"></p><button id="btnFogos" class="btn-laranja" onclick="alternarFogos()">馃巻 DESATIVAR FOGOS PARA TODOS</button><span style="font-size:11px">Quando ativado, os fogos aparecem ap贸s uma reserva conclu铆da.</span></div>
+
+<div class="config-box"><b>馃毇 ATIVAR / DESATIVAR HOR脕RIO</b><div id="listaDesativar" style="font-size:12px;max-height:200px;overflow:auto"></div></div>
+
+<div class="config-box"><b>馃帹 COR DE FUNDO DO APP</b><div class="cores"><button style="background:#f0f2f5" onclick="escolherCor('#f0f2f5')"></button><button style="background:#e3f2fd" onclick="escolherCor('#e3f2fd')"></button><button style="background:#e8f5e9" onclick="escolherCor('#e8f5e9')"></button><button style="background:#fff3e0" onclick="escolherCor('#fff3e0')"></button><button style="background:#fce4ec" onclick="escolherCor('#fce4ec')"></button><button style="background:#ede7f6" onclick="escolherCor('#ede7f6')"></button></div><input id="corFundo" type="color" value="#f0f2f5"><button class="btn-laranja" onclick="salvarCorFundo()">馃捑 SALVAR COR DE FUNDO</button></div>
+
+<div class="config-box"><b>鈴憋笍 CONFIGURAR ATUALIZA脟脙O</b><br><span style="font-size:12px">Tempo em segundos:</span><input id="tempoRefresh" type="number" min="3" max="300" value="50"><button class="btn-laranja" onclick="salvarTempo()">馃捑 SALVAR TEMPO</button></div>
+
 <div style="margin-top:12px"><b>Lista de Inscritos - Editar / Limpar</b></div><div id="listaAdmin" style="font-size:13px"></div>
-<button class="btn-perigo" onclick="limparTudo()">🗑️ LIMPAR TODA A LISTA</button><button class="btn-cinza" onclick="sairAdmin()">Sair do modo Admin</button>
+<button class="btn-perigo" onclick="limparTudo()">馃棏锔� LIMPAR TODA A LISTA</button><button class="btn-cinza" onclick="sairAdmin()">Sair do modo Admin</button>
 </div>
+
 <p style="text-align:center;font-size:11px;color:#999;cursor:pointer" onclick="entrarAdmin()">Acesso do Administrador</p>
-<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a href=" https://wa.me/5515981292015?s=t" target="_blank">👉 Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Versão 1.0.57a</span></p>
+<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a href="https://wa.me/5515981292015?s=t" target="_self">馃憠 Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Vers茫o 1.0.58</span></p>
 </div>
-<div id="fundoModal" onclick="if(event.target===this)fecharModal()"><div id="caixaModal"><h3>🙏 Reservar horário</h3><p id="textoModal"></p><input id="nomeModal" placeholder="Digite seu nome..."><button class="btn-confirmar" onclick="confirmarReserva()">✅ Confirmar Reserva</button><button class="btn-cancelar" onclick="fecharModal()">Cancelar</button></div></div>
-<div id="fundoModalAdmin" onclick="if(event.target===this)fecharModalAdmin()"><div id="caixaModalAdmin"><h3>🔒 Admin</h3><div class="senha-box"><input id="senhaAdminInput" type="password" placeholder="Senha do Admin..."><button type="button" class="btn-olho" onclick="alternarSenha('senhaAdminInput',this)">👁️</button></div><button class="btn-confirmar" onclick="confirmarAdmin()" style="background:#ff9800">🔓 Entrar</button><button class="btn-cancelar" onclick="fecharModalAdmin()">Cancelar</button></div></div>
+
+<div id="fundoModal" onclick="if(event.target===this)fecharModal()"><div id="caixaModal"><h3>馃檹 Reservar hor谩rio</h3><p id="textoModal"></p><input id="nomeModal" placeholder="Digite seu nome..."><button class="btn-confirmar" onclick="confirmarReserva()">鉁� Confirmar Reserva</button><button class="btn-cancelar" onclick="fecharModal()">Cancelar</button></div></div>
+
+<div id="fundoModalAviso" onclick="if(event.target===this)fecharModalAviso()"><div id="caixaModalAviso"><h3>馃敂 Quer que eu te avise?</h3><p id="textoAviso">Quer que eu te avise quando for a sua hora?</p><button class="btn-confirmar" onclick="escolherAviso(15)">鈴� 15 min antes</button><button class="btn-confirmar" style="background:#ff9800;margin-top:8px" onclick="escolherAviso(30)">鈴� 30 min antes</button><button class="btn-confirmar" style="background:#1565c0;margin-top:8px" onclick="escolherAviso(60)">鈴� 1 hora antes</button><button class="btn-cancelar" onclick="fecharModalAviso()">N茫o, obrigado</button></div></div>
+
+<div id="fundoModalAdmin" onclick="if(event.target===this)fecharModalAdmin()"><div id="caixaModalAdmin"><h3>馃攼 Admin</h3><div class="senha-box"><input id="senhaAdminInput" type="password" placeholder="Senha do Admin..."><button type="button" class="btn-olho" onclick="alternarSenha('senhaAdminInput',this)">馃憗锔�</button></div><button class="btn-confirmar" onclick="confirmarAdmin()" style="background:#ff9800">馃敁 Entrar</button><button class="btn-cancelar" onclick="fecharModalAdmin()">Cancelar</button></div></div>
+
 <script>
 const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbw_ifgNFOQm6iA3NzUSyEIyPdjIvgaI8ijJHWng67Ip09yg64eq4Yo4c0lw2N6ytLPk/exec";
-let dados = {};
-let hrEscolhido = null;
-let isAdmin = false;
-let neveLigada = false;
-let flocos = [];
-let cfg = {};
+let dados = {}; let hrEscolhido = null; let isAdmin = false; let neveLigada = false; let oracaoLigada = false; let fogosHabilitados = true; let flocos = []; let emojisOracao = []; let cfg = {}; let frameNeve = 0; let frameOracao = 0; let retomadaEmCurso = false;
+// Cache local: restaura os efeitos imediatamente, mesmo se o Android recriar a tela ou estiver sem internet.
+try { const ec = JSON.parse(localStorage.getItem('reobote_efeitos') || '{}'); if(typeof ec.neve === 'boolean') neveLigada=ec.neve; if(typeof ec.oracao === 'boolean') oracaoLigada=ec.oracao; if(typeof ec.fogos === 'boolean') fogosHabilitados=ec.fogos; } catch(e) {}
+function salvarEstadoEfeitos(){ try{ localStorage.setItem('reobote_efeitos', JSON.stringify({neve:neveLigada, oracao:oracaoLigada, fogos:fogosHabilitados})); }catch(e){} }
 try { cfg = JSON.parse(localStorage.getItem('oracao_cfg') || '{}'); } catch(e) {}
-let maxVagas = cfg.vagas || 5;
-let tempoRefresh = cfg.tempo || 50;
-let corFundo = cfg.cor || '#f0f2f5';
-let desativados = cfg.desativados || [];
-let cabecalho = {
-  igreja: "IGREJA BATISTA",
-  nome: "REOBOTE",
-  sub: "LUGARES AMPLOS",
-  logo: "https://drive.google.com/thumbnail?id=1GU3s_0tdJJ6qgOdWTCngQUYiVsjCg1yW&sz=w1000",
-  mostrarIgreja: true,
-  mostrarNome: true,
-  mostrarSub: true,
-  mostrarLogo: true,
-  logoTamanho: 180
-};
-let logoTemp = "";
-let senhaHash = "3945371243";
+let maxVagas = cfg.vagas || 5; let tempoRefresh = cfg.tempo || 50; let corFundo = cfg.cor || '#f0f2f5'; let desativados = cfg.desativados || [];
+let cabecalho = { igreja:"IGREJA BATISTA", nome:"REOBOTE", sub:"LUGARES AMPLOS", logo:"https://drive.google.com/thumbnail?id=1GU3s_0tdJJ6qgOdWTCngQUYiVsjCg1yW&sz=w1000", mostrarIgreja:true, mostrarNome:true, mostrarSub:true, mostrarLogo:true, logoTamanho:180 };
+let logoTemp = ""; let senhaHash = "3945371243"; let ultimaReserva = null;
 let horarios = [
-  {key:'sex-17h',label:'Sexta 17h'},{key:'sex-18h',label:'Sexta 18h'},
-  {key:'sex-19h',label:'Sexta 19h'},{key:'sex-20h',label:'Sexta 20h'},
-  {key:'sex-21h',label:'Sexta 21h'},{key:'sex-22h',label:'Sexta 22h'},
-  {key:'sex-23h',label:'Sexta 23h'},{key:'sex-24h',label:'Sexta 24h'},
-  {key:'sab-01h',label:'Sábado 01h'},{key:'sab-02h',label:'Sábado 02h'},
-  {key:'sab-03h',label:'Sábado 03h'},{key:'sab-04h',label:'Sábado 04h'},
-  {key:'sab-05h',label:'Sábado 05h'},{key:'sab-06h',label:'Sábado 06h'},
-  {key:'sab-07h',label:'Sábado 07h'},{key:'sab-08h',label:'Sábado 08h'},
-  {key:'sab-09h',label:'Sábado 09h'},{key:'sab-10h',label:'Sábado 10h'},
-  {key:'sab-11h',label:'Sábado 11h'},{key:'sab-12h',label:'Sábado 12h'},
-  {key:'sab-13h',label:'Sábado 13h'},{key:'sab-14h',label:'Sábado 14h'},
-  {key:'sab-15h',label:'Sábado 15h'},{key:'sab-16h',label:'Sábado 16h'},
-  {key:'sab-17h',label:'Sábado 17h'}
+  {key:'sex-17h',label:'Sexta 17h'},{key:'sex-18h',label:'Sexta 18h'},{key:'sex-19h',label:'Sexta 19h'},{key:'sex-20h',label:'Sexta 20h'},
+  {key:'sex-21h',label:'Sexta 21h'},{key:'sex-22h',label:'Sexta 22h'},{key:'sex-23h',label:'Sexta 23h'},{key:'sex-24h',label:'Sexta 24h'},
+  {key:'sab-01h',label:'S谩bado 01h'},{key:'sab-02h',label:'S谩bado 02h'},{key:'sab-03h',label:'S谩bado 03h'},{key:'sab-04h',label:'S谩bado 04h'},
+  {key:'sab-05h',label:'S谩bado 05h'},{key:'sab-06h',label:'S谩bado 06h'},{key:'sab-07h',label:'S谩bado 07h'},{key:'sab-08h',label:'S谩bado 08h'},
+  {key:'sab-09h',label:'S谩bado 09h'},{key:'sab-10h',label:'S谩bado 10h'},{key:'sab-11h',label:'S谩bado 11h'},{key:'sab-12h',label:'S谩bado 12h'},
+  {key:'sab-13h',label:'S谩bado 13h'},{key:'sab-14h',label:'S谩bado 14h'},{key:'sab-15h',label:'S谩bado 15h'},{key:'sab-16h',label:'S谩bado 16h'},{key:'sab-17h',label:'S谩bado 17h'}
 ];
-function hashSenha(s){
-  let h = 5381;
-  for(let i=0;i<s.length;i++){ h = ((h*33)+s.charCodeAt(i))>>>0; }
-  return h;
-}
-function normalizar(k){
-  let s = String(k||"").trim().toLowerCase();
-  if(s.startsWith("sex-")||s.startsWith("sab-")) return s;
-  let dia = "sex-";
-  if(s.startsWith("sab")||s.startsWith("sá")||s.startsWith("sa")) dia = "sab-";
-  s = s.replace("sexta ","").replace("sábado ","").replace("sabado ","").replace("sexta","").replace("sábado","").replace("sabado","").replace(":00","").trim();
-  if(!s.endsWith("h")) s = s + "h";
-  if(s==="00h") s = "24h";
-  return dia + s;
-}
-function quebrarNomes(v){
-  return String(v||"").split("/").map(function(s){return s.trim()}).filter(Boolean);
-}
-function salvarCfg(){
-  try{ localStorage.setItem('oracao_cfg', JSON.stringify({vagas:maxVagas,tempo:tempoRefresh,cor:corFundo,desativados:desativados})); }catch(e){}
-}
-let pedidosTexto = "1) Irmãos enfermos\n2) Ministérios\n3) Financeiro\n4) Empregos\n5) Espiritual / abatimento\n6) Bairro Laranjeiras - libertação\n7) Evangelizados";
-function aplicarPedidos(){
-  let el = document.getElementById("caixaPedidos");
-  if(el) el.innerHTML = "<b>Pedidos de Oração:</b><br>" + pedidosTexto.split("\n").filter(function(s){return s.trim()}).join("<br>");
-  let inp = document.getElementById("cfgPedidos");
-  if(inp) inp.value = pedidosTexto;
-}
-async function salvarPedidos(){
-  pedidosTexto = document.getElementById("cfgPedidos").value.trim() || pedidosTexto;
-  try{ localStorage.setItem('oracao_pedidos', pedidosTexto); }catch(e){}
-  aplicarPedidos();
-  document.getElementById("pedidosStatus").textContent = "Salvando...";
-  try{
-    await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({acao:"pedidos", pedidos:pedidosTexto})});
-    document.getElementById("pedidosStatus").textContent = "Salvo! Vale pra todos";
-  }catch(e){
-    document.getElementById("pedidosStatus").textContent = "Salvo nesse celular";
-  }
-  alert("Pedidos salvos!");
-}
-async function carregarPedidos(){
-  try{
-    let s = localStorage.getItem('oracao_pedidos');
-    if(s) pedidosTexto = s;
-    aplicarPedidos();
-  }catch(e){ aplicarPedidos(); }
-  try{
-    let r = await fetch(URL_PLANILHA + "?pedidos=1&t=" + Date.now());
-    let j = await r.json();
-    if(j.pedidos){
-      pedidosTexto = j.pedidos;
-      try{ localStorage.setItem('oracao_pedidos', pedidosTexto); }catch(e){}
-      aplicarPedidos();
-    }
-  }catch(e){}
-}
-function alternarSenha(id, btn){
-  let el = document.getElementById(id);
-  if(!el) return;
-  if(el.type === "password"){ el.type = "text"; if(btn) btn.textContent = "🙈"; }
-  else { el.type = "password"; if(btn) btn.textContent = "👁️"; }
-}
-async function carregar(){
-  try{
-    let r = await fetch(URL_PLANILHA + "?t=" + Date.now());
-    let j = await r.json();
-    let lista = j.inscritos || j || [];
-    dados = {};
-    lista.forEach(function(it){
-      let k = normalizar(it.id || it.horario);
-      let ns = quebrarNomes(it.nome);
-      if(!k || !ns.length) return;
-      if(!dados[k]) dados[k] = [];
-      ns.forEach(function(n){ dados[k].push(n); });
-    });
-    document.getElementById("status").textContent = "Conectado - " + Object.values(dados).flat().length + " inscritos";
-    render();
-    verificarNeve();
-  }catch(e){
-    document.getElementById("status").textContent = "Mostrando horários livres - clique em TENTAR DE NOVO";
-    render();
-  }
-}
-function render(){
-  try{
-    document.body.style.background = corFundo;
-    document.getElementById("textoVagasTopo").textContent = "Cada horário tem " + maxVagas + " vagas - pode orar junto!";
-    document.getElementById("vagasAtualInfo").textContent = "Atual: " + maxVagas + " vagas por horário";
-    document.getElementById("neveStatus").textContent = neveLigada ? "Neve LIGADA" : "Neve DESLIGADA";
-    document.getElementById("btnNeve").textContent = neveLigada ? "DESLIGAR NEVE PARA TODOS" : "LIGAR NEVE PARA TODOS";
-    let livresSex = "";
-    let livresSab = "";
-    let cheios = "";
-    horarios.forEach(function(h){
-      if(desativados.includes(h.key)) return;
-      let l = dados[h.key] || [];
-      let rest = maxVagas - l.length;
-      let sub = "";
-      if(l.length === 0){ sub = '<span class="vagas-livre">' + maxVagas + ' vagas livres</span>'; }
-      else { sub = '<span class="vagas">' + rest + ' vagas livres - ' + l.join(' / ') + ' (' + l.length + '/' + maxVagas + ')</span>'; }
-      let html = '<div class="slot"><span><b>' + h.label + '</b>' + sub + '</span><button class="btn-verde" onclick="ocupar(\'' + h.key + '\',\'' + h.label + '\')">+ Entrar também</button></div>';
-      if(rest <= 0){
-        cheios += '<div style="padding:8px;border-bottom:1px solid #eee"><b>' + h.label + '</b> - <span class="vagas-cheio">CHEIO - 0 vagas livres</span> - ' + l.join(' / ') + '</div>';
-        return;
-      }
-      if(h.key.startsWith("sex-")) livresSex += html;
-      else livresSab += html;
-    });
-    document.getElementById("livresSex").innerHTML = livresSex || "Nenhum horário livre na sexta.";
-    document.getElementById("livresSab").innerHTML = livresSab || "Nenhum horário livre no sábado.";
-    document.getElementById("preenchidos").innerHTML = cheios || "Nenhum horário cheio ainda.";
-    if(isAdmin){
-      let a = "";
-      horarios.forEach(function(h){
-        let l = dados[h.key] || [];
-        a += '<div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #eee"><span><b>' + h.label + '</b><br><span style="font-size:11px">' + (l.length ? l.join(" / ") : "Livre") + '</span></span><span><button onclick="editarHorario(\'' + h.key + '\')" style="background:#ff9800;color:#fff;border:none;padding:5px 8px;border-radius:6px;font-weight:bold">Editar</button> <button onclick="limparHorario(\'' + h.key + '\')" style="background:#e53935;color:#fff;border:none;padding:5px 8px;border-radius:6px;font-weight:bold">Limpar</button></span></div>';
-      });
-      document.getElementById("listaAdmin").innerHTML = a;
-      let d = "";
-      horarios.forEach(function(h){
-        let off = desativados.includes(h.key);
-        d += '<div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #eee"><span>' + h.label + (off ? " (DESATIVADO)" : "") + '</span><button onclick="toggleHorario(\'' + h.key + '\')" style="padding:4px 8px;border:none;border-radius:8px;background:' + (off ? "#25D366" : "#e53935") + ';color:#fff;font-weight:bold">' + (off ? "ATIVAR" : "DESATIVAR") + '</button></div>';
-      });
-      document.getElementById("listaDesativar").innerHTML = d;
-    }
-  }catch(e){}
-}
-function aplicarCabecalho(){
-  try{
-    document.getElementById("txtIgreja").textContent = cabecalho.igreja;
-    document.getElementById("txtNome").textContent = cabecalho.nome;
-    document.getElementById("txtSub").textContent = cabecalho.sub;
-    let temLogo = cabecalho.logo && cabecalho.mostrarLogo;
-    document.getElementById("txtIgreja").style.display = temLogo ? "none" : (cabecalho.mostrarIgreja ? "block" : "none");
-    document.getElementById("txtNome").style.display = temLogo ? "none" : (cabecalho.mostrarNome ? "block" : "none");
-    document.getElementById("txtSub").style.display = temLogo ? "none" : (cabecalho.mostrarSub ? "block" : "none");
-    let img = document.getElementById("logoTopo");
-    if(temLogo){
-      img.src = cabecalho.logo;
-      img.style.display = "block";
-      img.style.width = cabecalho.logoTamanho + "px";
-      img.style.marginLeft = "auto";
-      img.style.marginRight = "auto";
-    } else {
-      img.style.display = "none";
-    }
-    document.getElementById("cfgIgreja").value = cabecalho.igreja;
-    document.getElementById("cfgNome").value = cabecalho.nome;
-    document.getElementById("cfgSub").value = cabecalho.sub;
-    document.getElementById("cfgLogoUrl").value = cabecalho.logo;
-    document.getElementById("chkIgreja").checked = cabecalho.mostrarIgreja;
-    document.getElementById("chkNome").checked = cabecalho.mostrarNome;
-    document.getElementById("chkSub").checked = cabecalho.mostrarSub;
-    document.getElementById("chkLogo").checked = cabecalho.mostrarLogo;
-    document.getElementById("rangeLogo").value = cabecalho.logoTamanho;
-    document.getElementById("txtTamanhoLogo").textContent = cabecalho.logoTamanho + "px";
-  }catch(e){}
-}
-function definirTamanhoLogo(v){
-  cabecalho.logoTamanho = Math.max(80, Math.min(350, parseInt(v) || 180));
-  document.getElementById("rangeLogo").value = cabecalho.logoTamanho;
-  document.getElementById("txtTamanhoLogo").textContent = cabecalho.logoTamanho + "px";
-  let img = document.getElementById("logoTopo");
-  if(img){
-    img.style.width = cabecalho.logoTamanho + "px";
-    img.style.maxWidth = "100%";
-    img.style.display = "block";
-    img.style.marginLeft = "auto";
-    img.style.marginRight = "auto";
-  }
-}
-function prepararLogo(input){
-  let f = input.files[0];
-  if(!f) return;
-  if(f.size > 800000) return alert("Foto muito grande! Usa link do Drive.");
-  let rd = new FileReader();
-  rd.onload = function(e){
-    logoTemp = e.target.result;
-    let p = document.getElementById("previewLogo");
-    p.src = logoTemp;
-    p.style.display = "block";
-    alert("Foto pronta! Clica em SALVAR CABEÇALHO.");
-  };
-  rd.readAsDataURL(f);
-}
-async function salvarCabecalho(){
-  let novo = {
-    igreja: document.getElementById("cfgIgreja").value.trim() || cabecalho.igreja,
-    nome: document.getElementById("cfgNome").value.trim() || cabecalho.nome,
-    sub: document.getElementById("cfgSub").value.trim() || cabecalho.sub,
-    logo: document.getElementById("cfgLogoUrl").value.trim() || logoTemp || cabecalho.logo,
-    mostrarIgreja: document.getElementById("chkIgreja").checked,
-    mostrarNome: document.getElementById("chkNome").checked,
-    mostrarSub: document.getElementById("chkSub").checked,
-    mostrarLogo: document.getElementById("chkLogo").checked,
-    logoTamanho: parseInt(document.getElementById("rangeLogo").value || 180)
-  };
-  cabecalho = novo;
-  try{ localStorage.setItem('oracao_cabecalho_bak', JSON.stringify(novo)); }catch(e){}
-  aplicarCabecalho();
-  if(novo.logo.startsWith("data:")){
-    try{ localStorage.setItem('oracao_logo_local', novo.logo); }catch(e){}
-    document.getElementById("cabecalhoStatus").textContent = "Salvo! Foto só nesse celular.";
-    alert("Salvo!");
-    return;
-  }
-  try{
-    await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({acao:"cabecalho", cabecalho:novo})});
-    alert("Salvo! Vale pra todos.");
-  }catch(e){
-    alert("Salvo nesse celular.");
-  }
-}
-async function removerLogo(){
-  if(!confirm("Remover logo e voltar original?")) return;
-  cabecalho = {igreja:"IGREJA BATISTA", nome:"REOBOTE", sub:"LUGARES AMPLOS", logo:"", mostrarIgreja:true, mostrarNome:true, mostrarSub:true, mostrarLogo:true, logoTamanho:180};
-  localStorage.removeItem('oracao_cabecalho_bak');
-  try{ await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({acao:"cabecalho", cabecalho:cabecalho})}); }catch(e){}
-  aplicarCabecalho();
-  alert("Voltou ao original!");
-}
-async function carregarCabecalho(){
-  try{
-    let bak = JSON.parse(localStorage.getItem('oracao_cabecalho_bak') || 'null');
-    if(bak && bak.nome !== undefined && !(bak.logo && bak.logo.length > 5000)){
-      cabecalho = Object.assign(cabecalho, bak);
-    }
-  }catch(e){}
-  aplicarCabecalho();
-  try{
-    let r = await fetch(URL_PLANILHA + "?cabecalho=1&t=" + Date.now());
-    let j = await r.json();
-    if(j.igreja !== undefined || j.logo !== undefined){
-      if(j.logo && j.logo.length > 5000) j.logo = cabecalho.logo;
-      cabecalho = Object.assign(cabecalho, j);
-      try{ localStorage.setItem('oracao_cabecalho_bak', JSON.stringify(cabecalho)); }catch(e){}
-      aplicarCabecalho();
-    }
-  }catch(e){}
-}
-function ocupar(k, label){
-  hrEscolhido = k;
-  document.getElementById("textoModal").textContent = label;
-  document.getElementById("nomeModal").value = "";
-  document.getElementById("fundoModal").style.display = "flex";
-}
+function mostrarDia(d){ document.getElementById('boxSex').style.display = d==='sex'?'block':'none'; document.getElementById('boxSab').style.display = d==='sab'?'block':'none'; document.getElementById('abaSex').className = d==='sex'?'ativa':''; document.getElementById('abaSab').className = d==='sab'?'ativa':''; }
+function hashSenha(s){ let h = 5381; for(let i=0;i<s.length;i++){ h = ((h*33)+s.charCodeAt(i))>>>0; } return h; }
+function normalizar(k){ let s = String(k||"").trim().toLowerCase(); if(s.startsWith("sex-")||s.startsWith("sab-")) return s; let dia = "sex-"; if(s.startsWith("sab")||s.startsWith("s谩")||s.startsWith("sa")) dia = "sab-"; s = s.replace("sexta ","").replace("s谩bado ","").replace("sabado ","").replace("sexta","").replace("s谩bado","").replace("sabado","").replace(":00","").trim(); if(!s.endsWith("h")) s = s + "h"; if(s==="00h") s = "24h"; return dia + s; }
+function quebrarNomes(v){ return String(v||"").split("/").map(function(s){return s.trim()}).filter(Boolean); }
+function salvarCfg(){ try{ localStorage.setItem('oracao_cfg', JSON.stringify({vagas:maxVagas,tempo:tempoRefresh,cor:corFundo,desativados:desativados})); }catch(e){} }
+let pedidosTexto = "1) Irm茫os enfermos\n2) Minist茅rios\n3) Financeiro\n4) Empregos\n5) Espiritual / abatimento\n6) Bairro Laranjeiras - liberta莽茫o\n7) Evangelizados";
+function aplicarPedidos(){ let el = document.getElementById("caixaPedidos"); if(el) el.innerHTML = "<b>Pedidos de Ora莽茫o:</b><br>" + pedidosTexto.split("\n").filter(function(s){return s.trim()}).join("<br>"); let inp = document.getElementById("cfgPedidos"); if(inp) inp.value = pedidosTexto; }
+async function salvarPedidos(){ pedidosTexto = document.getElementById("cfgPedidos").value.trim() || pedidosTexto; try{ localStorage.setItem('oracao_pedidos', pedidosTexto); }catch(e){} aplicarPedidos(); document.getElementById("pedidosStatus").textContent = "Salvando..."; try{ await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({acao:"pedidos", pedidos:pedidosTexto})}); document.getElementById("pedidosStatus").textContent = "Salvo! Vale pra todos"; }catch(e){ document.getElementById("pedidosStatus").textContent = "Salvo nesse celular"; } alert("Pedidos salvos!"); }
+async function carregarPedidos(){ try{ let s = localStorage.getItem('oracao_pedidos'); if(s) pedidosTexto = s; aplicarPedidos(); }catch(e){ aplicarPedidos(); } try{ let r = await fetch(URL_PLANILHA + "?pedidos=1&t=" + Date.now()); let j = await r.json(); if(j.pedidos){ pedidosTexto = j.pedidos; try{ localStorage.setItem('oracao_pedidos', pedidosTexto); }catch(e){} aplicarPedidos(); } }catch(e){} }
+function alternarSenha(id, btn){ let el = document.getElementById(id); if(!el) return; if(el.type === "password"){ el.type = "text"; if(btn) btn.textContent = "馃檲"; } else { el.type = "password"; if(btn) btn.textContent = "馃憗锔�"; } }
+async function carregar(){ try{ let r = await fetch(URL_PLANILHA + "?t=" + Date.now()); let j = await r.json(); let lista = j.inscritos || j || []; dados = {}; lista.forEach(function(it){ let k = normalizar(it.id || it.horario); let ns = quebrarNomes(it.nome); if(!k || !ns.length) return; if(!dados[k]) dados[k] = []; ns.forEach(function(n){ dados[k].push(n); }); }); document.getElementById("status").textContent = "Conectado - " + Object.values(dados).flat().length + " inscritos"; render(); verificarNeve(); }catch(e){ document.getElementById("status").textContent = "N茫o foi poss铆vel conectar. Toque em TENTAR DE NOVO."; render(); } }
+function render(){ try{ document.body.style.background = corFundo; document.getElementById("textoVagasTopo").textContent = "Cada hor谩rio tem " + maxVagas + " vagas - pode orar junto!"; document.getElementById("vagasAtualInfo").textContent = "Atual: " + maxVagas + " vagas por hor谩rio"; document.getElementById("neveStatus").textContent = neveLigada ? "Neve LIGADA" : "Neve DESLIGADA"; document.getElementById("btnNeve").textContent = neveLigada ? "DESLIGAR NEVE PARA TODOS" : "LIGAR NEVE PARA TODOS"; document.getElementById("oracaoStatus").textContent = oracaoLigada ? "Ora莽玫es caindo LIGADAS" : "Ora莽玫es caindo DESLIGADAS"; document.getElementById("btnOracao").textContent = oracaoLigada ? "馃檹 DESLIGAR ORA脟脮ES PARA TODOS" : "馃檹 LIGAR ORA脟脮ES PARA TODOS"; document.getElementById("fogosStatus").textContent = fogosHabilitados ? "Fogos AUTOM脕TICOS ATIVADOS" : "Fogos AUTOM脕TICOS DESATIVADOS"; document.getElementById("btnFogos").textContent = fogosHabilitados ? "馃巻 DESATIVAR FOGOS PARA TODOS" : "馃巻 ATIVAR FOGOS PARA TODOS"; let livresSex = ""; let livresSab = ""; let cheios = ""; let totalLivres = 0; let totalInscritos = 0; horarios.forEach(function(h){ if(desativados.includes(h.key)) return; let l = dados[h.key] || []; totalInscritos += l.length; let rest = maxVagas - l.length; let sub = ""; if(l.length === 0){ sub = '<span class="vagas-livre">' + maxVagas + ' vagas livres</span>'; } else { sub = '<span class="vagas">' + rest + ' vagas livres - ' + l.join(' / ') + ' (' + l.length + '/' + maxVagas + ')</span>'; } let html = '<div class="slot"><span><b>' + h.label + '</b>' + sub + '</span><button class="btn-verde" onclick="ocupar(\'' + h.key + '\',\'' + h.label + '\')">+ Entrar tamb茅m</button></div>'; if(rest <= 0){ cheios += '<div style="padding:8px;border-bottom:1px solid #eee"><b>' + h.label + '</b> - <span class="vagas-cheio">CHEIO - 0 vagas livres</span> - ' + l.join(' / ') + '</div>'; return; } totalLivres++; if(h.key.startsWith("sex-")) livresSex += html; else livresSab += html; }); document.getElementById("livresSex").innerHTML = livresSex || "Nenhum hor谩rio livre na sexta."; document.getElementById("livresSab").innerHTML = livresSab || "Nenhum hor谩rio livre no s谩bado."; document.getElementById("preenchidos").innerHTML = cheios || "Nenhum hor谩rio cheio ainda."; document.getElementById("resTotal").textContent = horarios.length; document.getElementById("resLivres").textContent = totalLivres; document.getElementById("resInscritos").textContent = totalInscritos; if(isAdmin){ let a = ""; horarios.forEach(function(h){ let l = dados[h.key] || []; a += '<div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #eee"><span><b>' + h.label + '</b><br><span style="font-size:11px">' + (l.length ? l.join(" / ") : "Livre") + '</span></span><span><button onclick="editarHorario(\'' + h.key + '\')" style="background:#ff9800;color:#fff;border:none;padding:5px 8px;border-radius:6px;font-weight:bold">Editar</button> <button onclick="limparHorario(\'' + h.key + '\')" style="background:#e53935;color:#fff;border:none;padding:5px 8px;border-radius:6px;font-weight:bold">Limpar</button></span></div>'; }); document.getElementById("listaAdmin").innerHTML = a; let d = ""; horarios.forEach(function(h){ let off = desativados.includes(h.key); d += '<div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #eee"><span>' + h.label + (off ? " (DESATIVADO)" : "") + '</span><button onclick="toggleHorario(\'' + h.key + '\')" style="padding:4px 8px;border:none;border-radius:8px;background:' + (off ? "#25D366" : "#e53935") + ';color:#fff;font-weight:bold">' + (off ? "ATIVAR" : "DESATIVAR") + '</button></div>'; }); document.getElementById("listaDesativar").innerHTML = d; } }catch(e){} }
+function aplicarCabecalho(){ try{ document.getElementById("txtIgreja").textContent = cabecalho.igreja; document.getElementById("txtNome").textContent = cabecalho.nome; document.getElementById("txtSub").textContent = cabecalho.sub; document.getElementById("txtIgreja").style.display = cabecalho.mostrarIgreja ? "block" : "none"; document.getElementById("txtNome").style.display = cabecalho.mostrarNome ? "block" : "none"; document.getElementById("txtSub").style.display = cabecalho.mostrarSub ? "block" : "none"; let img = document.getElementById("logoTopo"); if(cabecalho.logo && cabecalho.mostrarLogo){ img.src = cabecalho.logo; img.style.display = "block"; img.style.width = cabecalho.logoTamanho + "px"; } else { img.style.display = "none"; } document.getElementById("cfgIgreja").value = cabecalho.igreja; document.getElementById("cfgNome").value = cabecalho.nome; document.getElementById("cfgSub").value = cabecalho.sub; document.getElementById("cfgLogoUrl").value = cabecalho.logo; document.getElementById("chkIgreja").checked = cabecalho.mostrarIgreja; document.getElementById("chkNome").checked = cabecalho.mostrarNome; document.getElementById("chkSub").checked = cabecalho.mostrarSub; document.getElementById("chkLogo").checked = cabecalho.mostrarLogo; document.getElementById("rangeLogo").value = cabecalho.logoTamanho; document.getElementById("txtTamanhoLogo").textContent = cabecalho.logoTamanho + "px"; }catch(e){} }
+function definirTamanhoLogo(v){ cabecalho.logoTamanho = Math.max(80, Math.min(350, parseInt(v) || 180)); document.getElementById("rangeLogo").value = cabecalho.logoTamanho; document.getElementById("txtTamanhoLogo").textContent = cabecalho.logoTamanho + "px"; let img = document.getElementById("logoTopo"); if(img){ img.style.width = cabecalho.logoTamanho + "px"; img.style.maxWidth = "100%"; } }
+function prepararLogo(input){ let f = input.files[0]; if(!f) return; if(f.size > 800000) return alert("Foto muito grande! Use um link do Drive."); let rd = new FileReader(); rd.onload = function(e){ logoTemp = e.target.result; let p = document.getElementById("previewLogo"); p.src = logoTemp; p.style.display = "block"; alert("Foto pronta! Clique em SALVAR CABE脟ALHO."); }; rd.readAsDataURL(f); }
+async function salvarCabecalho(){ let novo = { igreja: document.getElementById("cfgIgreja").value.trim() || cabecalho.igreja, nome: document.getElementById("cfgNome").value.trim() || cabecalho.nome, sub: document.getElementById("cfgSub").value.trim() || cabecalho.sub, logo: logoTemp || document.getElementById("cfgLogoUrl").value.trim() || cabecalho.logo, mostrarIgreja: document.getElementById("chkIgreja").checked, mostrarNome: document.getElementById("chkNome").checked, mostrarSub: document.getElementById("chkSub").checked, mostrarLogo: document.getElementById("chkLogo").checked, logoTamanho: parseInt(document.getElementById("rangeLogo").value || 180) }; cabecalho = novo; try{ localStorage.setItem('oracao_cabecalho_bak', JSON.stringify(novo)); }catch(e){} aplicarCabecalho(); if(novo.logo.startsWith("data:")){ try{ localStorage.setItem('oracao_logo_local', novo.logo); }catch(e){} document.getElementById("cabecalhoStatus").textContent = "Salvo somente neste celular. Para todos, use um link p煤blico do Drive."; alert("Logotipo salvo neste celular. Para compartilhar com todos, use um link p煤blico."); return; } try{ await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({acao:"cabecalho", cabecalho:novo})}); alert("Cabe莽alho enviado ao servidor."); }catch(e){ alert("N茫o foi poss铆vel sincronizar; ficou salvo neste celular."); } }
+async function removerLogo(){ if(!confirm("Remover logo e voltar original?")) return; cabecalho = {igreja:"IGREJA BATISTA", nome:"REOBOTE", sub:"LUGARES AMPLOS", logo:"", mostrarIgreja:true, mostrarNome:true, mostrarSub:true, mostrarLogo:true, logoTamanho:180}; logoTemp=""; localStorage.removeItem('oracao_cabecalho_bak'); localStorage.removeItem('oracao_logo_local'); try{ await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({acao:"cabecalho", cabecalho:cabecalho})}); }catch(e){} aplicarCabecalho(); alert("Voltou ao original!"); }
+async function carregarCabecalho(){ try{ let bak = JSON.parse(localStorage.getItem('oracao_cabecalho_bak') || 'null'); if(bak && bak.nome !== undefined && !(bak.logo && bak.logo.length > 5000)){ cabecalho = Object.assign(cabecalho, bak); } let logoLocal=localStorage.getItem('oracao_logo_local'); if(logoLocal && (!cabecalho.logo || cabecalho.logo.length < 5000)) cabecalho.logo=logoLocal; }catch(e){} aplicarCabecalho(); try{ let r = await fetch(URL_PLANILHA + "?cabecalho=1&t=" + Date.now()); let j = await r.json(); if(j.igreja !== undefined || j.logo !== undefined){ if(j.logo && j.logo.length > 5000) j.logo = cabecalho.logo; cabecalho = Object.assign(cabecalho, j); try{ localStorage.setItem('oracao_cabecalho_bak', JSON.stringify(cabecalho)); }catch(e){} aplicarCabecalho(); } }catch(e){} }
+function ocupar(k, label){ hrEscolhido = k; document.getElementById("textoModal").textContent = label; document.getElementById("nomeModal").value = ""; document.getElementById("fundoModal").style.display = "flex"; }
 function fecharModal(){ document.getElementById("fundoModal").style.display = "none"; }
-async function confirmarReserva(){
-  let nomes = quebrarNomes(document.getElementById("nomeModal").value);
-  if(!nomes.length) return alert("Digite seu nome!");
-  let lista = dados[hrEscolhido] || [];
-  for(let n of nomes){ if(lista.includes(n)) return alert(n + " já está nesse horário!"); }
-  if(lista.length + nomes.length > maxVagas) return alert("Só tem " + (maxVagas - lista.length) + " vagas livres!");
-  try{
-    for(let n of nomes){
-      await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({id:hrEscolhido, horario:hrEscolhido, nome:n})});
-    }
-  }catch(e){}
-  fecharModal();
-  alert(nomes.join(" / ") + ", você reservou " + hrEscolhido + "!");
-  carregar();
-}
-async function limparHorario(hr){
-  if(!confirm("Limpar " + hr + "?")) return;
-  await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({acao:"limparHorario", id:hr, horario:hr})});
-  carregar();
-}
-async function editarHorario(hr){
-  let atual = (dados[hr] || []).join(" / ");
-  let novo = prompt("Editar " + hr + " - nomes separados por / :", atual);
-  if(novo === null) return;
-  await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({acao:"limparHorario", id:hr, horario:hr})});
-  let ns = quebrarNomes(novo);
-  for(let n of ns){
-    await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({id:hr, horario:hr, nome:n})});
-  }
-  carregar();
-}
-async function limparTudo(){
-  if(!confirm("Limpar TUDO?")) return;
-  await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({acao:"limpar"})});
-  carregar();
-}
-function entrarAdmin(){
-  document.getElementById("senhaAdminInput").value = "";
-  document.getElementById("senhaAdminInput").type = "password";
-  document.getElementById("fundoModalAdmin").style.display = "flex";
-}
+async function confirmarReserva(){ let nomes = quebrarNomes(document.getElementById("nomeModal").value); if(!nomes.length) return alert("Digite seu nome!"); let lista = dados[hrEscolhido] || []; for(let n of nomes){ if(lista.includes(n)) return alert(n + " j谩 est谩 nesse hor谩rio!"); } if(lista.length + nomes.length > maxVagas) return alert("S贸 tem " + (maxVagas - lista.length) + " vagas livres!"); try{ for(let n of nomes){ await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({id:hrEscolhido, horario:hrEscolhido, nome:n})}); } }catch(e){ alert("N茫o foi poss铆vel confirmar o envio. Verifique a conex茫o e tente novamente."); return; } fecharModal(); soltarFogos(); ultimaReserva = hrEscolhido; document.getElementById("textoAviso").textContent = "Voc锚 reservou " + hrEscolhido + ". Quer que eu te avise quando for a sua hora?"; document.getElementById("fundoModalAviso").style.display = "flex"; carregar(); }
+function fecharModalAviso(){ document.getElementById("fundoModalAviso").style.display = "none"; }
+function escolherAviso(min){ try{ localStorage.setItem('oracao_aviso', JSON.stringify({horario:ultimaReserva, min:min, criado:Date.now()})); }catch(e){} fecharModalAviso(); if(window.AndroidNotifications && window.AndroidNotifications.schedulePrayerReminder){ window.AndroidNotifications.schedulePrayerReminder(ultimaReserva, min); } else { alert("Este recurso de lembrete funciona na vers茫o Android instalada. No navegador, a prefer锚ncia foi salva, mas n茫o h谩 alarme agendado."); } }
+window.onNativeReminderResult = function(ok){ if(ok) alert("Notifica莽茫o ativada! Voc锚 receber谩 um aviso " + (JSON.parse(localStorage.getItem('oracao_aviso')||'{}').min||15) + " minutos antes do hor谩rio reservado."); else alert("N茫o foi poss铆vel ativar. Permita as notifica莽玫es do aplicativo nas configura莽玫es do Android e tente novamente."); };
+async function limparHorario(hr){ if(!confirm("Limpar " + hr + "?")) return; await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({acao:"limparHorario", id:hr, horario:hr})}); carregar(); }
+async function editarHorario(hr){ let atual = (dados[hr] || []).join(" / "); let novo = prompt("Editar " + hr + " - nomes separados por / :", atual); if(novo === null) return; await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({acao:"limparHorario", id:hr, horario:hr})}); let ns = quebrarNomes(novo); for(let n of ns){ await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({id:hr, horario:hr, nome:n})}); } carregar(); }
+async function limparTudo(){ if(!confirm("Limpar TUDO?")) return; await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({acao:"limpar"})}); carregar(); }
+function entrarAdmin(){ document.getElementById("senhaAdminInput").value = ""; document.getElementById("senhaAdminInput").type = "password"; document.getElementById("fundoModalAdmin").style.display = "flex"; }
 function fecharModalAdmin(){ document.getElementById("fundoModalAdmin").style.display = "none"; }
-async function confirmarAdmin(){
-  let s = document.getElementById("senhaAdminInput").value;
-  if(!s) return alert("Digite a senha!");
-  try{
-    let r = await fetch(URL_PLANILHA + "?senha=1&t=" + Date.now());
-    let j = await r.json();
-    if(j.senhaHash) senhaHash = String(j.senhaHash);
-  }catch(e){}
-  if(String(hashSenha(s)) == String(senhaHash)){
-    fecharModalAdmin();
-    isAdmin = true;
-    document.getElementById("painelAdmin").style.display = "block";
-    render();
-    aplicarCabecalho();
-    aplicarPedidos();
-  } else {
-    alert("Senha incorreta!");
-  }
+async function confirmarAdmin(){ let s = document.getElementById("senhaAdminInput").value; if(!s) return alert("Digite a senha!"); try{ let r = await fetch(URL_PLANILHA + "?senha=1&t=" + Date.now()); let j = await r.json(); if(j.senhaHash) senhaHash = String(j.senhaHash); }catch(e){} if(String(hashSenha(s)) == String(senhaHash)){ fecharModalAdmin(); isAdmin = true; document.getElementById("painelAdmin").style.display = "block"; render(); aplicarCabecalho(); aplicarPedidos(); } else { alert("Senha incorreta!"); } }
+function sairAdmin(){ isAdmin = false; document.getElementById("painelAdmin").style.display = "none"; }
+async function trocarSenha(){ let n1 = document.getElementById("novaSenha").value.trim(); let n2 = document.getElementById("novaSenha2").value.trim(); if(n1.length < 4) return alert("Senha precisa ter pelo menos 4 caracteres!"); if(n1 !== n2) return alert("As senhas est茫o diferentes!"); if(!confirm("Trocar senha? Vale para TODOS!")) return; senhaHash = String(hashSenha(n1)); try{ await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({acao:"senha", senhaHash:senhaHash})}); }catch(e){} document.getElementById("novaSenha").value = ""; document.getElementById("novaSenha2").value = ""; alert("Solicita莽茫o enviada. Confira a conex茫o para confirmar a altera莽茫o."); }
+function salvarVagas(){ let v = parseInt(document.getElementById("inputVagas").value); if(v >= 1 && v <= 20){ maxVagas = v; salvarCfg(); render(); alert("Vagas salvas: " + v); } else alert("Digite de 1 a 20"); }
+function salvarTempo(){ let t = parseInt(document.getElementById("tempoRefresh").value); if(t >= 3 && t <= 300){ tempoRefresh = t; salvarCfg(); render(); clearInterval(window.timerAtualizacao); window.timerAtualizacao=setInterval(carregar, tempoRefresh*1000); alert("Tempo salvo!"); } else alert("Digite um valor entre 3 e 300 segundos."); }
+function escolherCor(c){ document.getElementById("corFundo").value = c; corFundo = c; salvarCfg(); render(); }
+function salvarCorFundo(){ corFundo = document.getElementById("corFundo").value; salvarCfg(); render(); alert("Cor salva!"); }
+function toggleHorario(hr){ if(desativados.includes(hr)) desativados = desativados.filter(function(x){ return x !== hr; }); else desativados.push(hr); salvarCfg(); render(); }
+function compartilhar(){ let t = "馃檹 *24H DE ORA脟脙O - LARANJEIRAS* 馃檹\nSexta 17h at茅 S谩bado 17h\n--------------------------------\n馃搮 *SEXTA-FEIRA*\n"; horarios.slice(0,8).forEach(function(h){ let l = dados[h.key] || []; if(!l.length) t += "鉁� " + h.label + " - Livre\n"; else if(l.length >= maxVagas) t += "馃敀 " + h.label + " - " + l.join(" / ") + "\n"; else t += "鉁� " + h.label + " - " + l.join(" / ") + " (" + l.length + "/" + maxVagas + ")\n"; }); t += "--------------------------------\n馃搮 *S脕BADO*\n"; horarios.slice(8).forEach(function(h){ let l = dados[h.key] || []; if(h.key === "sab-17h" && !l.length) t += "馃敀 S谩bado 17h - Encerramento\n"; else if(!l.length) t += "鉁� " + h.label + " - Livre\n"; else if(l.length >= maxVagas) t += "馃敀 " + h.label + " - " + l.join(" / ") + "\n"; else t += "鉁� " + h.label + " - " + l.join(" / ") + " (" + l.length + "/" + maxVagas + ")\n"; }); t += "--------------------------------\n馃搮 *PEDIDOS DE ORA脟脙O*\n" + pedidosTexto + "\n--------------------------------\nEntre aqui e reserve seu hor谩rio:\n" + location.href; location.href = "https://wa.me/?text=" + encodeURIComponent(t); }
+function alternarModo(){ let e = document.body.classList.toggle("modo-escuro"); document.getElementById("btnModo").textContent = e ? "鈽€锔� Ativar Modo Claro" : "馃寵 Ativar Modo Escuro"; try{ localStorage.setItem('oracao_modo', e ? "escuro" : "claro"); }catch(e){} }
+
+// Pequena comemora莽茫o visual no celular de quem concluiu a reserva.
+let frameFogos = 0;
+function soltarFogos(){
+ if(!fogosHabilitados) return;
+ const c=document.getElementById("fogosCanvas"); if(!c) return;
+ c.width=Math.max(1,window.innerWidth); c.height=Math.max(1,window.innerHeight);
+ c.style.display="block"; const ctx=c.getContext("2d");
+ let particulas=[]; const cores=["#ff5252","#ffd740","#40c4ff","#69f0ae","#e040fb","#ffffff","#ff9100"];
+ function explosao(x,y){ const cor=cores[Math.floor(Math.random()*cores.length)]; const qtd=42; for(let i=0;i<qtd;i++){const a=Math.PI*2*i/qtd+Math.random()*0.08;const v=1.2+Math.random()*4.2;particulas.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vida:55+Math.random()*20,max:75,t:0,cor:cor,tam:1.5+Math.random()*2.2});}}
+ explosao(c.width*(0.22+Math.random()*0.56),c.height*(0.22+Math.random()*0.42));
+ setTimeout(()=>explosao(c.width*(0.18+Math.random()*0.64),c.height*(0.18+Math.random()*0.45)),260);
+ setTimeout(()=>explosao(c.width*(0.18+Math.random()*0.64),c.height*(0.18+Math.random()*0.45)),520);
+ if(frameFogos) cancelAnimationFrame(frameFogos); let passos=0;
+ function animar(){ctx.clearRect(0,0,c.width,c.height);particulas=particulas.filter(p=>p.vida>0);particulas.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.045;p.vx*=0.985;p.vy*=0.985;p.vida--;ctx.globalAlpha=Math.max(0,p.vida/p.max);ctx.fillStyle=p.cor;ctx.beginPath();ctx.arc(p.x,p.y,p.tam,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;passos++;if(passos<190 && particulas.length){frameFogos=requestAnimationFrame(animar);}else{ctx.clearRect(0,0,c.width,c.height);c.style.display="none";frameFogos=0;}}
+ animar();
 }
-function sairAdmin(){
-  isAdmin = false;
-  document.getElementById("painelAdmin").style.display = "none";
+
+async function verificarFogos(){
+ try{ let r=await fetch(URL_PLANILHA+"?fogos=1&t="+Date.now()); if(!r.ok) return; let j=await r.json(); if(!j || !Object.prototype.hasOwnProperty.call(j,"fogos")) return; let valor=j.fogos; fogosHabilitados=(valor===true || valor===1 || String(valor).toLowerCase()==="true"); salvarEstadoEfeitos(); render(); }catch(e){ /* falha de rede n茫o altera a configura莽茫o atual */ }
 }
-async function trocarSenha(){
-  let n1 = document.getElementById("novaSenha").value.trim();
-  let n2 = document.getElementById("novaSenha2").value.trim();
-  if(n1.length < 4) return alert("Senha precisa ter pelo menos 4 caracteres!");
-  if(n1 !== n2) return alert("As senhas estão diferentes!");
-  if(!confirm("Trocar senha? Vale para TODOS!")) return;
-  senhaHash = String(hashSenha(n1));
-  try{ await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({acao:"senha", senhaHash:senhaHash})}); }catch(e){}
-  document.getElementById("novaSenha").value = "";
-  document.getElementById("novaSenha2").value = "";
-  document.getElementById("novaSenha").type = "password";
-  document.getElementById("novaSenha2").type = "password";
-  alert("Senha trocada!");
+async function alternarFogos(){
+ let nv=!fogosHabilitados; if(!confirm(nv?"Ativar os fogos de artif铆cio para TODOS?":"Desativar os fogos de artif铆cio para TODOS?")) return;
+ try{ let r=await fetch(URL_PLANILHA,{method:"POST",body:JSON.stringify({acao:"fogos",valor:nv})}); if(!r.ok) throw new Error("Falha ao salvar"); fogosHabilitados=nv; salvarEstadoEfeitos(); render(); alert(nv?"Fogos ativados para todos!":"Fogos desativados para todos!"); }catch(e){ alert("N茫o foi poss铆vel salvar. Atualize o Apps Script com o suporte ao controle de fogos e tente novamente."); }
 }
-function salvarVagas(){
-  let v = parseInt(document.getElementById("inputVagas").value);
-  if(v >= 1 && v <= 20){ maxVagas = v; salvarCfg(); render(); alert("Vagas salvas: " + v); }
-  else alert("Digite de 1 a 20");
+async function verificarNeve(){ try{ let r = await fetch(URL_PLANILHA + "?neve=1&t=" + Date.now()); if(!r.ok) return; let j = await r.json(); if(!j || !Object.prototype.hasOwnProperty.call(j,"neve")) return; let ligado = (j.neve === true || j.neve === 1 || String(j.neve).toLowerCase() === "true"); if(ligado !== neveLigada){ neveLigada = ligado; salvarEstadoEfeitos(); } if(neveLigada){ if(!frameNeve || document.getElementById("neveCanvas").style.display === "none") iniciarNeve(); } else pararNeve(); render(); }catch(e){ /* conex茫o inst谩vel n茫o desliga efeitos */ } }
+async function alternarNeve(){ let nv = !neveLigada; if(!confirm(nv ? "Ligar neve para TODOS?" : "Desligar neve para TODOS?")) return; try{ let r=await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({acao:"neve", valor:nv})}); if(!r.ok) throw new Error("Falha ao salvar"); neveLigada = nv; salvarEstadoEfeitos(); if(nv) iniciarNeve(); else pararNeve(); render(); }catch(e){ alert("Erro ao salvar. Verifique a conex茫o e o Apps Script."); } }
+function iniciarNeve(){ let c = document.getElementById("neveCanvas"); if(!c || !neveLigada) return; c.style.display = "block"; c.width = Math.max(1,innerWidth); c.height = Math.max(1,innerHeight); let ctx = c.getContext("2d"); if(!flocos.length) flocos = Array.from({length:80}, function(){ return {x:Math.random()*c.width, y:Math.random()*c.height, r:Math.random()*3+1, s:Math.random()*1+0.5}; }); if(frameNeve) cancelAnimationFrame(frameNeve); function desenhar(){ if(!neveLigada){ frameNeve=0; ctx.clearRect(0,0,c.width,c.height); return; } if(c.width!==Math.max(1,innerWidth) || c.height!==Math.max(1,innerHeight)){ c.width=Math.max(1,innerWidth); c.height=Math.max(1,innerHeight); } ctx.clearRect(0,0,c.width,c.height); ctx.fillStyle = "white"; flocos.forEach(function(f){ ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2); ctx.fill(); f.y += f.s; if(f.y > c.height) f.y = 0; }); frameNeve=requestAnimationFrame(desenhar); } desenhar(); }
+function pararNeve(){ if(frameNeve){cancelAnimationFrame(frameNeve);frameNeve=0;} let c=document.getElementById("neveCanvas"); if(c){c.style.display="none";let ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);} flocos=[]; }
+async function verificarOracao(){
+ try{
+  let r=await fetch(URL_PLANILHA+"?oracao=1&t="+Date.now()); if(!r.ok) return;
+  let j=await r.json();
+  // N茫o interpretar resposta sem a propriedade "oracao" como desligamento.
+  // Isso evita que uma resposta antiga/incompleta do Apps Script apague o efeito durante a rolagem.
+  if(!j || !Object.prototype.hasOwnProperty.call(j,"oracao")) return;
+  let valor=j.oracao; let ligado=(valor===true || valor===1 || String(valor).toLowerCase()==="true");
+  if(ligado!==oracaoLigada){ oracaoLigada=ligado; salvarEstadoEfeitos(); if(oracaoLigada) iniciarOracao(); else pararOracao(); }
+ }catch(e){ /* falha de rede n茫o desliga o efeito */ }
 }
-function salvarTempo(){
-  let t = parseInt(document.getElementById("tempoRefresh").value);
-  if(t >= 3){ tempoRefresh = t; salvarCfg(); render(); alert("Tempo salvo!"); }
-}
-function escolherCor(c){
-  document.getElementById("corFundo").value = c;
-  corFundo = c;
-  salvarCfg();
+async function alternarOracao(){ let nv=!oracaoLigada; if(!confirm(nv?"Ligar o efeito de 馃檹 caindo para TODOS?":"Desligar o efeito de 馃檹 caindo para TODOS?")) return; try{ let r=await fetch(URL_PLANILHA,{method:"POST",body:JSON.stringify({acao:"oracao",valor:nv})}); if(!r.ok) throw new Error("Falha ao salvar"); oracaoLigada=nv; salvarEstadoEfeitos(); if(nv) iniciarOracao(); else pararOracao(); render(); }catch(e){ alert("N茫o foi poss铆vel salvar. Atualize o Apps Script com o suporte ao efeito 馃檹 e tente novamente."); } }
+function ajustarCanvasOracao(){ let c=document.getElementById("oracaoCanvas"); if(!c) return; let w=Math.max(1,window.innerWidth),h=Math.max(1,window.innerHeight); if(c.width!==w || c.height!==h){ c.width=w; c.height=h; if(emojisOracao.length){ emojisOracao.forEach(function(e){e.x=Math.min(e.x,w); if(e.y>h)e.y=Math.random()*h;}); } } }
+function iniciarOracao(){ let c=document.getElementById("oracaoCanvas"); if(!c || !oracaoLigada) return; c.style.display="block"; ajustarCanvasOracao(); let ctx=c.getContext("2d"); if(!emojisOracao.length){ emojisOracao=Array.from({length:24},function(){return {x:Math.random()*c.width,y:Math.random()*c.height,size:18+Math.random()*16,speed:0.7+Math.random()*1.2,drift:(Math.random()-0.5)*0.7,angle:(Math.random()-0.5)*0.5,spin:(Math.random()-0.5)*0.006};}); } if(frameOracao) cancelAnimationFrame(frameOracao); function desenhar(){ if(!oracaoLigada){ctx.clearRect(0,0,c.width,c.height);frameOracao=0;return;} ajustarCanvasOracao(); ctx.clearRect(0,0,c.width,c.height); emojisOracao.forEach(function(e){ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.angle);ctx.font=e.size+"px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("馃檹",0,0);ctx.restore();e.y+=e.speed;e.x+=e.drift;e.angle+=e.spin;if(e.y>c.height+30){e.y=-30;e.x=Math.random()*c.width;}if(e.x<-30)e.x=c.width+20;if(e.x>c.width+30)e.x=-20;}); frameOracao=requestAnimationFrame(desenhar); } desenhar(); }
+function pararOracao(){ if(frameOracao){cancelAnimationFrame(frameOracao);frameOracao=0;} let c=document.getElementById("oracaoCanvas"); if(c){c.style.display="none";let ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);} emojisOracao=[]; }
+window.addEventListener("resize",function(){ if(oracaoLigada) ajustarCanvasOracao(); });
+try{ if(localStorage.getItem('oracao_modo') === "escuro"){ document.body.classList.add("modo-escuro"); document.getElementById("btnModo").textContent = "鈽€锔� Ativar Modo Claro"; } }catch(e){}
+document.getElementById("inputVagas").value = maxVagas; document.getElementById("tempoRefresh").value = tempoRefresh; document.getElementById("corFundo").value = corFundo;
+async function retomarEfeitos(){
+ if(retomadaEmCurso) return; retomadaEmCurso=true;
+ try{
+  // Primeiro restaura a apar锚ncia usando o estado local, sem esperar pela internet.
+  salvarEstadoEfeitos();
+  if(neveLigada) iniciarNeve(); else pararNeve();
+  if(oracaoLigada) iniciarOracao(); else pararOracao();
   render();
+  if(!window.timerAtualizacao) window.timerAtualizacao=setInterval(carregar, tempoRefresh*1000);
+  if(!window.timerEfeitoNeve) window.timerEfeitoNeve=setInterval(verificarNeve, 15000);
+  if(!window.timerEfeitoOracao) window.timerEfeitoOracao=setInterval(verificarOracao, 15000);
+  if(!window.timerFogos) window.timerFogos=setInterval(verificarFogos, 15000);
+  // Depois sincroniza com o administrador. Falha/timeout n茫o apaga o estado restaurado.
+  Promise.allSettled([verificarNeve(), verificarOracao(), verificarFogos()]);
+ } finally { retomadaEmCurso=false; }
 }
-function salvarCorFundo(){
-  corFundo = document.getElementById("corFundo").value;
-  salvarCfg();
-  render();
-  alert("Cor salva!");
-}
-function toggleHorario(hr){
-  if(desativados.includes(hr)) desativados = desativados.filter(function(x){ return x !== hr; });
-  else desativados.push(hr);
-  salvarCfg();
-  render();
-}
-function compartilhar(){
-  let t = "🙏 *24H DE ORAÇÃO - LARANJEIRAS* 🙏\nSexta 17h até Sábado 17h\n--------------------------------\n📅 *SEXTA-FEIRA*\n";
-  horarios.slice(0,8).forEach(function(h){
-    let l = dados[h.key] || [];
-    if(!l.length) t += "✅ " + h.label + " - Livre\n";
-    else if(l.length >= maxVagas) t += "🔒 " + h.label + " - " + l.join(" / ") + "\n";
-    else t += "✅ " + h.label + " - " + l.join(" / ") + " (" + l.length + "/" + maxVagas + ")\n";
-  });
-  t += "--------------------------------\n📅 *SÁBADO*\n";
-  horarios.slice(8).forEach(function(h){
-    let l = dados[h.key] || [];
-    if(h.key === "sab-17h" && !l.length) t += "🔒 Sábado 17h - Encerramento\n";
-    else if(!l.length) t += "✅ " + h.label + " - Livre\n";
-    else if(l.length >= maxVagas) t += "🔒 " + h.label + " - " + l.join(" / ") + "\n";
-    else t += "✅ " + h.label + " - " + l.join(" / ") + " (" + l.length + "/" + maxVagas + ")\n";
-  });
-  t += "--------------------------------\n📅 *PEDIDOS DE ORAÇÃO*\n" + pedidosTexto + "\n--------------------------------\nEntre aqui e reserve seu horário:\n" + location.href;
-  window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank");
-}
-function alternarModo(){
-  let e = document.body.classList.toggle("modo-escuro");
-  document.getElementById("btnModo").textContent = e ? "☀️ Ativar Modo Claro" : "🌙 Ativar Modo Escuro";
-  try{ localStorage.setItem('oracao_modo', e ? "escuro" : "claro"); }catch(e){}
-}
-async function verificarNeve(){
-  try{
-    let r = await fetch(URL_PLANILHA + "?neve=1&t=" + Date.now());
-    let j = await r.json();
-    if(j.neve === true && !neveLigada){ neveLigada = true; iniciarNeve(); }
-    if(j.neve === false && neveLigada){ neveLigada = false; pararNeve(); }
-    render();
-  }catch(e){}
-}
-async function alternarNeve(){
-  let nv = !neveLigada;
-  if(!confirm(nv ? "Ligar neve para TODOS?" : "Desligar neve para TODOS?")) return;
-  try{
-    await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({acao:"neve", valor:nv})});
-    if(nv){ neveLigada = true; iniciarNeve(); } else { neveLigada = false; pararNeve(); }
-    render();
-  }catch(e){ alert("Erro ao salvar"); }
-}
-function iniciarNeve(){
-  let c = document.getElementById("neveCanvas");
-  c.style.display = "block";
-  let ctx = c.getContext("2d");
-  c.width = innerWidth;
-  c.height = innerHeight;
-  flocos = Array.from({length:80}, function(){ return {x:Math.random()*c.width, y:Math.random()*c.height, r:Math.random()*3+1, s:Math.random()*1+0.5}; });
-  function desenhar(){
-    if(!neveLigada) return;
-    ctx.clearRect(0,0,c.width,c.height);
-    ctx.fillStyle = "white";
-    flocos.forEach(function(f){
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
-      ctx.fill();
-      f.y += f.s;
-      if(f.y > c.height) f.y = 0;
-    });
-    requestAnimationFrame(desenhar);
-  }
-  desenhar();
-}
-function pararNeve(){ document.getElementById("neveCanvas").style.display = "none"; }
-try{
-  if(localStorage.getItem('oracao_modo') === "escuro"){
-    document.body.classList.add("modo-escuro");
-    document.getElementById("btnModo").textContent = "☀️ Ativar Modo Claro";
-  }
-}catch(e){}
-document.getElementById("inputVagas").value = maxVagas;
-document.getElementById("tempoRefresh").value = tempoRefresh;
-document.getElementById("corFundo").value = corFundo;
-render();
-aplicarCabecalho();
-carregarCabecalho();
-carregarPedidos();
-carregar();
-setInterval(carregar, tempoRefresh*1000);
+window.retomarEfeitos = retomarEfeitos;
+window.addEventListener("pageshow", function(){ retomarEfeitos(); });
+window.addEventListener("focus", function(){ retomarEfeitos(); });
+document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "visible") retomarEfeitos(); });
+window.addEventListener("resize", function(){ if(neveLigada && !frameNeve) iniciarNeve(); if(oracaoLigada && !frameOracao) iniciarOracao(); });
+render(); aplicarCabecalho(); carregarCabecalho(); carregarPedidos(); carregar();
+// Exibe imediatamente os efeitos previamente salvos neste aparelho.
+if(neveLigada) iniciarNeve(); if(oracaoLigada) iniciarOracao();
+verificarNeve(); verificarOracao(); verificarFogos();
+window.timerAtualizacao=setInterval(carregar, tempoRefresh*1000); window.timerEfeitoNeve=setInterval(verificarNeve, 15000); window.timerEfeitoOracao=setInterval(verificarOracao, 15000); window.timerFogos=setInterval(verificarFogos, 15000);
 </script>
 </body>
 </html>

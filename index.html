@@ -156,7 +156,7 @@ button:active{transform:scale(.98);filter:brightness(.96)}
 6) Bairro Laranjeiras - libertação
 7) Evangelizados</textarea><button class="btn-laranja" onclick="salvarPedidos()">💾 SALVAR PEDIDOS</button><p id="pedidosStatus" style="font-size:12px;text-align:center"></p></div>
 <div class="config-box"><b>🔒 TROCAR SENHA DO ADMINISTRADOR</b><br><span style="font-size:12px">Vale para TODOS os celulares!</span><div class="senha-box"><input id="novaSenha" type="password" placeholder="Nova senha..."><button type="button" class="btn-olho" onclick="alternarSenha('novaSenha',this)">👁️</button></div><div class="senha-box"><input id="novaSenha2" type="password" placeholder="Repita a nova senha..."><button type="button" class="btn-olho" onclick="alternarSenha('novaSenha2',this)">👁️</button></div><button class="btn-laranja" onclick="trocarSenha()">🔒 SALVAR NOVA SENHA</button></div>
-<div class="config-box"><b>⚙️ VELOCIDADE DOS EFEITOS</b><span style="font-size:11px;display:block;margin:4px 0 8px">Ajuste a velocidade dos efeitos neste aparelho. Os controles de ligar/desligar continuam sincronizados para todos.</span>
+<div class="config-box"><b>⚙️ VELOCIDADE DOS EFEITOS</b><span style="font-size:11px;display:block;margin:4px 0 8px">Ajuste a velocidade dos efeitos. A configuração é compartilhada com todos os celulares.</span>
 <label for="velocidadeNeve" style="font-size:13px;font-weight:bold">❄️ Velocidade da neve: <span id="valorVelocidadeNeve">1,0x</span></label><input id="velocidadeNeve" type="range" min="0.25" max="3" step="0.25" value="1" oninput="alterarVelocidadeEfeito('neve',this.value)" style="accent-color:#168c4c">
 <label for="velocidadeOracao" style="font-size:13px;font-weight:bold">🙏 Velocidade das orações: <span id="valorVelocidadeOracao">1,0x</span></label><input id="velocidadeOracao" type="range" min="0.25" max="3" step="0.25" value="1" oninput="alterarVelocidadeEfeito('oracao',this.value)" style="accent-color:#168c4c">
 <button class="btn-laranja" onclick="restaurarVelocidades()">↩️ RESTAURAR VELOCIDADE PADRÃO</button><p id="velocidadeStatus" style="font-size:11px;text-align:center;margin-bottom:0">1,0x = velocidade normal</p></div>
@@ -170,7 +170,7 @@ button:active{transform:scale(.98);filter:brightness(.96)}
 <button class="btn-perigo" onclick="limparTudo()">🗑️ LIMPAR TODA A LISTA</button><button class="btn-cinza" onclick="sairAdmin()">Sair do modo Admin</button>
 </div>
 <p style="text-align:center;font-size:11px;color:#999;cursor:pointer" onclick="entrarAdmin()">Acesso do Administrador</p>
-<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a href="https://wa.me/5515981292015?s=t" target="_self">👉 Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Versão 1.0.58</span></p>
+<p class="rodape"><b>App Desenvolvido por Marcelo Carfi.</b><br><a href="https://wa.me/5515981292015?s=t" target="_self">👉 Solicite o seu agora mesmo para orarmos juntos</a><br><span style="font-size:11px;color:#999">Versão 1.0.59</span></p>
 </div>
 <div id="fundoModal" onclick="if(event.target===this)fecharModal()"><div id="caixaModal"><h3>🙏 Reservar horário</h3><p id="textoModal"></p><input id="nomeModal" placeholder="Digite seu nome..."><button class="btn-confirmar" onclick="confirmarReserva()">✅ Confirmar Reserva</button><button class="btn-cancelar" onclick="fecharModal()">Cancelar</button></div></div>
 <div id="fundoModalAviso" onclick="if(event.target===this)fecharModalAviso()"><div id="caixaModalAviso"><h3>🔔 Quer que eu te avise?</h3><p id="textoAviso">Quer que eu te avise quando for a sua hora?</p><button class="btn-confirmar" onclick="escolherAviso(15)">⏰ 15 min antes</button><button class="btn-confirmar" style="background:#ff9800;margin-top:8px" onclick="escolherAviso(30)">⏰ 30 min antes</button><button class="btn-confirmar" style="background:#1565c0;margin-top:8px" onclick="escolherAviso(60)">⏰ 1 hora antes</button><button class="btn-cancelar" onclick="fecharModalAviso()">Não, obrigado</button></div></div>
@@ -258,8 +258,77 @@ async function verificarNeve(){ try{ let r = await fetch(URL_PLANILHA + "?neve=1
 async function alternarNeve(){ let nv = !neveLigada; if(!confirm(nv ? "Ligar neve para TODOS?" : "Desligar neve para TODOS?")) return; try{ let r=await fetch(URL_PLANILHA, {method:"POST", body: JSON.stringify({acao:"neve", valor:nv})}); if(!r.ok) throw new Error("Falha ao salvar"); neveLigada = nv; salvarEstadoEfeitos(); if(nv) iniciarNeve(); else pararNeve(); render(); }catch(e){ alert("Erro ao salvar. Verifique a conexão e o Apps Script."); } }
 function formatarVelocidade(v){ return Number(v).toFixed(2).replace(/0+$/,'').replace(/\.$/,'').replace('.',',') + 'x'; }
 function atualizarControlesVelocidade(){ let n=document.getElementById('velocidadeNeve'), o=document.getElementById('velocidadeOracao'); if(n){n.value=velocidadeNeve;document.getElementById('valorVelocidadeNeve').textContent=formatarVelocidade(velocidadeNeve);} if(o){o.value=velocidadeOracao;document.getElementById('valorVelocidadeOracao').textContent=formatarVelocidade(velocidadeOracao);} }
-function alterarVelocidadeEfeito(tipo,valor){ let v=Math.max(0.25,Math.min(3,Number(valor)||1)); if(tipo==='neve') velocidadeNeve=v; else velocidadeOracao=v; atualizarControlesVelocidade(); salvarEstadoEfeitos(); let st=document.getElementById('velocidadeStatus'); if(st) st.textContent='Velocidades salvas neste aparelho.'; }
-function restaurarVelocidades(){ velocidadeNeve=1; velocidadeOracao=1; atualizarControlesVelocidade(); salvarEstadoEfeitos(); let st=document.getElementById('velocidadeStatus'); if(st) st.textContent='Velocidade padrão restaurada neste aparelho.'; }
+let timerSalvarVelocidade = null;
+let salvamentoVelocidadePendente = false;
+let versaoVelocidadeLocal = 0;
+function programarSalvamentoVelocidades() {
+  clearTimeout(timerSalvarVelocidade);
+  salvamentoVelocidadePendente = true;
+  const status = document.getElementById('velocidadeStatus');
+  if (status) status.textContent = 'Sincronizando com todos os celulares...';
+  timerSalvarVelocidade = setTimeout(async function () {
+    const versaoEnviada = versaoVelocidadeLocal;
+    try {
+      const r = await fetch(URL_PLANILHA, {
+        method: 'POST',
+        body: JSON.stringify({
+          acao: 'velocidadesEfeitos',
+          velocidadeNeve: velocidadeNeve,
+          velocidadeOracao: velocidadeOracao
+        })
+      });
+      if (!r.ok) throw new Error('Falha HTTP ao salvar velocidades');
+      const j = await r.json();
+      if (!j || j.ok !== true) throw new Error('Servidor não confirmou as velocidades');
+      if (versaoEnviada === versaoVelocidadeLocal) {
+        salvamentoVelocidadePendente = false;
+        if (status) status.textContent = '✅ Velocidades salvas para todos os celulares!';
+      } else {
+        programarSalvamentoVelocidades();
+      }
+    } catch (erro) {
+      salvamentoVelocidadePendente = false;
+      console.error('Erro ao sincronizar velocidades:', erro);
+      if (status) status.textContent = '⚠️ Não foi possível sincronizar. Tente novamente.';
+    }
+  }, 600);
+}
+function alterarVelocidadeEfeito(tipo, valor) {
+  const v = Math.max(0.25, Math.min(3, Number(valor) || 1));
+  if (tipo === 'neve') velocidadeNeve = v;
+  else if (tipo === 'oracao') velocidadeOracao = v;
+  else return;
+  versaoVelocidadeLocal++;
+  atualizarControlesVelocidade();
+  salvarEstadoEfeitos();
+  programarSalvamentoVelocidades();
+}
+async function carregarVelocidadesEfeitos() {
+  const versaoAntesDaConsulta = versaoVelocidadeLocal;
+  try {
+    const r = await fetch(URL_PLANILHA + '?velocidades=1&t=' + Date.now(), {
+      cache: 'no-store'
+    });
+    if (!r.ok) throw new Error('Falha ao consultar velocidades');
+    const j = await r.json();
+    if (salvamentoVelocidadePendente || versaoAntesDaConsulta !== versaoVelocidadeLocal) return;
+    if (!j || !Number.isFinite(Number(j.velocidadeNeve)) || !Number.isFinite(Number(j.velocidadeOracao))) return;
+    velocidadeNeve = Math.max(0.25, Math.min(3, Number(j.velocidadeNeve)));
+    velocidadeOracao = Math.max(0.25, Math.min(3, Number(j.velocidadeOracao)));
+    atualizarControlesVelocidade();
+    salvarEstadoEfeitos();
+  } catch (erro) {
+    console.warn('Não foi possível consultar as velocidades globais:', erro);
+  }
+}
+function restaurarVelocidades() {
+  velocidadeNeve = 1;
+  velocidadeOracao = 1;
+  versaoVelocidadeLocal++;
+  atualizarControlesVelocidade();
+  salvarEstadoEfeitos();
+  programarSalvamentoVelocidades();
+}
 function iniciarNeve(){ let c = document.getElementById("neveCanvas"); if(!c || !neveLigada) return; c.style.display = "block"; c.width = Math.max(1,innerWidth); c.height = Math.max(1,innerHeight); let ctx = c.getContext("2d"); if(!flocos.length) flocos = Array.from({length:80}, function(){ return {x:Math.random()*c.width, y:Math.random()*c.height, r:Math.random()*3+1, s:Math.random()*1+0.5}; }); if(frameNeve) cancelAnimationFrame(frameNeve); function desenhar(){ if(!neveLigada){ frameNeve=0; ctx.clearRect(0,0,c.width,c.height); return; } if(c.width!==Math.max(1,innerWidth) || c.height!==Math.max(1,innerHeight)){ c.width=Math.max(1,innerWidth); c.height=Math.max(1,innerHeight); } ctx.clearRect(0,0,c.width,c.height); ctx.fillStyle = "white"; flocos.forEach(function(f){ ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2); ctx.fill(); f.y += f.s * velocidadeNeve; if(f.y > c.height) f.y = 0; }); frameNeve=requestAnimationFrame(desenhar); } desenhar(); }
 function pararNeve(){ if(frameNeve){cancelAnimationFrame(frameNeve);frameNeve=0;} let c=document.getElementById("neveCanvas"); if(c){c.style.display="none";let ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);} flocos=[]; }
 async function verificarOracao(){
@@ -289,7 +358,8 @@ async function retomarEfeitos(){
   if(!window.timerEfeitoNeve) window.timerEfeitoNeve=setInterval(verificarNeve, 15000);
   if(!window.timerEfeitoOracao) window.timerEfeitoOracao=setInterval(verificarOracao, 15000);
   if(!window.timerFogos) window.timerFogos=setInterval(verificarFogos, 15000);
-  Promise.allSettled([verificarNeve(), verificarOracao(), verificarFogos()]);
+  if(!window.timerVelocidades) window.timerVelocidades=setInterval(carregarVelocidadesEfeitos, 15000);
+  Promise.allSettled([verificarNeve(), verificarOracao(), verificarFogos(), carregarVelocidadesEfeitos()]);
  } finally { retomadaEmCurso=false; }
 }
 window.retomarEfeitos = retomarEfeitos;
@@ -299,8 +369,8 @@ document.addEventListener("visibilitychange", function(){ if(document.visibility
 window.addEventListener("resize", function(){ if(neveLigada && !frameNeve) iniciarNeve(); if(oracaoLigada && !frameOracao) iniciarOracao(); });
 render(); aplicarCabecalho(); carregarCabecalho(); carregarPedidos(); carregar();
 if(neveLigada) iniciarNeve(); if(oracaoLigada) iniciarOracao();
-verificarNeve(); verificarOracao(); verificarFogos();
-window.timerAtualizacao=setInterval(carregar, tempoRefresh*1000); window.timerEfeitoNeve=setInterval(verificarNeve, 15000); window.timerEfeitoOracao=setInterval(verificarOracao, 15000); window.timerFogos=setInterval(verificarFogos, 15000);
+verificarNeve(); verificarOracao(); verificarFogos(); carregarVelocidadesEfeitos();
+window.timerAtualizacao=setInterval(carregar, tempoRefresh*1000); window.timerEfeitoNeve=setInterval(verificarNeve, 15000); window.timerEfeitoOracao=setInterval(verificarOracao, 15000); window.timerFogos=setInterval(verificarFogos, 15000); window.timerVelocidades=setInterval(carregarVelocidadesEfeitos, 15000);
 </script>
 </body>
 </html>
